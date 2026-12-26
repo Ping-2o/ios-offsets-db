@@ -182,7 +182,7 @@
       "zero_template_sha256": "9c04e4cff00cd8635cbf1cb25544193eb613a52d53461d7d3206fe166ff65cfe",
       "zero_template_size": 65536
     },
-    "generated_at": "2026-12-26T15:48:57Z",
+    "generated_at": "2026-12-26T16:26:02Z",
     "generated_from": "data/offsets.db",
     "kernel_sha256": "1fa9ea4ccb4fe4f058e2222f154c189fd753fd6adeb2dc889e18581d24786224",
     "kernel_uuid": "F13A6572-2A97-3E53-9D21-2056876447AC",
@@ -328,11 +328,50 @@
     },
     "machine": "iPhone17,5",
     "missing": [],
-    "schema": 1
+    "schema": 1,
+    "slide_pin": {
+      "candidates": [
+        {
+          "low36": 147515092,
+          "name": "ane_sel0_lr1",
+          "offset": 334196,
+          "pattern": "ane_sel0_lr1",
+          "va": 18446744005137589972
+        },
+        {
+          "low36": 147964612,
+          "name": "ane_sel0_lr3",
+          "offset": 783716,
+          "pattern": "ane_sel0_lr3",
+          "va": 18446744005138039492
+        }
+      ],
+      "kind": "kaslr_leak_lr_vote",
+      "schema": 1,
+      "slide": {
+        "low_bits": 36,
+        "low_mask": 68719476735,
+        "max": 1879048192,
+        "min": 268435456,
+        "step": 16384
+      },
+      "source": {
+        "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+        "segment": "__TEXT_EXEC",
+        "vmaddr": 18446744005137255776,
+        "vmsize": 1549980
+      },
+      "vote": {
+        "min_distinct": 2,
+        "min_hits": 12,
+        "min_ratio": 2,
+        "require_all": true
+      }
+    }
   },
   "schema": 1,
-  "sha256": "e229fb9d114bd0b37019eca172a526cedd16b89c561794be5d7d491b825946b3",
-  "signature_ed25519": "e74e9387e12711e46ed3d4b976da58623006c10c18e3f86ee5e879ca5f2804af6b2cb549d1233c02a8fd90728f8c8f47c46a0f58a6ab7cbe676899bdf5b55b02",
+  "sha256": "b9a6d3e8ac8a8ce8a9d6b5230043cf2544b47dfab3db9e840a892751dbd0dbe8",
+  "signature_ed25519": "ba170d154d44fe519c529e496ca04c84abb2f3b2c5b6e5e39d6828d2aa50592d826508e3d9230be5a0a28558a91e7c2f135a3db0a5ee174b6cb3ceea02dd5d02",
   "signature_encoding": "hex",
   "signed_payload": "canonical-json(profile)"
 }

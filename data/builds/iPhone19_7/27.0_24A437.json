@@ -3,13 +3,13 @@
   "device": "iPhone19,7",
   "build": "24A437",
   "version": "27.0",
-  "generated_at": "2026-12-26T15:32:16Z",
+  "generated_at": "2026-12-26T16:25:00Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/e99ae395-544d-46ee-9dbd-402c7760755e/iPhone19,7_27.0_24A437_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone19,7",
     "mode": "remote",
     "kernelcache_sha256": "a67e89ace6bd13ce0b5167dad3128e485323519db8402da8ad2be5757f3ea361",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -201,7 +201,6 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffe0008d41324, immediate caller 0xfffffe0008d3fea0 (frame 0x2b0), consumer 0xfffffe0008d2a648",
       "hwxCPUSubtype 11 inferred from iPhone19,7 (A20PRO) (--soc overrides)",
-      "readSink (237, 238) from ANE kext (result x26 -> consumer slot 0x200)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
       "readPostObjectLinkOffset 0x2710 from ANE kext (context link offset 0x2710)",
       "capabilities 0xbff defaulted to the validated baseline for subtype 11 (--capabilities overrides)",
@@ -215,7 +214,7 @@
       "compiler arch h18g, clone MLIR token h18g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h18g / h18g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {

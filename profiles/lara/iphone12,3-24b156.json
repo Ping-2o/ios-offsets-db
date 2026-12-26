@@ -5,6 +5,83 @@
   "profile": {
     "ane_hwx_cpu_subtype": 3,
     "ane_hwx_cpu_subtype_source": "device-table+of2",
+    "ane_template": {
+      "benign": {
+        "delta20": 176,
+        "delta28": 8,
+        "v64_high": 1,
+        "v64_low": 1
+      },
+      "kind": "ane_f2_slot_map",
+      "patch_offsets": {
+        "read": {
+          "delta20": 17472,
+          "delta28": 17780,
+          "p_x20_add": 17388,
+          "p_x21_hi": 17080,
+          "p_x21_lo": 16772,
+          "p_x28_add": 17696,
+          "v64_hi": 17136,
+          "v64_lo": 16828
+        },
+        "write": {
+          "p_x20_add": 18312,
+          "p_x20_hi": 17080,
+          "p_x20_lo": 16772,
+          "p_x21_hi": 17696,
+          "p_x21_lo": 17388,
+          "p_x28_add": 18004,
+          "x20_add_zero": 18368,
+          "x20_add_zero2": 18396,
+          "x20_hi_value": 17136,
+          "x20_hi_zero": 17164,
+          "x20_lo_value": 16828,
+          "x20_lo_zero": 16856,
+          "x21_hi_value": 17752,
+          "x21_hi_zero": 17780,
+          "x21_lo_value": 17444,
+          "x21_lo_zero": 17472,
+          "x28_add_value": 18088,
+          "x28_add_zero": 18060
+        }
+      },
+      "read": {
+        "delta20": 8,
+        "delta28": 4294959432,
+        "final_offset": 8032,
+        "pointer_offset": 112,
+        "resource_offset": 160,
+        "v_sub": 112
+      },
+      "schema": 1,
+      "slots": {
+        "x20_add": 373,
+        "x20_hi": 370,
+        "x20_lo": 369,
+        "x21_hi": 368,
+        "x21_lo": 367,
+        "x28_add": 301,
+        "x28_hi": 298,
+        "x28_lo": 297
+      },
+      "source": {
+        "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+        "complete_program_create": 18446744005134596380,
+        "do_program_create": 18446744005134594404,
+        "program_load": 18446744005134135452,
+        "text_exec_size": 1395860,
+        "text_exec_vmaddr": 18446744005133958784
+      },
+      "store": {
+        "offset": 8024,
+        "pc1": 18446744005134595900,
+        "pc2": 18446744005134595904
+      },
+      "write": {
+        "delta20": 0,
+        "delta28": 24
+      }
+    },
     "build": "24B156",
     "carrier_offsets": {
       "fd_ofiles": 40,
@@ -109,8 +186,8 @@
       "ptov_enabled": 18446744005120635312,
       "ptov_table_pointer": 18446744005120635328,
       "read_post_object_link_offset": 0,
-      "read_sink_high_plane": 236,
-      "read_sink_low_plane": 235,
+      "read_sink_high_plane": 238,
+      "read_sink_low_plane": 237,
       "read_template": "read_h12_template",
       "read_template_sha256": "d877368e572f5f2fb95f4a4597ad199b2cae84e4f7d574418e3272fc045bd20b",
       "read_template_size": 65536,
@@ -182,7 +259,7 @@
       "zero_template_sha256": "f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc",
       "zero_template_size": 65536
     },
-    "generated_at": "2026-12-26T15:48:52Z",
+    "generated_at": "2026-12-26T16:26:01Z",
     "generated_from": "data/offsets.db",
     "kernel_sha256": "4781742a8fa192271f1a9b76a478b7aa4ceb1e1afc33732db143618110c85be1",
     "kernel_uuid": "080AA3DC-3398-33F9-BAAB-F900BF0D4D6C",
@@ -384,8 +461,8 @@
     }
   },
   "schema": 1,
-  "sha256": "f013f930d1fbd73458664c4781c782f0bef46235190a99aff58975daa2335ba5",
-  "signature_ed25519": "9a703f2155d7c5e54054c6540d66dc5f4d592accb2c765d82d1760c02bf9ac1899273ef340f003d64611e9b0ab1f8c954bcf0053b24386625a87ae980fdacc09",
+  "sha256": "78c65f9e66cfb500a0e0874f0c7cfc8f83f9d5058ccc6241f178f87b31ec91c3",
+  "signature_ed25519": "e933aa98d6d06a8231d04e91ae16295e070a2249bda6b813965f66dcd09bb61124444679b80375349c733518ae76a745c431dc7e18cc605fd366e86abde44d04",
   "signature_encoding": "hex",
   "signed_payload": "canonical-json(profile)"
 }

@@ -3,13 +3,13 @@
   "device": "iPhone14,2",
   "build": "24B119",
   "version": "27.2",
-  "generated_at": "2026-12-26T15:34:30Z",
+  "generated_at": "2026-12-26T16:25:17Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/f1b55dac-7e4b-4958-8d7f-eeb46b1515ae/iPhone14,2_27.2_24B119_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone14,2",
     "mode": "remote",
     "kernelcache_sha256": "eca347bf3b221b3e048a5ef7a7988cf2db46b4be895483d90e11281729865561",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -176,8 +176,8 @@
       "bulkReadAckFlavor": "5",
       "bulkReadAckCount": "12",
       "readPostObjectLinkOffset": "0x0",
-      "readSinkLowPlane": "235",
-      "readSinkHighPlane": "236",
+      "readSinkLowPlane": "237",
+      "readSinkHighPlane": "238",
       "hwxCPUSubtype": "5",
       "readTemplate": "\"read_s5_template\"",
       "readTemplateSize": "65536",
@@ -201,11 +201,10 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffff00897f1f4, immediate caller 0xfffffff00897dd70 (frame 0x2b0), consumer 0xfffffff008966bb4",
       "hwxCPUSubtype 5 inferred from iPhone14,2 (A15) (--soc overrides)",
-      "readSink (235, 236) from ANE kext (result x27 -> consumer slot 0x1f8)",
       "writeSink (91, 92) from ANE kext (x25 -> caller slot 0x268)",
       "readPostObjectLinkOffset 0x0 from ANE kext (context link offset 0x2748)",
       "capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 5 (--capabilities overrides)",
-      "ANE facts: subtype 5, readSink (235, 236), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xfef",
+      "ANE facts: subtype 5, readSink (237, 238), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xfef",
       "scratchBase 0xfffffff00af61dd0 (ring-tail; no static references)",
       "template read  read_s5_template.hwx size 65536 subtype 5 sha256 ef3ebb89ef0c1b8b...",
       "template write write_max_template.hwx size 81920 subtype 7 sha256 e42142a4703dc6f5...",
@@ -216,7 +215,7 @@
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h14 / h14g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 5: no validated carrier, read_s5/zero_s5 are generated compiles, write/exact stay subtype-7 templates retargeted to 5 (hardware untested; complete row for that route if the device admits it and the proof passes)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {
@@ -318,7 +317,7 @@
     {
       "category": "ane",
       "name": "read_sink_high_plane",
-      "value": 236,
+      "value": 238,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkHighPlane",
       "confidence": "static"
@@ -326,7 +325,7 @@
     {
       "category": "ane",
       "name": "read_sink_low_plane",
-      "value": 235,
+      "value": 237,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkLowPlane",
       "confidence": "static"
@@ -4690,6 +4689,83 @@
         "pattern": "ane_sel0_lr3"
       }
     ]
+  },
+  "ane_template": {
+    "schema": 1,
+    "kind": "ane_f2_slot_map",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "text_exec_vmaddr": 18446744005133969056,
+      "text_exec_size": 1395860,
+      "do_program_create": 18446744005134604676,
+      "complete_program_create": 18446744005134606652,
+      "program_load": 18446744005134145724
+    },
+    "store": {
+      "pc1": 18446744005134606172,
+      "pc2": 18446744005134606176,
+      "offset": 8024
+    },
+    "slots": {
+      "x20_lo": 369,
+      "x20_hi": 370,
+      "x21_lo": 367,
+      "x21_hi": 368,
+      "x28_lo": 297,
+      "x28_hi": 298,
+      "x20_add": 373,
+      "x28_add": 301
+    },
+    "read": {
+      "resource_offset": 160,
+      "pointer_offset": 112,
+      "final_offset": 8032,
+      "v_sub": 112,
+      "delta20": 8,
+      "delta28": 4294959432
+    },
+    "benign": {
+      "v64_low": 1,
+      "v64_high": 1,
+      "delta20": 176,
+      "delta28": 8
+    },
+    "write": {
+      "delta28": 24,
+      "delta20": 0
+    },
+    "patch_offsets": {
+      "read": {
+        "p_x21_lo": 16772,
+        "p_x21_hi": 17080,
+        "p_x20_add": 17388,
+        "p_x28_add": 17696,
+        "v64_lo": 16828,
+        "v64_hi": 17136,
+        "delta20": 17472,
+        "delta28": 17780
+      },
+      "write": {
+        "p_x20_lo": 16772,
+        "p_x20_hi": 17080,
+        "p_x21_lo": 17388,
+        "p_x21_hi": 17696,
+        "p_x28_add": 18004,
+        "p_x20_add": 18312,
+        "x20_lo_value": 16828,
+        "x20_lo_zero": 16856,
+        "x20_hi_value": 17136,
+        "x20_hi_zero": 17164,
+        "x21_lo_value": 17444,
+        "x21_lo_zero": 17472,
+        "x21_hi_value": 17752,
+        "x21_hi_zero": 17780,
+        "x28_add_zero": 18060,
+        "x28_add_value": 18088,
+        "x20_add_zero": 18368,
+        "x20_add_zero2": 18396
+      }
+    }
   },
   "validation_errors": []
 }

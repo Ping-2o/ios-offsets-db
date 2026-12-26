@@ -3,13 +3,13 @@
   "device": "iPhone19,4",
   "build": "24A94425",
   "version": "27.1",
-  "generated_at": "2026-12-26T14:42:53Z",
+  "generated_at": "2026-12-26T16:23:00Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/3f41a447-d8a6-48ae-83ae-056a64f57fd4/iPhone19,4_27.1_24A94425_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone19,4",
     "mode": "remote",
     "kernelcache_sha256": "cfd0dad7e4063eafba5aabfc29c8b7cc8d91120fd1127b37511f64b9fc1aff60",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -201,7 +201,6 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffe0008d41364, immediate caller 0xfffffe0008d3fee0 (frame 0x2b0), consumer 0xfffffe0008d2a688",
       "hwxCPUSubtype 11 inferred from iPhone19,4 (A20PRO) (--soc overrides)",
-      "readSink (237, 238) from ANE kext (result x26 -> consumer slot 0x200)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
       "readPostObjectLinkOffset 0x2710 from ANE kext (context link offset 0x2710)",
       "capabilities 0xbff defaulted to the validated baseline for subtype 11 (--capabilities overrides)",
@@ -215,7 +214,7 @@
       "compiler arch h18g, clone MLIR token h18g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h18g / h18g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {
@@ -5201,5 +5200,58 @@
     "vm_map_entry_object_or_delta probe not found",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone19_4_24A94425/kexts (303 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446741874834067632,
+      "vmsize": 1361396
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446741874834104160,
+        "low36": 147808096,
+        "offset": 36528,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446741874835293600,
+        "low36": 148997536,
+        "offset": 1225968,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446741874834164820,
+        "low36": 147868756,
+        "offset": 97188,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446741874834714336,
+        "low36": 148418272,
+        "offset": 646704,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }

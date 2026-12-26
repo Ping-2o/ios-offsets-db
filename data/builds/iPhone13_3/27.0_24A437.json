@@ -3,13 +3,13 @@
   "device": "iPhone13,3",
   "build": "24A437",
   "version": "27.0",
-  "generated_at": "2026-12-26T15:33:39Z",
+  "generated_at": "2026-12-26T16:22:57Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/f35a2940-4b73-46b3-8ac7-01296d8a033b/iPhone13,2,iPhone13,3_27.0_24A437_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone13,2_3",
     "mode": "remote",
     "kernelcache_sha256": "47505609b5c6f1d94e233ccc112a610f0c728a55c304b557c3ae828764f99f7a",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -201,7 +201,6 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffff00894ab50, immediate caller 0xfffffff0089496cc (frame 0x2b0), consumer 0xfffffff0089337e0",
       "hwxCPUSubtype 4 inferred from iPhone13,3 (A14) (--soc overrides)",
-      "readSink (237, 238) from ANE kext (result x26 -> consumer slot 0x200)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
       "readPostObjectLinkOffset 0x2710 from ANE kext (context link offset 0x2710)",
       "capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 4 (--capabilities overrides)",
@@ -216,7 +215,7 @@
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h13 / h13g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 4: no validated carrier, read_s4/zero_s4 are generated compiles, write/exact stay subtype-7 templates retargeted to 4 (hardware untested; complete row for that route if the device admits it and the proof passes)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {
@@ -4670,6 +4669,83 @@
         "pattern": "ane_sel0_lr3"
       }
     ]
+  },
+  "ane_template": {
+    "schema": 1,
+    "kind": "ane_f2_slot_map",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "text_exec_vmaddr": 18446744005133640448,
+      "text_exec_size": 1356072,
+      "do_program_create": 18446744005134210568,
+      "complete_program_create": 18446744005134212524,
+      "program_load": 18446744005133935760
+    },
+    "store": {
+      "pc1": 18446744005134212048,
+      "pc2": 18446744005134212052,
+      "offset": 7968
+    },
+    "slots": {
+      "x20_lo": 365,
+      "x20_hi": 366,
+      "x21_lo": 363,
+      "x21_hi": 364,
+      "x28_lo": 293,
+      "x28_hi": 294,
+      "x20_add": 369,
+      "x28_add": 297
+    },
+    "read": {
+      "resource_offset": 160,
+      "pointer_offset": 112,
+      "final_offset": 7976,
+      "v_sub": 112,
+      "delta20": 8,
+      "delta28": 4294959488
+    },
+    "benign": {
+      "v64_low": 1,
+      "v64_high": 1,
+      "delta20": 176,
+      "delta28": 8
+    },
+    "write": {
+      "delta28": 24,
+      "delta20": 0
+    },
+    "patch_offsets": {
+      "read": {
+        "p_x21_lo": 16772,
+        "p_x21_hi": 17080,
+        "p_x20_add": 17388,
+        "p_x28_add": 17696,
+        "v64_lo": 16828,
+        "v64_hi": 17136,
+        "delta20": 17472,
+        "delta28": 17780
+      },
+      "write": {
+        "p_x20_lo": 16772,
+        "p_x20_hi": 17080,
+        "p_x21_lo": 17388,
+        "p_x21_hi": 17696,
+        "p_x28_add": 18004,
+        "p_x20_add": 18312,
+        "x20_lo_value": 16828,
+        "x20_lo_zero": 16856,
+        "x20_hi_value": 17136,
+        "x20_hi_zero": 17164,
+        "x21_lo_value": 17444,
+        "x21_lo_zero": 17472,
+        "x21_hi_value": 17752,
+        "x21_hi_zero": 17780,
+        "x28_add_zero": 18060,
+        "x28_add_value": 18088,
+        "x20_add_zero": 18368,
+        "x20_add_zero2": 18396
+      }
+    }
   },
   "validation_errors": []
 }

@@ -3,13 +3,13 @@
   "device": "iPhone19,2",
   "build": "24B156",
   "version": "27.2.1",
-  "generated_at": "2026-12-26T15:30:47Z",
+  "generated_at": "2026-12-26T16:24:30Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/72981b11-802f-4be1-8345-01eecd9908fe/iPhone19,2,iPhone19,3,iPhone19,7_27.2.1_24B156_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone19,2",
     "mode": "remote",
     "kernelcache_sha256": "100db4f5ebe25658866148690d84d23e24c6ac72e316e35df0aec8f9add6d15f",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -176,8 +176,8 @@
       "bulkReadAckFlavor": "5",
       "bulkReadAckCount": "12",
       "readPostObjectLinkOffset": "0x0",
-      "readSinkLowPlane": "235",
-      "readSinkHighPlane": "236",
+      "readSinkLowPlane": "237",
+      "readSinkHighPlane": "238",
       "hwxCPUSubtype": "11",
       "readTemplate": "\"read_template\"",
       "readTemplateSize": "65536",
@@ -201,11 +201,10 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffe0008e5d898, immediate caller 0xfffffe0008e5c414 (frame 0x2b0), consumer 0xfffffe0008e4598c",
       "hwxCPUSubtype 11 inferred from iPhone19,2 (A20PRO) (--soc overrides)",
-      "readSink (235, 236) from ANE kext (result x27 -> consumer slot 0x1f8)",
       "writeSink (91, 92) from ANE kext (x25 -> caller slot 0x268)",
       "readPostObjectLinkOffset 0x0 from ANE kext (context link offset 0x2748)",
       "capabilities 0xbff defaulted to the validated baseline for subtype 11 (--capabilities overrides)",
-      "ANE facts: subtype 11, readSink (235, 236), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xbff",
+      "ANE facts: subtype 11, readSink (237, 238), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xbff",
       "scratchBase 0xfffffe000ba8be38 (ring-tail; no static references)",
       "template read  read_template.hwx size 65536 subtype 7 sha256 40105d616b233d7c...",
       "template write write_max_template.hwx size 81920 subtype 7 sha256 e42142a4703dc6f5...",
@@ -215,7 +214,7 @@
       "compiler arch h18g, clone MLIR token h18g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h18g / h18g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {
@@ -317,7 +316,7 @@
     {
       "category": "ane",
       "name": "read_sink_high_plane",
-      "value": 236,
+      "value": 238,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkHighPlane",
       "confidence": "static"
@@ -325,7 +324,7 @@
     {
       "category": "ane",
       "name": "read_sink_low_plane",
-      "value": 235,
+      "value": 237,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkLowPlane",
       "confidence": "static"

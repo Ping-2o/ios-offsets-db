@@ -3,13 +3,13 @@
   "device": "iPhone19,4",
   "build": "24B91020",
   "version": "27.2",
-  "generated_at": "2026-12-26T14:43:04Z",
+  "generated_at": "2026-12-26T16:23:44Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/8d0335dc-f553-4d16-b07b-28951fde8f9e/iPhone19,4_27.2_24B91020_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone19,4",
     "mode": "remote",
     "kernelcache_sha256": "13f15d9569a840202293d5c701fd46f5f4ac4cf6c3217d0a09fb205f0fd1439b",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -176,8 +176,8 @@
       "bulkReadAckFlavor": "5",
       "bulkReadAckCount": "12",
       "readPostObjectLinkOffset": "0x0",
-      "readSinkLowPlane": "235",
-      "readSinkHighPlane": "236",
+      "readSinkLowPlane": "237",
+      "readSinkHighPlane": "238",
       "hwxCPUSubtype": "11",
       "readTemplate": "\"read_template\"",
       "readTemplateSize": "65536",
@@ -201,11 +201,10 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffe0008e3dbd8, immediate caller 0xfffffe0008e3c754 (frame 0x2b0), consumer 0xfffffe0008e25ccc",
       "hwxCPUSubtype 11 inferred from iPhone19,4 (A20PRO) (--soc overrides)",
-      "readSink (235, 236) from ANE kext (result x27 -> consumer slot 0x1f8)",
       "writeSink (91, 92) from ANE kext (x25 -> caller slot 0x268)",
       "readPostObjectLinkOffset 0x0 from ANE kext (context link offset 0x2748)",
       "capabilities 0xbff defaulted to the validated baseline for subtype 11 (--capabilities overrides)",
-      "ANE facts: subtype 11, readSink (235, 236), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xbff",
+      "ANE facts: subtype 11, readSink (237, 238), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xbff",
       "scratchBase 0xfffffe000ba13b38 (ring-tail; no static references)",
       "template read  read_template.hwx size 65536 subtype 7 sha256 40105d616b233d7c...",
       "template write write_max_template.hwx size 81920 subtype 7 sha256 e42142a4703dc6f5...",
@@ -215,7 +214,7 @@
       "compiler arch h18g, clone MLIR token h18g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h18g / h18g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {
@@ -317,7 +316,7 @@
     {
       "category": "ane",
       "name": "read_sink_high_plane",
-      "value": 236,
+      "value": 238,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkHighPlane",
       "confidence": "static"
@@ -325,7 +324,7 @@
     {
       "category": "ane",
       "name": "read_sink_low_plane",
-      "value": 235,
+      "value": 237,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkLowPlane",
       "confidence": "static"
@@ -5212,5 +5211,58 @@
     "vm_map_entry_object_or_delta probe not found",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone19_4_24B91020/kexts (304 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446741874834289488,
+      "vmsize": 1401020
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446741874834789004,
+        "low36": 148492940,
+        "offset": 499516,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446741874835551796,
+        "low36": 149255732,
+        "offset": 1262308,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446741874834850200,
+        "low36": 148554136,
+        "offset": 560712,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446741874834687944,
+        "low36": 148391880,
+        "offset": 398456,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }
