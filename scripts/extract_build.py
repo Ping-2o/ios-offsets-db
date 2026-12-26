@@ -244,6 +244,18 @@ def main(argv=None):
     }
     if ext.get("slide_pin"):
         record["slide_pin"] = ext["slide_pin"]
+    try:
+        ane_vals = {
+            name: v["value"]
+            for (_cat, name), v in offsets_by_key.items()
+            if isinstance(v.get("value"), int)
+        }
+        ane_template = oe.probe_ane_template(oe.Kernel(blob), ane_vals)
+    except Exception as exc:
+        ane_template = None
+        record["warnings"].append(f"ane_template probe failed: {exc}")
+    if ane_template:
+        record["ane_template"] = ane_template
     errs = validate_record(record)
     if errs and not args.allow_partial:
         record["validation_errors"] = errs

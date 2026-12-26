@@ -91,6 +91,78 @@ def validate_slide_pin(ident: str, sp: dict, lman: dict, errs: list[str]) -> Non
             errs.append(f"{ident}: slide_pin candidate {name} missing pattern provenance")
 
 
+def validate_ane_template(ident: str, at: dict, lman: dict, errs: list[str]) -> None:
+    if not isinstance(at, dict):
+        errs.append(f"{ident}: ane_template is not an object")
+        return
+    if at.get("schema") != 1:
+        errs.append(f"{ident}: ane_template schema {at.get('schema')} != 1")
+    if at.get("kind") != "ane_f2_slot_map":
+        errs.append(f"{ident}: ane_template kind {at.get('kind')!r} != 'ane_f2_slot_map'")
+    src = at.get("source")
+    if not isinstance(src, dict) or not isinstance(src.get("bundle_id"), str) or not src["bundle_id"].endswith("ANEInterface"):
+        errs.append(f"{ident}: ane_template source bundle_id invalid")
+    ex = lman.get("extra_db_offsets", {})
+    base, size = ex.get("static_kernel_base"), ex.get("image_size")
+    for key in ("do_program_create", "complete_program_create", "program_load"):
+        va = (src or {}).get(key)
+        if not isinstance(va, int) or (isinstance(base, int) and isinstance(size, int) and not (base <= va < base + size)):
+            errs.append(f"{ident}: ane_template source.{key} invalid/outside image")
+    store = at.get("store")
+    if not isinstance(store, dict):
+        errs.append(f"{ident}: ane_template store missing")
+        store = {}
+    off = store.get("offset")
+    if not isinstance(off, int) or not (0 < off <= 0x10000) or off % 8:
+        errs.append(f"{ident}: ane_template store.offset invalid: {off!r}")
+        off = 0
+    for key in ("pc1", "pc2"):
+        va = store.get(key)
+        if not isinstance(va, int) or (isinstance(base, int) and isinstance(size, int) and not (base <= va < base + size)):
+            errs.append(f"{ident}: ane_template store.{key} invalid/outside image")
+    slots = at.get("slots")
+    if not isinstance(slots, dict):
+        errs.append(f"{ident}: ane_template slots missing")
+        slots = {}
+    slot_keys = ("x20_lo", "x20_hi", "x21_lo", "x21_hi", "x28_lo", "x28_hi", "x20_add", "x28_add")
+    for key in slot_keys:
+        v = slots.get(key)
+        if not isinstance(v, int) or not (0 < v < 0x20000000):
+            errs.append(f"{ident}: ane_template slots.{key} invalid: {v!r}")
+    if all(isinstance(slots.get(k), int) for k in slot_keys):
+        for lo, hi, add in (("x20_lo", "x20_hi", "x20_add"), ("x21_lo", "x21_hi", None), ("x28_lo", "x28_hi", "x28_add")):
+            if slots[hi] != slots[lo] + 1:
+                errs.append(f"{ident}: ane_template slots.{hi} != {lo}+1")
+            if add and slots[add] != slots[lo] + 4:
+                errs.append(f"{ident}: ane_template slots.{add} != {lo}+4")
+    read = at.get("read")
+    if not isinstance(read, dict):
+        errs.append(f"{ident}: ane_template read missing")
+        read = {}
+    for key in ("resource_offset", "pointer_offset", "final_offset", "v_sub", "delta20", "delta28"):
+        if not isinstance(read.get(key), int) or read[key] < 0:
+            errs.append(f"{ident}: ane_template read.{key} invalid: {read.get(key)!r}")
+    if isinstance(read.get("resource_offset"), int) and isinstance(read.get("pointer_offset"), int):
+        if read.get("v_sub") != read["pointer_offset"]:
+            errs.append(f"{ident}: ane_template read.v_sub != read.pointer_offset")
+        if read.get("delta28") != ((read["resource_offset"] - off) & 0xFFFFFFFF):
+            errs.append(f"{ident}: ane_template read.delta28 != (resource_offset - store.offset) mod 2^32")
+    benign = at.get("benign")
+    if not isinstance(benign, dict) or any(not isinstance(benign.get(k), int) for k in ("v64_low", "v64_high", "delta20", "delta28")):
+        errs.append(f"{ident}: ane_template benign fields invalid")
+    write = at.get("write")
+    if not isinstance(write, dict) or any(not isinstance(write.get(k), int) for k in ("delta28", "delta20")):
+        errs.append(f"{ident}: ane_template write fields invalid")
+    po = at.get("patch_offsets")
+    if not isinstance(po, dict) or not isinstance(po.get("read"), dict) or not isinstance(po.get("write"), dict):
+        errs.append(f"{ident}: ane_template patch_offsets missing/invalid")
+    else:
+        for sect in ("read", "write"):
+            for k, v in po[sect].items():
+                if not isinstance(v, int) or v <= 0:
+                    errs.append(f"{ident}: ane_template patch_offsets.{sect}.{k} invalid")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--profiles", default="profiles")
@@ -170,11 +242,13 @@ def main(argv=None):
         lman = envelope.get("profile", {})
         exp_lman, exp_block, fn = ep.build_lara(b)
         for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256",
-                  "slide_pin", "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source"):
+                  "slide_pin", "ane_template", "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source"):
             if lman.get(k) != exp_lman.get(k):
                 errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
         if lman.get("slide_pin") is not None:
             validate_slide_pin(ident, lman["slide_pin"], lman, errs)
+        if lman.get("ane_template") is not None:
+            validate_ane_template(ident, lman["ane_template"], lman, errs)
         hwx = lman.get("ane_hwx_cpu_subtype")
         if not isinstance(hwx, int) or isinstance(hwx, bool) or not (1 <= hwx <= 0xFFFF):
             errs.append(f"{ident}: invalid/missing ane_hwx_cpu_subtype {hwx!r}")
@@ -210,8 +284,11 @@ def main(argv=None):
                 errs.append(f"{ident}: index.json slide_pin summary mismatch")
             if ent.get("ane_hwx_cpu_subtype") != hwx:
                 errs.append(f"{ident}: index.json ane_hwx_cpu_subtype mismatch")
+            if ent.get("ane_template") != ep.ane_template_summary(lman.get("ane_template")):
+                errs.append(f"{ident}: index.json ane_template summary mismatch")
         sp_n = len(lman["slide_pin"]["candidates"]) if isinstance(lman.get("slide_pin"), dict) and isinstance(lman["slide_pin"].get("candidates"), list) else 0
-        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} hwx_subtype={hwx} slide_pin={sp_n} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
+        at_off = (lman.get("ane_template") or {}).get("store", {}).get("offset") if isinstance(lman.get("ane_template"), dict) else None
+        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} hwx_subtype={hwx} slide_pin={sp_n} ane_store={hex(at_off) if isinstance(at_off,int) else 'none'} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
     for req in ("lara/offsets_generated.m", "lara/offsets_generated.h", "lara/offsets_all.json"):
         if not (pdir / req).is_file():
             errs.append(f"missing generated lara file {req}")

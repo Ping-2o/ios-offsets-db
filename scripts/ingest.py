@@ -117,6 +117,7 @@ def upsert_record(conn: sqlite3.Connection, rec: dict, ingested_at: str) -> None
     conn.execute("DELETE FROM offsets WHERE device=? AND build=?", (device, build))
     conn.execute("DELETE FROM kexts WHERE device=? AND build=?", (device, build))
     conn.execute("DELETE FROM slide_pin WHERE device=? AND build=?", (device, build))
+    conn.execute("DELETE FROM ane_template WHERE device=? AND build=?", (device, build))
     conn.execute(
         """INSERT INTO builds(device,build,version,kernel_sha256,kernel_size,kernel_uuid,
                darwin_version,xnu_version,fileset_text_base,kernel_text_base,image_size,kext_count,
@@ -178,6 +179,12 @@ def upsert_record(conn: sqlite3.Connection, rec: dict, ingested_at: str) -> None
         conn.execute(
             "INSERT INTO slide_pin(device,build,data) VALUES(?,?,?)",
             (device, build, json.dumps(sp, sort_keys=True, separators=(",", ":"))),
+        )
+    at = rec.get("ane_template")
+    if isinstance(at, dict) and at:
+        conn.execute(
+            "INSERT INTO ane_template(device,build,data) VALUES(?,?,?)",
+            (device, build, json.dumps(at, sort_keys=True, separators=(",", ":"))),
         )
 
 

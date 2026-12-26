@@ -69,3 +69,12 @@ CREATE TABLE IF NOT EXISTS slide_pin (
   data TEXT NOT NULL,
   PRIMARY KEY (device, build)
 );
+
+-- Per-build ANE F2 template parameters (JSON object: schema, kind, source,
+-- store, slots, read, benign, write, patch_offsets).
+CREATE TABLE IF NOT EXISTS ane_template (
+  device TEXT NOT NULL,
+  build TEXT NOT NULL,
+  data TEXT NOT NULL,
+  PRIMARY KEY (device, build)
+);

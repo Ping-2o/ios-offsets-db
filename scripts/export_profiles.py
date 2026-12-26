@@ -205,6 +205,9 @@ def load_db(db_path: Path):
     has_slide_pin = conn.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='slide_pin'"
     ).fetchone() is not None
+    has_ane_template = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ane_template'"
+    ).fetchone() is not None
     out = []
     for b in builds:
         offs = {}
@@ -221,7 +224,16 @@ def load_db(db_path: Path):
                     slide_pin = json.loads(row["data"])
                 except Exception:
                     slide_pin = None
-        out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts, "slide_pin": slide_pin})
+        ane_template = None
+        if has_ane_template:
+            row = conn.execute("SELECT data FROM ane_template WHERE device=? AND build=?", (b["device"], b["build"])).fetchone()
+            if row is not None:
+                try:
+                    ane_template = json.loads(row["data"])
+                except Exception:
+                    ane_template = None
+        out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts,
+                    "slide_pin": slide_pin, "ane_template": ane_template})
     conn.close()
     return out
 
@@ -361,6 +373,18 @@ def slide_pin_summary(sp) -> dict | None:
     }
 
 
+def ane_template_summary(at) -> dict | None:
+    if not isinstance(at, dict):
+        return None
+    return {
+        "schema": at.get("schema"),
+        "kind": at.get("kind"),
+        "store_offset": (at.get("store") or {}).get("offset"),
+        "slots": at.get("slots"),
+        "read_delta28": (at.get("read") or {}).get("delta28"),
+    }
+
+
 def build_lara(b: dict) -> tuple[dict, str, str | None]:
     offs = b["offsets"]
     dev = b["build"]["device"]
@@ -402,6 +426,8 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         manifest["ane_hwx_cpu_subtype_source"] = hwx_source
     if b.get("slide_pin"):
         manifest["slide_pin"] = b["slide_pin"]
+    if b.get("ane_template"):
+        manifest["ane_template"] = b["ane_template"]
     fn = f"apply_offsets_{c_ident(dev, bld)}"
     lines = [f"// Generated from data/offsets.db for {dev} {bld} (kernel {b['build']['kernel_sha256'][:16]}...)"]
     if missing:
@@ -491,6 +517,9 @@ def main(argv=None):
             entry["slide_pin"] = sp_summary
         if lman.get("ane_hwx_cpu_subtype") is not None:
             entry["ane_hwx_cpu_subtype"] = lman["ane_hwx_cpu_subtype"]
+        at_summary = ane_template_summary(lman.get("ane_template"))
+        if at_summary:
+            entry["ane_template"] = at_summary
         index.append(entry)
 
     # Combined Terminus entries file (paste/merge into kProfiles[])
@@ -544,6 +573,7 @@ def main(argv=None):
                 "lara_offsets": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["lara_offsets"],
                 "carrier_offsets": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("carrier_offsets", {}),
                 "ane_hwx_cpu_subtype": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("ane_hwx_cpu_subtype"),
+                "ane_template": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("ane_template"),
                 "completeness": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["completeness"],
             }
             for b in builds
