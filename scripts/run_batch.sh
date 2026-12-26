@@ -18,7 +18,7 @@ REPO="${REPO:-Ping-2o/ios-offsets-db}"
 WORKFLOW="${WORKFLOW:-offsets.yml}"
 MODE_RUN="ci"
 DEVICES="iPhone17,5"
-BUILDS="24A435"
+BUILDS="24A435 24A437 24B115 24B156 24C69"
 VERSION_RANGE=""
 LATEST="0"
 BATCH_SIZE="2"
@@ -30,7 +30,8 @@ COMMIT_DB="true"
 OF2_REF="fc5e8ed065ff9cd209a3bfe817911bf621119136"
 SYMBOLICATOR_REF="72fb30ae623e1c5bdbbd882accb8a58fa12ff66f"
 IPSW_TAG=""
-OF2_ARGS=""
+OF2_ARGS="--read-sink 237,238"
+LARA_BUILD="24A435"
 WATCH="true"
 NIGHTLY_ACTION=""
 SIGNING_KEY="${OFFSETS_SIGNING_KEY:-}"
@@ -53,7 +54,8 @@ Options:
   --of2-ref SHA             OffsetFinder2 ref (default pinned)
   --symbolicator-ref SHA    symbolicator ref (default pinned)
   --ipsw-tag TAG            ipsw release tag (empty=latest)
-  --of2-args "ARGS"         extra OffsetFinder2 args (e.g. "--read-sink 237,238" for fixed 27.3+ ANE)
+  --of2-args "ARGS"         extra OffsetFinder2 args (default "--read-sink 237,238")
+  --lara-build BUILD        target build for CI lara drop-in artifact (default 24A435)
   --signing-key PATH        Ed25519 private key for local profile signing (or env OFFSETS_SIGNING_KEY)
   --devices-file FILE       read device IDs from FILE (whitespace/comma separated, # comments skipped)
   --builds-file FILE        read build IDs from FILE (whitespace/comma separated, # comments skipped)
@@ -86,6 +88,7 @@ while [ $# -gt 0 ]; do
     --symbolicator-ref) SYMBOLICATOR_REF="$2"; shift 2 ;;
     --ipsw-tag) IPSW_TAG="$2"; shift 2 ;;
     --of2-args) OF2_ARGS="$2"; shift 2 ;;
+    --lara-build) LARA_BUILD="$2"; shift 2 ;;
     --signing-key) SIGNING_KEY="$2"; shift 2 ;;
     --devices-file) DEVICES="$(read_list_file "$2")"; shift 2 ;;
     --builds-file) BUILDS="$(read_list_file "$2")"; shift 2 ;;
@@ -109,22 +112,12 @@ fi
 if [ "$MODE_RUN" = "ci" ]; then
   command -v gh >/dev/null || { echo "gh CLI required for --ci" >&2; exit 1; }
   args=(
-    -f "devices=${DEVICES}"
     -f "builds=${BUILDS}"
-    -f "version_range=${VERSION_RANGE}"
-    -f "latest=${LATEST}"
-    -f "batch_size=${BATCH_SIZE}"
-    -f "max_parallel=${MAX_PARALLEL}"
-    -f "mode=${MODE}"
-    -f "extract_dyld=${EXTRACT_DYLD}"
     -f "force=${FORCE}"
-    -f "commit_db=${COMMIT_DB}"
-    -f "of2_ref=${OF2_REF}"
-    -f "symbolicator_ref=${SYMBOLICATOR_REF}"
-    -f "ipsw_tag=${IPSW_TAG}"
     -f "of2_args=${OF2_ARGS}"
+    -f "lara_build=${LARA_BUILD}"
   )
-  echo "Triggering ${REPO} ${WORKFLOW}: devices='${DEVICES}' builds='${BUILDS}' range='${VERSION_RANGE}' batch_size=${BATCH_SIZE} mode=${MODE} force=${FORCE}"
+  echo "Triggering ${REPO} ${WORKFLOW}: builds='${BUILDS}' force=${FORCE} lara_build=${LARA_BUILD}"
   gh workflow run "$WORKFLOW" --repo "$REPO" "${args[@]}"
   sleep 3
   run_id="$(gh run list --repo "$REPO" --workflow "$WORKFLOW" --limit 1 --json databaseId --jq '.[0].databaseId')"
