@@ -147,6 +147,78 @@ static void apply_offsets_iPad12_1_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad12,1 24A5355q (kernel f58b77246c26b48f...)
+static void apply_offsets_iPad12_1_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad12,1 24B119 (kernel 250337d45598da0e...)
 static void apply_offsets_iPad12_1_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -509,6 +581,78 @@ static void apply_offsets_iPad12_2_24A437(void) {
 
 // Generated from data/offsets.db for iPad12,2 24A446 (kernel b05907a11b644f34...)
 static void apply_offsets_iPad12_2_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad12,2 24A5355q (kernel f58b77246c26b48f...)
+static void apply_offsets_iPad12_2_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -1011,6 +1155,78 @@ static void apply_offsets_iPhone12_1_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone12,1 24A5355q (kernel 31860c27fa815f96...)
+static void apply_offsets_iPhone12_1_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone12,1 24B119 (kernel 8cc8eccc429aa953...)
 static void apply_offsets_iPhone12_1_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -1229,6 +1445,78 @@ static void apply_offsets_iPhone12_3_24A437(void) {
 
 // Generated from data/offsets.db for iPhone12,3 24A446 (kernel f53668303fb7f5b0...)
 static void apply_offsets_iPhone12_3_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone12,3 24A5355q (kernel c8f913c50774b7b3...)
+static void apply_offsets_iPhone12_3_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -1587,6 +1875,78 @@ static void apply_offsets_iPhone12_5_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone12,5 24A5355q (kernel c8f913c50774b7b3...)
+static void apply_offsets_iPhone12_5_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone12,5 24B119 (kernel 8a112a1fd0823578...)
 static void apply_offsets_iPhone12_5_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -1805,6 +2165,78 @@ static void apply_offsets_iPhone12_8_24A437(void) {
 
 // Generated from data/offsets.db for iPhone12,8 24A446 (kernel db2e20b34e1a205e...)
 static void apply_offsets_iPhone12_8_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone12,8 24A5355q (kernel 92bd5d6352d18534...)
+static void apply_offsets_iPhone12_8_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -2163,6 +2595,78 @@ static void apply_offsets_iPhone13_1_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone13,1 24A5355q (kernel 1bff4aaa83e06a94...)
+static void apply_offsets_iPhone13_1_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone13,1 24B119 (kernel 5edba8bacade83ea...)
 static void apply_offsets_iPhone13_1_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -2381,6 +2885,78 @@ static void apply_offsets_iPhone13_2_24A437(void) {
 
 // Generated from data/offsets.db for iPhone13,2 24A446 (kernel 76e0da7892f11a1f...)
 static void apply_offsets_iPhone13_2_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone13,2 24A5355q (kernel 1bff4aaa83e06a94...)
+static void apply_offsets_iPhone13_2_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -2739,6 +3315,78 @@ static void apply_offsets_iPhone13_3_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone13,3 24A5355q (kernel 1bff4aaa83e06a94...)
+static void apply_offsets_iPhone13_3_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone13,3 24B119 (kernel 5edba8bacade83ea...)
 static void apply_offsets_iPhone13_3_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -2957,6 +3605,78 @@ static void apply_offsets_iPhone13_4_24A437(void) {
 
 // Generated from data/offsets.db for iPhone13,4 24A446 (kernel 76e0da7892f11a1f...)
 static void apply_offsets_iPhone13_4_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone13,4 24A5355q (kernel 1bff4aaa83e06a94...)
+static void apply_offsets_iPhone13_4_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -3315,6 +4035,78 @@ static void apply_offsets_iPhone14_2_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone14,2 24A5355q (kernel 850ef20c19ebd36c...)
+static void apply_offsets_iPhone14_2_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone14,2 24B119 (kernel eca347bf3b221b3e...)
 static void apply_offsets_iPhone14_2_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -3533,6 +4325,78 @@ static void apply_offsets_iPhone14_3_24A437(void) {
 
 // Generated from data/offsets.db for iPhone14,3 24A446 (kernel d99b7719ad4b367d...)
 static void apply_offsets_iPhone14_3_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone14,3 24A5355q (kernel 850ef20c19ebd36c...)
+static void apply_offsets_iPhone14_3_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -3891,6 +4755,78 @@ static void apply_offsets_iPhone14_4_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone14,4 24A5355q (kernel 850ef20c19ebd36c...)
+static void apply_offsets_iPhone14_4_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone14,4 24B119 (kernel eca347bf3b221b3e...)
 static void apply_offsets_iPhone14_4_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -4109,6 +5045,78 @@ static void apply_offsets_iPhone14_5_24A437(void) {
 
 // Generated from data/offsets.db for iPhone14,5 24A446 (kernel d99b7719ad4b367d...)
 static void apply_offsets_iPhone14_5_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone14,5 24A5355q (kernel 850ef20c19ebd36c...)
+static void apply_offsets_iPhone14_5_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -4467,6 +5475,78 @@ static void apply_offsets_iPhone14_6_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone14,6 24A5355q (kernel 1fa0081ef579a7e2...)
+static void apply_offsets_iPhone14_6_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone14,6 24B119 (kernel 61b0a7e7511993be...)
 static void apply_offsets_iPhone14_6_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -4685,6 +5765,78 @@ static void apply_offsets_iPhone14_7_24A437(void) {
 
 // Generated from data/offsets.db for iPhone14,7 24A446 (kernel c28f4fc9b83cde00...)
 static void apply_offsets_iPhone14_7_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone14,7 24A5355q (kernel 5969b610baf6fcc8...)
+static void apply_offsets_iPhone14_7_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -5043,6 +6195,78 @@ static void apply_offsets_iPhone14_8_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone14,8 24A5355q (kernel 5969b610baf6fcc8...)
+static void apply_offsets_iPhone14_8_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone14,8 24B119 (kernel c81fb9d291cb4e0d...)
 static void apply_offsets_iPhone14_8_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -5261,6 +6485,78 @@ static void apply_offsets_iPhone15_2_24A437(void) {
 
 // Generated from data/offsets.db for iPhone15,2 24A446 (kernel 21a5fb8733165190...)
 static void apply_offsets_iPhone15_2_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone15,2 24A5355q (kernel 5932d72ee1954d9b...)
+static void apply_offsets_iPhone15_2_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -5619,6 +6915,78 @@ static void apply_offsets_iPhone15_3_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone15,3 24A5355q (kernel 5932d72ee1954d9b...)
+static void apply_offsets_iPhone15_3_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone15,3 24B119 (kernel 9e9fad8e13b5a4ba...)
 static void apply_offsets_iPhone15_3_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -5837,6 +7205,78 @@ static void apply_offsets_iPhone15_4_24A437(void) {
 
 // Generated from data/offsets.db for iPhone15,4 24A446 (kernel b508b34e17ded04e...)
 static void apply_offsets_iPhone15_4_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone15,4 24A5355q (kernel 02005b0b2e3be89c...)
+static void apply_offsets_iPhone15_4_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -6195,6 +7635,78 @@ static void apply_offsets_iPhone15_5_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone15,5 24A5355q (kernel 02005b0b2e3be89c...)
+static void apply_offsets_iPhone15_5_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone15,5 24B119 (kernel 8837159d8001d0fb...)
 static void apply_offsets_iPhone15_5_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -6413,6 +7925,78 @@ static void apply_offsets_iPhone16_1_24A437(void) {
 
 // Generated from data/offsets.db for iPhone16,1 24A446 (kernel 71d3232aff357cf0...)
 static void apply_offsets_iPhone16_1_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone16,1 24A5355q (kernel 15102d0671d051ff...)
+static void apply_offsets_iPhone16_1_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -6771,6 +8355,78 @@ static void apply_offsets_iPhone16_2_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone16,2 24A5355q (kernel 15102d0671d051ff...)
+static void apply_offsets_iPhone16_2_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone16,2 24B119 (kernel 81d0d980adc3d05b...)
 static void apply_offsets_iPhone16_2_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -6989,6 +8645,78 @@ static void apply_offsets_iPhone17_1_24A437(void) {
 
 // Generated from data/offsets.db for iPhone17,1 24A446 (kernel fa07057bf34f33af...)
 static void apply_offsets_iPhone17_1_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone17,1 24A5355q (kernel 168205a51008d2c2...)
+static void apply_offsets_iPhone17_1_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -7347,6 +9075,78 @@ static void apply_offsets_iPhone17_2_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone17,2 24A5355q (kernel 168205a51008d2c2...)
+static void apply_offsets_iPhone17_2_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone17,2 24B119 (kernel 9fe2789af505f414...)
 static void apply_offsets_iPhone17_2_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -7635,6 +9435,78 @@ static void apply_offsets_iPhone17_3_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone17,3 24A5355q (kernel 168205a51008d2c2...)
+static void apply_offsets_iPhone17_3_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone17,3 24B119 (kernel 7c2dca7b227580fd...)
 static void apply_offsets_iPhone17_3_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -7853,6 +9725,78 @@ static void apply_offsets_iPhone17_4_24A437(void) {
 
 // Generated from data/offsets.db for iPhone17,4 24A446 (kernel fa07057bf34f33af...)
 static void apply_offsets_iPhone17_4_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone17,4 24A5355q (kernel 168205a51008d2c2...)
+static void apply_offsets_iPhone17_4_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -8213,6 +10157,78 @@ static void apply_offsets_iPhone17_5_24A437(void) {
 
 // Generated from data/offsets.db for iPhone17,5 24A446 (kernel 15bf13577c6e8c3d...)
 static void apply_offsets_iPhone17_5_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone17,5 24A5355q (kernel e464e27ff4dab26a...)
+static void apply_offsets_iPhone17_5_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -8715,6 +10731,78 @@ static void apply_offsets_iPhone18_1_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone18,1 24A5355q (kernel d9ae5a48a9c63237...)
+static void apply_offsets_iPhone18_1_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone18,1 24B119 (kernel a6ddbf32251b9b4e...)
 static void apply_offsets_iPhone18_1_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -8933,6 +11021,78 @@ static void apply_offsets_iPhone18_2_24A437(void) {
 
 // Generated from data/offsets.db for iPhone18,2 24A446 (kernel 349c4692a6a85df0...)
 static void apply_offsets_iPhone18_2_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone18,2 24A5355q (kernel d9ae5a48a9c63237...)
+static void apply_offsets_iPhone18_2_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -9291,6 +11451,78 @@ static void apply_offsets_iPhone18_3_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone18,3 24A5355q (kernel d9ae5a48a9c63237...)
+static void apply_offsets_iPhone18_3_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone18,3 24B119 (kernel 0046b5a3fd54e796...)
 static void apply_offsets_iPhone18_3_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -9579,6 +11811,78 @@ static void apply_offsets_iPhone18_4_24A446(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPhone18,4 24A5355q (kernel 97ea3f5ba4608211...)
+static void apply_offsets_iPhone18_4_24A5355q(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPhone18,4 24B119 (kernel 39d98a73c7de3559...)
 static void apply_offsets_iPhone18_4_24B119(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -9797,6 +12101,78 @@ static void apply_offsets_iPhone18_5_24A437(void) {
 
 // Generated from data/offsets.db for iPhone18,5 24A446 (kernel d9c88fa58f250292...)
 static void apply_offsets_iPhone18_5_24A446(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPhone18,5 24A5355q (kernel 611b9dc63f2a39a1...)
+static void apply_offsets_iPhone18_5_24A5355q(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -11094,141 +13470,174 @@ static void apply_offsets_iPhone19_7_24B156(void) {
 int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A437")) { apply_offsets_iPad12_1_24A437(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A446")) { apply_offsets_iPad12_1_24A446(); return 0; }
+    if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPad12_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24B119")) { apply_offsets_iPad12_1_24B119(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24B156")) { apply_offsets_iPad12_1_24B156(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24C101")) { apply_offsets_iPad12_1_24C101(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24C69")) { apply_offsets_iPad12_1_24C69(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A437")) { apply_offsets_iPad12_2_24A437(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A446")) { apply_offsets_iPad12_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPad12_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24B119")) { apply_offsets_iPad12_2_24B119(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24B156")) { apply_offsets_iPad12_2_24B156(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24C101")) { apply_offsets_iPad12_2_24C101(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24C69")) { apply_offsets_iPad12_2_24C69(); return 0; }
     if (!strcmp(machine, "iPhone12,1") && !strcmp(build, "24A437")) { apply_offsets_iPhone12_1_24A437(); return 0; }
     if (!strcmp(machine, "iPhone12,1") && !strcmp(build, "24A446")) { apply_offsets_iPhone12_1_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone12,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone12_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone12,1") && !strcmp(build, "24B119")) { apply_offsets_iPhone12_1_24B119(); return 0; }
     if (!strcmp(machine, "iPhone12,1") && !strcmp(build, "24B156")) { apply_offsets_iPhone12_1_24B156(); return 0; }
     if (!strcmp(machine, "iPhone12,3") && !strcmp(build, "24A437")) { apply_offsets_iPhone12_3_24A437(); return 0; }
     if (!strcmp(machine, "iPhone12,3") && !strcmp(build, "24A446")) { apply_offsets_iPhone12_3_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone12,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone12_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone12,3") && !strcmp(build, "24B119")) { apply_offsets_iPhone12_3_24B119(); return 0; }
     if (!strcmp(machine, "iPhone12,3") && !strcmp(build, "24B156")) { apply_offsets_iPhone12_3_24B156(); return 0; }
     if (!strcmp(machine, "iPhone12,5") && !strcmp(build, "24A437")) { apply_offsets_iPhone12_5_24A437(); return 0; }
     if (!strcmp(machine, "iPhone12,5") && !strcmp(build, "24A446")) { apply_offsets_iPhone12_5_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone12,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone12_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone12,5") && !strcmp(build, "24B119")) { apply_offsets_iPhone12_5_24B119(); return 0; }
     if (!strcmp(machine, "iPhone12,5") && !strcmp(build, "24B156")) { apply_offsets_iPhone12_5_24B156(); return 0; }
     if (!strcmp(machine, "iPhone12,8") && !strcmp(build, "24A437")) { apply_offsets_iPhone12_8_24A437(); return 0; }
     if (!strcmp(machine, "iPhone12,8") && !strcmp(build, "24A446")) { apply_offsets_iPhone12_8_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone12,8") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone12_8_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone12,8") && !strcmp(build, "24B119")) { apply_offsets_iPhone12_8_24B119(); return 0; }
     if (!strcmp(machine, "iPhone12,8") && !strcmp(build, "24B156")) { apply_offsets_iPhone12_8_24B156(); return 0; }
     if (!strcmp(machine, "iPhone13,1") && !strcmp(build, "24A437")) { apply_offsets_iPhone13_1_24A437(); return 0; }
     if (!strcmp(machine, "iPhone13,1") && !strcmp(build, "24A446")) { apply_offsets_iPhone13_1_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone13,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone13_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone13,1") && !strcmp(build, "24B119")) { apply_offsets_iPhone13_1_24B119(); return 0; }
     if (!strcmp(machine, "iPhone13,1") && !strcmp(build, "24B156")) { apply_offsets_iPhone13_1_24B156(); return 0; }
     if (!strcmp(machine, "iPhone13,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone13_2_24A437(); return 0; }
     if (!strcmp(machine, "iPhone13,2") && !strcmp(build, "24A446")) { apply_offsets_iPhone13_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone13,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone13_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone13,2") && !strcmp(build, "24B119")) { apply_offsets_iPhone13_2_24B119(); return 0; }
     if (!strcmp(machine, "iPhone13,2") && !strcmp(build, "24B156")) { apply_offsets_iPhone13_2_24B156(); return 0; }
     if (!strcmp(machine, "iPhone13,3") && !strcmp(build, "24A437")) { apply_offsets_iPhone13_3_24A437(); return 0; }
     if (!strcmp(machine, "iPhone13,3") && !strcmp(build, "24A446")) { apply_offsets_iPhone13_3_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone13,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone13_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone13,3") && !strcmp(build, "24B119")) { apply_offsets_iPhone13_3_24B119(); return 0; }
     if (!strcmp(machine, "iPhone13,3") && !strcmp(build, "24B156")) { apply_offsets_iPhone13_3_24B156(); return 0; }
     if (!strcmp(machine, "iPhone13,4") && !strcmp(build, "24A437")) { apply_offsets_iPhone13_4_24A437(); return 0; }
     if (!strcmp(machine, "iPhone13,4") && !strcmp(build, "24A446")) { apply_offsets_iPhone13_4_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone13,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone13_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone13,4") && !strcmp(build, "24B119")) { apply_offsets_iPhone13_4_24B119(); return 0; }
     if (!strcmp(machine, "iPhone13,4") && !strcmp(build, "24B156")) { apply_offsets_iPhone13_4_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_2_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,2") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,2") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_2_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,2") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_2_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,3") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_3_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,3") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_3_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,3") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_3_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,3") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_3_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,4") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_4_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,4") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_4_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,4") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_4_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,4") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_4_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,5") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_5_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,5") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_5_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,5") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_5_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,5") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_5_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,6") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_6_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,6") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_6_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,6") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_6_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,6") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_6_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,6") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_6_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,7") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_7_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,7") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_7_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,7") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_7_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,7") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_7_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,7") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_7_24B156(); return 0; }
     if (!strcmp(machine, "iPhone14,8") && !strcmp(build, "24A437")) { apply_offsets_iPhone14_8_24A437(); return 0; }
     if (!strcmp(machine, "iPhone14,8") && !strcmp(build, "24A446")) { apply_offsets_iPhone14_8_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone14,8") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone14_8_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone14,8") && !strcmp(build, "24B119")) { apply_offsets_iPhone14_8_24B119(); return 0; }
     if (!strcmp(machine, "iPhone14,8") && !strcmp(build, "24B156")) { apply_offsets_iPhone14_8_24B156(); return 0; }
     if (!strcmp(machine, "iPhone15,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone15_2_24A437(); return 0; }
     if (!strcmp(machine, "iPhone15,2") && !strcmp(build, "24A446")) { apply_offsets_iPhone15_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone15,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone15_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone15,2") && !strcmp(build, "24B119")) { apply_offsets_iPhone15_2_24B119(); return 0; }
     if (!strcmp(machine, "iPhone15,2") && !strcmp(build, "24B156")) { apply_offsets_iPhone15_2_24B156(); return 0; }
     if (!strcmp(machine, "iPhone15,3") && !strcmp(build, "24A437")) { apply_offsets_iPhone15_3_24A437(); return 0; }
     if (!strcmp(machine, "iPhone15,3") && !strcmp(build, "24A446")) { apply_offsets_iPhone15_3_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone15,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone15_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone15,3") && !strcmp(build, "24B119")) { apply_offsets_iPhone15_3_24B119(); return 0; }
     if (!strcmp(machine, "iPhone15,3") && !strcmp(build, "24B156")) { apply_offsets_iPhone15_3_24B156(); return 0; }
     if (!strcmp(machine, "iPhone15,4") && !strcmp(build, "24A437")) { apply_offsets_iPhone15_4_24A437(); return 0; }
     if (!strcmp(machine, "iPhone15,4") && !strcmp(build, "24A446")) { apply_offsets_iPhone15_4_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone15,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone15_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone15,4") && !strcmp(build, "24B119")) { apply_offsets_iPhone15_4_24B119(); return 0; }
     if (!strcmp(machine, "iPhone15,4") && !strcmp(build, "24B156")) { apply_offsets_iPhone15_4_24B156(); return 0; }
     if (!strcmp(machine, "iPhone15,5") && !strcmp(build, "24A437")) { apply_offsets_iPhone15_5_24A437(); return 0; }
     if (!strcmp(machine, "iPhone15,5") && !strcmp(build, "24A446")) { apply_offsets_iPhone15_5_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone15,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone15_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone15,5") && !strcmp(build, "24B119")) { apply_offsets_iPhone15_5_24B119(); return 0; }
     if (!strcmp(machine, "iPhone15,5") && !strcmp(build, "24B156")) { apply_offsets_iPhone15_5_24B156(); return 0; }
     if (!strcmp(machine, "iPhone16,1") && !strcmp(build, "24A437")) { apply_offsets_iPhone16_1_24A437(); return 0; }
     if (!strcmp(machine, "iPhone16,1") && !strcmp(build, "24A446")) { apply_offsets_iPhone16_1_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone16,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone16_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone16,1") && !strcmp(build, "24B119")) { apply_offsets_iPhone16_1_24B119(); return 0; }
     if (!strcmp(machine, "iPhone16,1") && !strcmp(build, "24B156")) { apply_offsets_iPhone16_1_24B156(); return 0; }
     if (!strcmp(machine, "iPhone16,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone16_2_24A437(); return 0; }
     if (!strcmp(machine, "iPhone16,2") && !strcmp(build, "24A446")) { apply_offsets_iPhone16_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone16,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone16_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone16,2") && !strcmp(build, "24B119")) { apply_offsets_iPhone16_2_24B119(); return 0; }
     if (!strcmp(machine, "iPhone16,2") && !strcmp(build, "24B156")) { apply_offsets_iPhone16_2_24B156(); return 0; }
     if (!strcmp(machine, "iPhone17,1") && !strcmp(build, "24A437")) { apply_offsets_iPhone17_1_24A437(); return 0; }
     if (!strcmp(machine, "iPhone17,1") && !strcmp(build, "24A446")) { apply_offsets_iPhone17_1_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone17,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone17_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone17,1") && !strcmp(build, "24B119")) { apply_offsets_iPhone17_1_24B119(); return 0; }
     if (!strcmp(machine, "iPhone17,1") && !strcmp(build, "24B156")) { apply_offsets_iPhone17_1_24B156(); return 0; }
     if (!strcmp(machine, "iPhone17,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone17_2_24A437(); return 0; }
     if (!strcmp(machine, "iPhone17,2") && !strcmp(build, "24A446")) { apply_offsets_iPhone17_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone17,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone17_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone17,2") && !strcmp(build, "24B119")) { apply_offsets_iPhone17_2_24B119(); return 0; }
     if (!strcmp(machine, "iPhone17,2") && !strcmp(build, "24B156")) { apply_offsets_iPhone17_2_24B156(); return 0; }
     if (!strcmp(machine, "iPhone17,3") && !strcmp(build, "24A437")) { apply_offsets_iPhone17_3_24A437(); return 0; }
     if (!strcmp(machine, "iPhone17,3") && !strcmp(build, "24A446")) { apply_offsets_iPhone17_3_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone17,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone17_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone17,3") && !strcmp(build, "24B119")) { apply_offsets_iPhone17_3_24B119(); return 0; }
     if (!strcmp(machine, "iPhone17,3") && !strcmp(build, "24B156")) { apply_offsets_iPhone17_3_24B156(); return 0; }
     if (!strcmp(machine, "iPhone17,4") && !strcmp(build, "24A437")) { apply_offsets_iPhone17_4_24A437(); return 0; }
     if (!strcmp(machine, "iPhone17,4") && !strcmp(build, "24A446")) { apply_offsets_iPhone17_4_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone17,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone17_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone17,4") && !strcmp(build, "24B119")) { apply_offsets_iPhone17_4_24B119(); return 0; }
     if (!strcmp(machine, "iPhone17,4") && !strcmp(build, "24B156")) { apply_offsets_iPhone17_4_24B156(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24A435")) { apply_offsets_iPhone17_5_24A435(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24A437")) { apply_offsets_iPhone17_5_24A437(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24A446")) { apply_offsets_iPhone17_5_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone17_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24B115")) { apply_offsets_iPhone17_5_24B115(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24B119")) { apply_offsets_iPhone17_5_24B119(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24B156")) { apply_offsets_iPhone17_5_24B156(); return 0; }
     if (!strcmp(machine, "iPhone17,5") && !strcmp(build, "24C69")) { apply_offsets_iPhone17_5_24C69(); return 0; }
     if (!strcmp(machine, "iPhone18,1") && !strcmp(build, "24A437")) { apply_offsets_iPhone18_1_24A437(); return 0; }
     if (!strcmp(machine, "iPhone18,1") && !strcmp(build, "24A446")) { apply_offsets_iPhone18_1_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone18,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone18_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone18,1") && !strcmp(build, "24B119")) { apply_offsets_iPhone18_1_24B119(); return 0; }
     if (!strcmp(machine, "iPhone18,1") && !strcmp(build, "24B156")) { apply_offsets_iPhone18_1_24B156(); return 0; }
     if (!strcmp(machine, "iPhone18,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone18_2_24A437(); return 0; }
     if (!strcmp(machine, "iPhone18,2") && !strcmp(build, "24A446")) { apply_offsets_iPhone18_2_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone18,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone18_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone18,2") && !strcmp(build, "24B119")) { apply_offsets_iPhone18_2_24B119(); return 0; }
     if (!strcmp(machine, "iPhone18,2") && !strcmp(build, "24B156")) { apply_offsets_iPhone18_2_24B156(); return 0; }
     if (!strcmp(machine, "iPhone18,3") && !strcmp(build, "24A437")) { apply_offsets_iPhone18_3_24A437(); return 0; }
     if (!strcmp(machine, "iPhone18,3") && !strcmp(build, "24A446")) { apply_offsets_iPhone18_3_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone18,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone18_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone18,3") && !strcmp(build, "24B119")) { apply_offsets_iPhone18_3_24B119(); return 0; }
     if (!strcmp(machine, "iPhone18,3") && !strcmp(build, "24B156")) { apply_offsets_iPhone18_3_24B156(); return 0; }
     if (!strcmp(machine, "iPhone18,4") && !strcmp(build, "24A437")) { apply_offsets_iPhone18_4_24A437(); return 0; }
     if (!strcmp(machine, "iPhone18,4") && !strcmp(build, "24A446")) { apply_offsets_iPhone18_4_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone18,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone18_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone18,4") && !strcmp(build, "24B119")) { apply_offsets_iPhone18_4_24B119(); return 0; }
     if (!strcmp(machine, "iPhone18,4") && !strcmp(build, "24B156")) { apply_offsets_iPhone18_4_24B156(); return 0; }
     if (!strcmp(machine, "iPhone18,5") && !strcmp(build, "24A437")) { apply_offsets_iPhone18_5_24A437(); return 0; }
     if (!strcmp(machine, "iPhone18,5") && !strcmp(build, "24A446")) { apply_offsets_iPhone18_5_24A446(); return 0; }
+    if (!strcmp(machine, "iPhone18,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPhone18_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPhone18,5") && !strcmp(build, "24B119")) { apply_offsets_iPhone18_5_24B119(); return 0; }
     if (!strcmp(machine, "iPhone18,5") && !strcmp(build, "24B156")) { apply_offsets_iPhone18_5_24B156(); return 0; }
     if (!strcmp(machine, "iPhone19,2") && !strcmp(build, "24A437")) { apply_offsets_iPhone19_2_24A437(); return 0; }
