@@ -208,15 +208,21 @@ def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
     bld = b["build"]["build"]
     ident = sanitize_id(dev, bld)
     ane = find_ane_interface(b["kexts"])
+    addr_keys = {
+        "static_kernel_base", "trace_ring_base", "trace_ring_counter", "scratch_base",
+        "text_exec_base", "host_vm_info64_control_base", "host_vm_info64_data_base",
+        "bulk_read_control_base", "bulk_read_data_base",
+        "bulk_read_ack_control_base", "bulk_read_ack_data_base",
+    }
     addresses = {}
     for k in TERMINUS_ADDRESS_KEYS:
         v = offs[k]
-        if k.endswith("_size") and k in ("host_vm_info64_size",):
-            addresses[k] = f"0x{v:x}" if isinstance(v, int) else str(v)
-        elif k == "image_size":
+        if k in addr_keys and isinstance(v, int):
+            addresses[k] = f"0x{v:016x}"
+        elif isinstance(v, int):
             addresses[k] = f"0x{v:x}"
         else:
-            addresses[k] = f"0x{v:016x}" if isinstance(v, int) and v > 0xFFFF else f"0x{v:x}"
+            addresses[k] = str(v)
     templates = []
     for slot, tname, tsize, tsha in (
         ("read", "read_template", "read_template_size", "read_template_sha256"),
