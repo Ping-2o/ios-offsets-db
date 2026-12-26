@@ -3,13 +3,13 @@
   "device": "iPhone17,5",
   "build": "24A437",
   "version": "27.0",
-  "generated_at": "2026-12-26T09:08:08Z",
+  "generated_at": "2026-12-26T10:16:56Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/d79065c6-1467-4207-b204-4c8f9d080aa1/iPhone17,5_27.0_24A437_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
     "mode": "remote",
     "kernelcache_sha256": "8364f6c6dfdd893e76b0c8d5b1bc955feca5a194f4d44d84af436a729188b809",
-    "cache_hit": false,
+    "cache_hit": true,
     "dyld": []
   },
   "kernel": {
@@ -131,7 +131,11 @@
     "vnode_getname_printable": "0xfffffff00ad9c7ac",
     "vnode_rele_internal": "0xfffffff00adb336c",
     "vnode_ref_ext": "0xfffffff00adb9384",
-    "cache_enter_locked": "0xfffffff00ad9e29c"
+    "cache_enter_locked": "0xfffffff00ad9e29c",
+    "vm_map_init": "0xfffffff00b42b3fc",
+    "vm_map_enter_impl": "0xfffffff00acac450",
+    "sbappendstream": "0xfffffff00b17aad0",
+    "fgetattrlist": "0xfffffff00ad8d7f0"
   },
   "symbolicator": {
     "matched": 5130,
@@ -192,7 +196,6 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffff008c69800, immediate caller 0xfffffff008c6837c (frame 0x2b0), consumer 0xfffffff008c52490",
       "hwxCPUSubtype 9 inferred from iPhone17,5 (A18) (--soc overrides)",
-      "readSink (237, 238) from ANE kext (result x26 -> consumer slot 0x200)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
       "readPostObjectLinkOffset 0x2710 from ANE kext (context link offset 0x2710)",
       "capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 9 (--capabilities overrides)",
@@ -207,7 +210,7 @@
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h17 / h17g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)"
     ],
-    "extra_args": ""
+    "extra_args": "--read-sink 237,238"
   },
   "offsets": [
     {
@@ -417,6 +420,276 @@
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.zeroTemplateSize",
       "confidence": "static"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_data",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_data",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_arg",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "mbuf_layout:m_ext.ext_arg",
+      "confidence": "static",
+      "evidence": "mbuf_layout_anchored_by_sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_buf",
+      "value": 32,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_ext_buf",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_free",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "mbuf_layout:m_ext.ext_free",
+      "confidence": "static",
+      "evidence": "mbuf_layout_anchored_by_sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_refflags",
+      "value": 64,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_ext_refflags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_size",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_ext_size",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_flags",
+      "value": 30,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_flags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_len",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_len",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_next",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_next",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_nextpkt",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "mbuf_layout:m_nextpkt",
+      "confidence": "static",
+      "evidence": "mbuf_layout_anchored_by_sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_type",
+      "value": 28,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_type",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_flags",
+      "value": 240,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_flags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_lastrecord",
+      "value": 152,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_lastrecord",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_mb",
+      "value": 136,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_mb",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_queue",
+      "value": 112,
+      "value_type": "hex",
+      "provenance": "alias:socket_so_rcv",
+      "confidence": "static",
+      "evidence": "0xfffffff00b17aad0"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_so",
+      "value": 160,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_so",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_tail",
+      "value": 144,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_mbtail",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_cc",
+      "value": 112,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_cc",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_ctl",
+      "value": 128,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_ctl",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_flags",
+      "value": 240,
+      "value_type": "hex",
+      "provenance": "sbcompress_sb_flags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_hiwat",
+      "value": 116,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_hiwat",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_idealsize",
+      "value": 244,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_idealsize",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_lastrecord",
+      "value": 152,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_lastrecord",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_lowat",
+      "value": 132,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_lowat",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mb",
+      "value": 136,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_mb",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mbcnt",
+      "value": 120,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_mbcnt",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mbmax",
+      "value": 124,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_mbmax",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mbtail",
+      "value": 144,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_mbtail",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_so",
+      "value": 160,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_so",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_so_rcv",
+      "value": 112,
+      "value_type": "hex",
+      "provenance": "sbappendstream_caller_so_rcv",
+      "confidence": "static",
+      "evidence": "0xfffffff00b17aad0"
     },
     {
       "category": "ipc",
@@ -678,6 +951,69 @@
     },
     {
       "category": "proc",
+      "name": "fd_ofiles",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "alias:filedesc_fd_ofiles",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0bee50"
+    },
+    {
+      "category": "proc",
+      "name": "filedesc_fd_ofiles",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "fd_lookup_helper_fd_ofiles-p_fd",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0bee50"
+    },
+    {
+      "category": "proc",
+      "name": "fileglob_fg_data",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "fgetattrlist_fg_data_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad8d7f0"
+    },
+    {
+      "category": "proc",
+      "name": "fileglob_socket",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "alias:fileglob_fg_data",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad8d7f0"
+    },
+    {
+      "category": "proc",
+      "name": "fileproc_fp_glob",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "fgetattrlist_fp_glob_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad8d7f0"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_fd",
+      "value": 208,
+      "value_type": "hex",
+      "provenance": "fd_lookup_helper_p_fd",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0bee50"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_fd_ofiles",
+      "value": 248,
+      "value_type": "hex",
+      "provenance": "fd_lookup_helper_fd_ofiles",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0bee50"
+    },
+    {
+      "category": "proc",
       "name": "proc_p_flag",
       "value": 1108,
       "value_type": "hex",
@@ -843,6 +1179,15 @@
       "provenance": "machine_load_context_saved_sp",
       "confidence": "static",
       "evidence": "0xfffffff00ab6410c"
+    },
+    {
+      "category": "thread",
+      "name": "cpu_pending_ast",
+      "value": 76,
+      "value_type": "hex",
+      "provenance": "mach_exc_ast_cpu_pending_ast",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac3ca74"
     },
     {
       "category": "thread",
@@ -1044,6 +1389,24 @@
     },
     {
       "category": "vm",
+      "name": "vm_map_entry_alias_offset",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "alias:vm_map_entry_alias",
+      "confidence": "static",
+      "evidence": "0xfffffff00acb1820"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_bitfields",
+      "value": 32,
+      "value_type": "hex",
+      "provenance": "vm_map_enter_impl_entry_qword_bitfields",
+      "confidence": "static",
+      "evidence": "0xfffffff00acadc78"
+    },
+    {
+      "category": "vm",
       "name": "vm_map_entry_end",
       "value": 24,
       "value_type": "hex",
@@ -1065,9 +1428,27 @@
       "name": "vm_map_entry_object_or_delta",
       "value": 40,
       "value_type": "hex",
-      "provenance": "vm_map_protect_entry_obj_tag",
+      "provenance": "vm_map_enter_impl_entry_tag_check",
       "confidence": "static",
-      "evidence": "0xfffffff00acb18f0"
+      "evidence": "0xfffffff00acadc84"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_object_pointer",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "alias:vm_map_entry_object_or_delta",
+      "confidence": "static",
+      "evidence": "0xfffffff00acadc84"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_size",
+      "value": 64,
+      "value_type": "hex",
+      "provenance": "vm_map_init_zone_size_VM_map_entries",
+      "confidence": "static",
+      "evidence": "0xfffffff00b42b4b0"
     },
     {
       "category": "vm",
@@ -1077,6 +1458,15 @@
       "provenance": "vm_map_protect_entry_ldp",
       "confidence": "static",
       "evidence": "0xfffffff00acb1bcc"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_submap_flag",
+      "value": 36,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_entry_submap_flag",
+      "confidence": "static",
+      "evidence": "0xfffffff00acb1804"
     },
     {
       "category": "vm",
@@ -1122,6 +1512,24 @@
       "provenance": "vm_object_deallocate_ldadd_refcount",
       "confidence": "static",
       "evidence": "0xfffffff00accc4e0"
+    },
+    {
+      "category": "vm",
+      "name": "vm_object_refcount",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "alias:vm_object_ref_count",
+      "confidence": "static",
+      "evidence": "0xfffffff00accc4e0"
+    },
+    {
+      "category": "vm",
+      "name": "vm_object_size",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "alias:vm_object_vo_un1_vou_size",
+      "confidence": "static",
+      "evidence": "0xfffffff00acd50b8"
     },
     {
       "category": "vm",

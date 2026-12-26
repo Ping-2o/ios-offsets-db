@@ -6,11 +6,20 @@
 // Generated from data/offsets.db for iPhone17,5 24A435 (kernel 81809bdf30bd19ef...)
 static void apply_offsets_iPhone17_5_24A435(void) {
     off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
     off_ipc_entry_ie_object = 0x0;
     off_ipc_port_ip_kobject = 0x50;
     off_ipc_space_is_table = 0x48;
     off_label_l_perpolicy_amfi = 0x8;
     off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
     off_proc_p_fd = 0xd0;
     off_proc_p_flag = 0x454;
     off_proc_p_list_le_next = 0x0;
@@ -53,16 +62,34 @@ static void apply_offsets_iPhone17_5_24A435(void) {
     off_vm_named_entry_size = 0x20;
     off_vm_object_ref_count = 0x28;
     off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
     sizeof_ipc_entry = 0x18;
 }
 
 // Generated from data/offsets.db for iPhone17,5 24A437 (kernel 8364f6c6dfdd893e...)
-// INCOMPLETE: 14 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_fd, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox
+// INCOMPLETE: 17 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox, off_filedesc_fd_cdir, off_fileglob_fg_flag, off_vnode_v_parent, off_vnode_v_data
 static void apply_offsets_iPhone17_5_24A437(void) {
     off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileproc_fp_glob = 0x10;
     off_ipc_entry_ie_object = 0x0;
     off_ipc_port_ip_kobject = 0x50;
     off_ipc_space_is_table = 0x48;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
     off_proc_p_flag = 0x454;
     off_proc_p_list_le_next = 0x0;
     off_proc_p_list_le_prev = 0x8;
@@ -93,10 +120,17 @@ static void apply_offsets_iPhone17_5_24A437(void) {
     off_vm_map_entry_vme_object_or_delta = 0x28;
     off_vm_object_ref_count = 0x28;
     off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
     sizeof_ipc_entry = 0x18;
     // MISSING: off_thread_machine_upcb = <not extracted for this build>;
     // MISSING: off_thread_machine_contextdata = <not extracted for this build>;
-    // MISSING: off_proc_p_fd = <not extracted for this build>;
     // MISSING: off_proc_p_name = <not extracted for this build>;
     // MISSING: off_proc_ro_p_ucred = <not extracted for this build>;
     // MISSING: off_ucred_cr_label = <not extracted for this build>;
@@ -108,15 +142,27 @@ static void apply_offsets_iPhone17_5_24A437(void) {
     // MISSING: off_vm_named_entry_size = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_amfi = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_sandbox = <not extracted for this build>;
+    // MISSING: off_filedesc_fd_cdir = <not extracted for this build>;
+    // MISSING: off_fileglob_fg_flag = <not extracted for this build>;
+    // MISSING: off_vnode_v_parent = <not extracted for this build>;
+    // MISSING: off_vnode_v_data = <not extracted for this build>;
 }
 
 // Generated from data/offsets.db for iPhone17,5 24B115 (kernel cbb317488003d3df...)
-// INCOMPLETE: 14 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_fd, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox
+// INCOMPLETE: 17 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox, off_filedesc_fd_cdir, off_fileglob_fg_flag, off_vnode_v_parent, off_vnode_v_data
 static void apply_offsets_iPhone17_5_24B115(void) {
     off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileproc_fp_glob = 0x10;
     off_ipc_entry_ie_object = 0x0;
     off_ipc_port_ip_kobject = 0x50;
     off_ipc_space_is_table = 0x48;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
     off_proc_p_flag = 0x454;
     off_proc_p_list_le_next = 0x0;
     off_proc_p_list_le_prev = 0x8;
@@ -147,10 +193,17 @@ static void apply_offsets_iPhone17_5_24B115(void) {
     off_vm_map_entry_vme_object_or_delta = 0x28;
     off_vm_object_ref_count = 0x28;
     off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
     sizeof_ipc_entry = 0x18;
     // MISSING: off_thread_machine_upcb = <not extracted for this build>;
     // MISSING: off_thread_machine_contextdata = <not extracted for this build>;
-    // MISSING: off_proc_p_fd = <not extracted for this build>;
     // MISSING: off_proc_p_name = <not extracted for this build>;
     // MISSING: off_proc_ro_p_ucred = <not extracted for this build>;
     // MISSING: off_ucred_cr_label = <not extracted for this build>;
@@ -162,15 +215,27 @@ static void apply_offsets_iPhone17_5_24B115(void) {
     // MISSING: off_vm_named_entry_size = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_amfi = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_sandbox = <not extracted for this build>;
+    // MISSING: off_filedesc_fd_cdir = <not extracted for this build>;
+    // MISSING: off_fileglob_fg_flag = <not extracted for this build>;
+    // MISSING: off_vnode_v_parent = <not extracted for this build>;
+    // MISSING: off_vnode_v_data = <not extracted for this build>;
 }
 
 // Generated from data/offsets.db for iPhone17,5 24B156 (kernel de8b6ffd267ba1a1...)
-// INCOMPLETE: 14 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_fd, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox
+// INCOMPLETE: 17 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox, off_filedesc_fd_cdir, off_fileglob_fg_flag, off_vnode_v_parent, off_vnode_v_data
 static void apply_offsets_iPhone17_5_24B156(void) {
     off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileproc_fp_glob = 0x10;
     off_ipc_entry_ie_object = 0x0;
     off_ipc_port_ip_kobject = 0x50;
     off_ipc_space_is_table = 0x48;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
     off_proc_p_flag = 0x454;
     off_proc_p_list_le_next = 0x0;
     off_proc_p_list_le_prev = 0x8;
@@ -201,10 +266,17 @@ static void apply_offsets_iPhone17_5_24B156(void) {
     off_vm_map_entry_vme_object_or_delta = 0x28;
     off_vm_object_ref_count = 0x28;
     off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
     sizeof_ipc_entry = 0x18;
     // MISSING: off_thread_machine_upcb = <not extracted for this build>;
     // MISSING: off_thread_machine_contextdata = <not extracted for this build>;
-    // MISSING: off_proc_p_fd = <not extracted for this build>;
     // MISSING: off_proc_p_name = <not extracted for this build>;
     // MISSING: off_proc_ro_p_ucred = <not extracted for this build>;
     // MISSING: off_ucred_cr_label = <not extracted for this build>;
@@ -216,15 +288,27 @@ static void apply_offsets_iPhone17_5_24B156(void) {
     // MISSING: off_vm_named_entry_size = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_amfi = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_sandbox = <not extracted for this build>;
+    // MISSING: off_filedesc_fd_cdir = <not extracted for this build>;
+    // MISSING: off_fileglob_fg_flag = <not extracted for this build>;
+    // MISSING: off_vnode_v_parent = <not extracted for this build>;
+    // MISSING: off_vnode_v_data = <not extracted for this build>;
 }
 
 // Generated from data/offsets.db for iPhone17,5 24C69 (kernel 1fa9ea4ccb4fe4f0...)
-// INCOMPLETE: 14 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_fd, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox
+// INCOMPLETE: 17 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox, off_filedesc_fd_cdir, off_fileglob_fg_flag, off_vnode_v_parent, off_vnode_v_data
 static void apply_offsets_iPhone17_5_24C69(void) {
     off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileproc_fp_glob = 0x10;
     off_ipc_entry_ie_object = 0x0;
     off_ipc_port_ip_kobject = 0x50;
     off_ipc_space_is_table = 0x48;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
     off_proc_p_flag = 0x454;
     off_proc_p_list_le_next = 0x0;
     off_proc_p_list_le_prev = 0x8;
@@ -255,10 +339,17 @@ static void apply_offsets_iPhone17_5_24C69(void) {
     off_vm_map_entry_vme_object_or_delta = 0x28;
     off_vm_object_ref_count = 0x30;
     off_vm_object_vo_un1_vou_size = 0x20;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
     sizeof_ipc_entry = 0x18;
     // MISSING: off_thread_machine_upcb = <not extracted for this build>;
     // MISSING: off_thread_machine_contextdata = <not extracted for this build>;
-    // MISSING: off_proc_p_fd = <not extracted for this build>;
     // MISSING: off_proc_p_name = <not extracted for this build>;
     // MISSING: off_proc_ro_p_ucred = <not extracted for this build>;
     // MISSING: off_ucred_cr_label = <not extracted for this build>;
@@ -270,6 +361,10 @@ static void apply_offsets_iPhone17_5_24C69(void) {
     // MISSING: off_vm_named_entry_size = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_amfi = <not extracted for this build>;
     // MISSING: off_label_l_perpolicy_sandbox = <not extracted for this build>;
+    // MISSING: off_filedesc_fd_cdir = <not extracted for this build>;
+    // MISSING: off_fileglob_fg_flag = <not extracted for this build>;
+    // MISSING: off_vnode_v_parent = <not extracted for this build>;
+    // MISSING: off_vnode_v_data = <not extracted for this build>;
 }
 
 int lara_apply_generated_offsets(const char *machine, const char *build) {

@@ -1,11 +1,20 @@
 // Generated from data/offsets.db for iPhone17,5 24A435 (kernel 81809bdf30bd19ef...)
 static void apply_offsets_iPhone17_5_24A435(void) {
     off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
     off_ipc_entry_ie_object = 0x0;
     off_ipc_port_ip_kobject = 0x50;
     off_ipc_space_is_table = 0x48;
     off_label_l_perpolicy_amfi = 0x8;
     off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
     off_proc_p_fd = 0xd0;
     off_proc_p_flag = 0x454;
     off_proc_p_list_le_next = 0x0;
@@ -48,5 +57,15 @@ static void apply_offsets_iPhone17_5_24A435(void) {
     off_vm_named_entry_size = 0x20;
     off_vm_object_ref_count = 0x28;
     off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
     sizeof_ipc_entry = 0x18;
 }
