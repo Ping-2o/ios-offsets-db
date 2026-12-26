@@ -33,6 +33,7 @@ IPSW_TAG=""
 OF2_ARGS=""
 WATCH="true"
 NIGHTLY_ACTION=""
+SIGNING_KEY="${OFFSETS_SIGNING_KEY:-}"
 
 usage() {
   sed -n '2,20p' "$0"
@@ -53,6 +54,7 @@ Options:
   --symbolicator-ref SHA    symbolicator ref (default pinned)
   --ipsw-tag TAG            ipsw release tag (empty=latest)
   --of2-args "ARGS"         extra OffsetFinder2 args (e.g. "--read-sink 237,238" for fixed 27.3+ ANE)
+  --signing-key PATH        Ed25519 private key for local profile signing (or env OFFSETS_SIGNING_KEY)
   --devices-file FILE       read device IDs from FILE (whitespace/comma separated, # comments skipped)
   --builds-file FILE        read build IDs from FILE (whitespace/comma separated, # comments skipped)
   --nightly-on              set repo variable OFFSETS_NIGHTLY=true (enables cron 03:17 UTC sweep)
@@ -84,6 +86,7 @@ while [ $# -gt 0 ]; do
     --symbolicator-ref) SYMBOLICATOR_REF="$2"; shift 2 ;;
     --ipsw-tag) IPSW_TAG="$2"; shift 2 ;;
     --of2-args) OF2_ARGS="$2"; shift 2 ;;
+    --signing-key) SIGNING_KEY="$2"; shift 2 ;;
     --devices-file) DEVICES="$(read_list_file "$2")"; shift 2 ;;
     --builds-file) BUILDS="$(read_list_file "$2")"; shift 2 ;;
     --nightly-on) NIGHTLY_ACTION="on"; shift ;;
@@ -213,7 +216,13 @@ python3 scripts/ingest.py --builds-dir data/builds --db data/offsets.db \
   --csv data/offsets.csv --kexts-csv data/kexts.csv --index data/index.json --readme data/README.md \
   --baseline baseline/known_24A435.json "${args[@]}"
 python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
+if [ -z "$SIGNING_KEY" ] || [ ! -f "$SIGNING_KEY" ]; then
+  echo "local mode needs --signing-key PATH (or OFFSETS_SIGNING_KEY) to sign profiles" >&2
+  exit 1
+fi
 rm -rf profiles
-python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles
-python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db --baseline baseline/known_24A435.json
+python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles \
+  --signing-key "$SIGNING_KEY" --public-key signing/public_key.pem
+python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db \
+  --baseline baseline/known_24A435.json --public-key signing/public_key.pem
 echo "local batch done; inspect data/offsets.db, data/builds/ and profiles/"

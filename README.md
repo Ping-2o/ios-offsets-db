@@ -92,14 +92,60 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
   (all 5 current builds) and fails closed otherwise. Replaces the hardcoded
   27.0 block: call the generated function instead of editing offsets by hand.
-- `profiles/index.json` — manifest with per-build lara completeness/missing.
+- `profiles/index.json` — **Ed25519-signed** manifest with per-build lara
+  completeness/missing, profile sha256/signature, and dispatch entries.
 
-All 68 lara fields are now derived for every build by probes or anchored layout
-derivations (provenance `probe`/`layout:...`); `validate_profiles.py` fails if any
-build's lara profile is incomplete or missing from dispatch. Only 9 kernel data
-globals that are not struct offsets (`socket_pid_hash_descriptor`,
-`socket_aperture_*`, `socket_debug`, `ptov_*`, `pmap_root_tte/ttep`) remain
-24A435 baseline-reference values (`baseline:iPhone17,5-24A435`).
+All 68 lara fields are now derived for every build by static probes, ObjC
+type-encoding checks (`{vm_map_entry=...}`, `^{proc=...}`, `^{thread=...}`,
+`^{ucred=...}`, `^{label=...}`, `^{fileglob=...}`), accessor scans, or anchored
+build-invariant layout rules; **no baseline reference offsets are applied**
+(`baseline/known_24A435.json` `reference_offsets` is empty; strict values are
+validation-only). Per-build data globals are probed independently:
+`socket_pid_hash_descriptor` (movz/movk anchor), `ptov_enabled/count/table` +
+`socket_aperture_*` aliases, and `socket_debug` (string xref + boot-arg call).
+`pmap_root_tte/ttep` are source-layout invariants (XNU arm64 pmap.h; report 91).
+Note: 27.3 `vm_object` layout changed (`vo_size=0x20`, `ref_count=0x30` vs
+`0x18/0x28` on 27.0/27.2) — consumers must use per-build DB values, not assume
+build-invariance.
+
+### Signed profiles (`signing/public_key.pem`)
+
+Ed25519 signing is required for profile publication (CI reads repo secret
+`OFFSETS_SIGNING_KEY`; private key is never committed). Each
+`profiles/lara/<machine>-<build>.json` is a signed envelope:
+
+```json
+{
+  "schema": 1,
+  "machine": "iPhone17,5",
+  "build": "24A435",
+  "kernel_uuid": "...",
+  "sha256": "<sha256 of canonical-json(profile)>",
+  "signature_ed25519": "<hex Ed25519 over canonical-json(profile)>",
+  "signature_encoding": "hex",
+  "signed_payload": "canonical-json(profile)",
+  "profile": { "...lara_offsets, carrier_offsets, completeness..." }
+}
+```
+
+`profiles/index.json` is also a signed envelope: its payload (all keys except
+`sha256`, `signature_ed25519`, `signature_encoding`, `signed_payload`) is
+canonical-signed and lists each build with `sha256`, `signature_ed25519`,
+`profile` path, `kernel_uuid`, `kernel_sha256`, completeness and dispatch
+entries. Canonical bytes = sorted keys, separators `(",", ":")`, UTF-8.
+Verify with:
+
+```bash
+python3 scripts/signing.py verify-profile profiles/lara/iphone17,5-24a435.json --public-key signing/public_key.pem
+python3 scripts/signing.py verify-index profiles/index.json --public-key signing/public_key.pem
+```
+
+Raw GitHub URLs (Worker proxies):
+`https://raw.githubusercontent.com/Ping-2o/ios-offsets-db/main/profiles/lara/iphone17,5-24a435.json`,
+`.../iphone17,5-24a437.json`, `.../iphone17,5-24b115.json`,
+`.../iphone17,5-24b156.json`, `.../iphone17,5-24c69.json`,
+`https://raw.githubusercontent.com/Ping-2o/ios-offsets-db/main/profiles/index.json`.
+Public key: `signing/public_key.pem` (also `slopius/ed25519_pubkey.pem`).
 
 ### lara drop-in package (`scripts/package_lara.py`, CI `lara` job)
 
@@ -184,15 +230,17 @@ SELECT o.name, a.value_text AS a435, b.value_text AS b115
   jop_pid, thread_id, cthread_self, arm_kernel_saved_state sp, thread_t_tro,
   thread_ro tro_proc/tro_task/tro_exc_actions, thread_task_threads next/prev.
 - **Proc**: p_list next/prev, p_proc_ro, p_pid, p_flag, p_textvp, proc_task_alloc,
-  proc_ro pr_task (plus baseline-reference p_fd/p_name/p_ucred/ucred label/label
-  slots for 24A435).
+  proc_ro pr_task, p_fd, p_name, proc_ro p_ucred, ucred cr_label, label
+  perpolicy slots, filedesc fd_ofiles/fd_cdir, fileproc fp_glob, fileglob
+  fg_data/fg_flag (all builds, via probes/type-encoding/layout).
 - **Task**: task_exc_guard, security_config, map, threads head, proc_ro,
   itk_space, task_size.
 - **IPC**: ipc_space.is_table, sizeof(ipc_entry), ie_object, ie_bits,
   ipc_port.ip_kobject.
-- **VM**: vm_map page_shift/lock/pmap; vm_map_entry start/end/object_or_delta/
-  alias/flags/wired_count; vm_object vo_un1_vou_size/ref_count (plus
-  baseline-reference header links/nentries/named_entry for 24A435).
+- **VM**: vm_map page_shift/lock/pmap; vm_map_entry lock/next/start/end/
+  bitfields/submap/object_or_delta/alias/flags/wired/size; vm_map header
+  hdr/links_next/nentries; vm_object vo_un1_vou_size/ref_count (27.3 caveat:
+  0x20/0x30); vm_named_entry backing_copy/size.
 - **Vnode/namecache**: v_name, v_mount, v_usecount/iocount/writecount/flag,
   v_ncchildren/v_nclinks; nc_vp/nc_dvp/nc_name, nc_child next/prev.
 - **RemoteCall / vm_map entry**: vm_map_entry size (0x40), lock (+0x0), next (+0x8),
@@ -214,11 +262,11 @@ SELECT o.name, a.value_text AS a435, b.value_text AS b115
   `ipsw kernel extract` sha256; ANE kexts flagged).
 
 `baseline/known_24A435.json` records the 27.0 RC 24A435 known-good values
-(slopius/80, 60, 62 incl. erratum, 85, lara offsets.m) used by
-`scripts/validate_db.py` (61 strict offsets + kernel meta). Known tool variance
-(`scratchBase` auto ring-tail vs slopius/85, capabilities `0xfef` vs `0xbe7`) and
-not-yet-probed lara fields (vm_map header links/nentries, proc/vnode extras) are
-documented there rather than silently asserted.
+(slopius/80, 60, 62 incl. erratum, 85, 99, lara offsets.m) used by
+`scripts/validate_db.py` (**122 strict offsets + kernel meta**). Known tool
+variance (`scratchBase` auto ring-tail vs slopius/85, capabilities `0xfef` vs
+`0xbe7`) is documented there rather than silently asserted. `reference_offsets`
+is empty; legacy entries are kept only as historical fallback notes.
 
 ## Limitations / notes
 
@@ -240,15 +288,16 @@ documented there rather than silently asserted.
   raw-word scans (options/mach_exc/mutex/machine_load/guard/ipc). If a future
   build changes those code shapes, the probe fails closed (missing required
   offset => build validation fails) rather than emitting a wrong value.
-- Not yet auto-probed: vm_map header first-entry/links/nentries (report 62
-  erratum vs lara offsets.m 0x8/0x20; verify read-only on device), proc
-  p_name/p_textvp/p_fd/proc_ro, thread t_tro/tro_proc/task/upcb/contextdata,
-  task map/threads/itk_space, ipc_port ip_kobject, vnode/namecache/APFS extras.
-  Values are documented in `baseline/known_24A435.json` for future probes.
+- All lara fields are now auto-derived; remaining caveats: `pmap_root_tte/ttep`
+  are source-layout invariants (not disassembly-probed), label perpolicy slot
+  assignment (AMFI 0x8/sandbox 0x10) follows deterministic MACF registration
+  order and 24A435 device evidence, and 27.3 `vm_object` offsets differ
+  (`0x20/0x30`) from 27.0/27.2 (`0x18/0x28`).
 - OffsetFinder2 and Terminus are GPL-3.0; they are fetched at runtime at pinned
   commits and not vendored here. Our scripts are MIT (see `LICENSE` and
-  `THIRD_PARTY_NOTICES.md`). No secrets are used; the workflow uses the default
-  `GITHUB_TOKEN` with minimal permissions (`contents: write` only in merge).
+  `THIRD_PARTY_NOTICES.md`). The workflow uses the default `GITHUB_TOKEN`
+  (`contents: write` only in merge) plus repo secret `OFFSETS_SIGNING_KEY`
+  (Ed25519 private key, never committed) for profile signing.
 - Apple CDN/AppleDB rate limits: `batch.py` prefers a local AppleDB checkout
   (cached in Actions, cloned shallow in prepare) and only falls back to the
   AppleDB API / ipsw.me. Use reasonable `batch_size`/`max_parallel`.

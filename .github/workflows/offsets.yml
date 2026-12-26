@@ -528,16 +528,39 @@ jobs:
           set -euo pipefail
           python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
 
-      - name: Export Terminus + lara profiles from DB
+      - name: Prepare Ed25519 signing key from GitHub secret
+        env:
+          SIGNING_KEY: ${{ secrets.OFFSETS_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SIGNING_KEY:-}" ]; then
+            echo "::error::OFFSETS_SIGNING_KEY repository secret is not set; refusing to publish unsigned profiles"
+            exit 1
+          fi
+          key="$RUNNER_TEMP/offsets_signing_key.pem"
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          chmod 600 "$key"
+          openssl pkey -in "$key" -noout
+          openssl pkey -in "$key" -pubout -out "$RUNNER_TEMP/derived_pub.pem"
+          cmp -s "$RUNNER_TEMP/derived_pub.pem" signing/public_key.pem || {
+            echo "::error::signing secret does not match committed signing/public_key.pem"
+            exit 1
+          }
+
+      - name: Export + sign Terminus/lara profiles from DB
         run: |
           set -euo pipefail
           rm -rf profiles
-          python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles
+          python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles \
+            --signing-key "$RUNNER_TEMP/offsets_signing_key.pem" \
+            --public-key signing/public_key.pem
 
-      - name: Validate generated profiles (fail-closed)
+      - name: Validate generated + signed profiles (fail-closed)
         run: |
           set -euo pipefail
-          python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db --baseline baseline/known_24A435.json
+          python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db \
+            --baseline baseline/known_24A435.json --public-key signing/public_key.pem
 
       - name: Commit database + exports + profiles
         if: env.IN_COMMIT_DB == 'true'
@@ -582,6 +605,7 @@ jobs:
             data/builds/**/*.json
             profiles/**/*.json
             profiles/**/*.m
+            profiles/**/*.h
             profiles/**/*.c
           retention-days: 30
 
@@ -628,6 +652,8 @@ jobs:
           set -euo pipefail
           python3 scripts/package_lara.py \
             --db artifact_db/data/offsets.db \
+            --profiles-dir artifact_db/profiles \
+            --public-key signing/public_key.pem \
             --out-dir dist/lara \
             --device "$LARA_DEVICE" \
             --build "$LARA_BUILD" | tee dist_lara_summary.json

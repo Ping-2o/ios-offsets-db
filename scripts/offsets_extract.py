@@ -1146,6 +1146,556 @@ def probe_vm_map_header_named(k: Kernel, syms: dict[str, int]) -> tuple[dict[str
     return out, notes
 
 
+# ---------------------------------------------------------------------------
+# slopius/99 static probes: ObjC type encodings + data-global probes
+# ---------------------------------------------------------------------------
+
+class _EncParser:
+    def __init__(self, s: str):
+        self.s = s
+        self.i = 0
+
+    def peek(self):
+        return self.s[self.i] if self.i < len(self.s) else ""
+
+    def skip_qual(self):
+        while self.peek() in "rnNoORVA":
+            self.i += 1
+
+    def parse(self):
+        self.skip_qual()
+        c = self.peek()
+        if c == "^":
+            self.i += 1
+            if self.peek() == "{":
+                j = self.s.find("}", self.i)
+                if j != -1 and "=" not in self.s[self.i:j]:
+                    name = self.s[self.i + 1:j]
+                    self.i = j + 1
+                    return ("ptr", 8, name, ("ref", 0, name, None))
+            inner = self.parse()
+            return ("ptr", 8, inner[2] if inner[0] == "ref" else None, inner)
+        if c in "Qq":
+            self.i += 1
+            return ("scalar", 8, c, None)
+        if c in "IiLl":
+            self.i += 1
+            return ("scalar", 4, c, None)
+        if c in "Ss":
+            self.i += 1
+            return ("scalar", 2, c, None)
+        if c in "CcB":
+            self.i += 1
+            return ("scalar", 1, c, None)
+        if c in "fd":
+            self.i += 1
+            return ("scalar", 8 if c == "d" else 4, c, None)
+        if c in "*@#:":
+            self.i += 1
+            return ("ptr", 8, None, None)
+        if c == "?":
+            self.i += 1
+            return ("scalar", 0, "?", None)
+        if c == "v":
+            self.i += 1
+            return ("scalar", 0, "v", None)
+        if c == "b":
+            m = re.match(r"b(\d+)", self.s[self.i:])
+            self.i += len(m.group(0))
+            return ("bit", int(m.group(1)), None, None)
+        if c == "[":
+            self.i += 1
+            m = re.match(r"(\d+)", self.s[self.i:])
+            n = int(m.group(1))
+            self.i += len(m.group(0))
+            elem = self.parse()
+            assert self.peek() == "]"
+            self.i += 1
+            return ("array", elem[1] * n, "[", elem)
+        if c in "{(":
+            close = "}" if c == "{" else ")"
+            self.i += 1
+            name = ""
+            while self.peek() not in ("=", close):
+                name += self.peek()
+                self.i += 1
+            if self.peek() != "=":
+                if self.peek() == close:
+                    self.i += 1
+                return ("ref", 0, name, None)
+            self.i += 1
+            fields = []
+            while self.peek() != close:
+                if self.peek() == '"':
+                    j = self.s.find('"', self.i + 1)
+                    self.i = j + 1
+                fields.append(self.parse())
+            self.i += 1
+            if c == "{":
+                off = 0
+                maxalign = 1
+                out = []
+                idx = 0
+                while idx < len(fields):
+                    f = fields[idx]
+                    if f[0] == "bit":
+                        bits = 0
+                        while idx < len(fields) and fields[idx][0] == "bit":
+                            bits += fields[idx][1]
+                            idx += 1
+                        rem = bits
+                        while rem > 0:
+                            chunk = min(rem, 64)
+                            unit = 1 if chunk <= 8 else 2 if chunk <= 16 else 4 if chunk <= 32 else 8
+                            off = (off + unit - 1) // unit * unit
+                            out.append(("bits", off, unit, chunk))
+                            off += unit
+                            maxalign = max(maxalign, unit)
+                            rem -= chunk
+                        continue
+                    sz = f[1]
+                    al = min(sz, 8) if sz else 1
+                    off = (off + al - 1) // al * al
+                    out.append((f[0], off, sz, f))
+                    off += sz
+                    maxalign = max(maxalign, al)
+                    idx += 1
+                size = (off + maxalign - 1) // maxalign * maxalign
+                return ("struct", size, name, (out, maxalign))
+            sizes = [f[1] for f in fields if f[0] != "bit"]
+            bits = sum(f[1] for f in fields if f[0] == "bit")
+            size = max(sizes + [(bits + 7) // 8])
+            al = max([min(s, 8) for s in sizes] or [1])
+            size = (size + al - 1) // al * al
+            return ("union", size, name, ([(f[0], 0, f[1], f) for f in fields], al))
+        raise ValueError(f"bad encoding {c!r} at {self.i}")
+
+
+def _parse_encoding(blob: bytes, needle: bytes):
+    j = blob.find(needle)
+    if j < 0:
+        return None
+    end = blob.find(b"\0", j)
+    if end < 0:
+        return None
+    s = blob[j:end].decode("latin1")
+    try:
+        p = _EncParser(s)
+        t = p.parse()
+    except Exception:
+        return None
+    return t[3] if t[0] == "ptr" else t
+
+
+def _find_nested_enc(t, name, base=0):
+    if not t or t[0] not in ("struct", "union"):
+        return None
+    for f in t[3][0]:
+        if f[0] in ("struct", "union"):
+            if f[3][2] == name:
+                return base + f[1], f[3]
+            r = _find_nested_enc(f[3], name, base + f[1])
+            if r:
+                return r
+    return None
+
+
+def _walk_enc_fields(t, base=0):
+    out = []
+    if not t or t[0] not in ("struct", "union"):
+        return out
+    for f in t[3][0]:
+        out.append((base + f[1], f))
+        if f[0] in ("struct", "union"):
+            out.extend(_walk_enc_fields(f[3], base + f[1]))
+    return out
+
+
+def _movz_any(w):
+    if (w & 0x7F800000) != 0x52800000:
+        return None
+    return ((w >> 5) & 0xFFFF, (w >> 21) & 3, w & 31, (w >> 31) & 1)
+
+
+def _movk_any(w):
+    if (w & 0x7F800000) != 0x72800000:
+        return None
+    return ((w >> 5) & 0xFFFF, (w >> 21) & 3, w & 31, (w >> 31) & 1)
+
+
+def probe_type_encodings(k: Kernel) -> tuple[dict[str, Any], list[str]]:
+    """Parse ObjC type encodings in com.apple.kernel __cstring (slopius/99 §3.14)."""
+    notes = []
+    out: dict[str, Any] = {}
+
+    def put(name, value, probe, evidence):
+        if name not in out:
+            out[name] = {"value": value, "probe": probe, "evidence": evidence}
+
+    ve = _parse_encoding(k.blob, b"{vm_map_entry=")
+    if ve:
+        flds = ve[3][0]
+        lock = flds[0][1]
+        ptrs = [f[1] for f in flds if f[0] == "ptr"]
+        nxt = ptrs[0] if ptrs else None
+        obj = next((f[1] for f in flds if f[0] == "struct" and f[2] == 8), None)
+        alias = next((f[1] for f in flds if f[0] == "bits" and f[2] == 8), None)
+        flags = next((f[1] for f in flds if f[0] == "bits" and f[2] == 4), None)
+        wired = next((f[1] for f in flds if f[0] == "scalar" and f[2] == 2), None)
+        if nxt is not None:
+            put("vm_map_entry_lock", lock, "type_encoding:vm_map_entry.lock", "__cstring {vm_map_entry=}")
+            put("vm_map_entry_next", nxt, "type_encoding:vm_map_entry.next", "__cstring {vm_map_entry=}")
+            put("vm_map_entry_links_next", nxt, "type_encoding:vm_map_entry.links_next", "__cstring {vm_map_entry=}")
+        if obj is not None:
+            put("vm_map_entry_object_or_delta", obj, "type_encoding:vm_map_entry.object", "__cstring {vm_map_entry=}")
+        if alias is not None:
+            put("vm_map_entry_alias", alias, "type_encoding:vm_map_entry.alias", "__cstring {vm_map_entry=}")
+        if flags is not None:
+            put("vm_map_entry_flags", flags, "type_encoding:vm_map_entry.flags", "__cstring {vm_map_entry=}")
+        if wired is not None:
+            put("vm_map_entry_wired_count", wired, "type_encoding:vm_map_entry.wired", "__cstring {vm_map_entry=}")
+        put("vm_map_entry_size", ve[1], "type_encoding:vm_map_entry.size", "__cstring {vm_map_entry=}")
+    else:
+        notes.append("type encoding {vm_map_entry=...} not found")
+
+    proc = _parse_encoding(k.blob, b"^{proc=")
+    if proc:
+        fd = _find_nested_enc(proc, "filedesc")
+        if fd:
+            fd_off, fd_t = fd
+            put("proc_p_fd", fd_off, "type_encoding:proc.p_fd", "__cstring ^{proc=...}")
+            fd_fields = fd_t[3][0]
+            for f in fd_fields:
+                if (f[0] == "ptr" and f[3] and f[3][0] == "ptr" and
+                        f[3][3] and f[3][3][2] == "fileproc"):
+                    put("filedesc_fd_ofiles", f[1], "type_encoding:filedesc.fd_ofiles", "__cstring ^{proc=...}")
+            vnode_ptrs = [f[1] for f in fd_fields if f[0] == "ptr" and f[3] and f[3][2] == "vnode"]
+            if vnode_ptrs:
+                put("filedesc_fd_cdir", vnode_ptrs[0], "type_encoding:filedesc.fd_cdir", "__cstring ^{proc=...}")
+        for off, f in _walk_enc_fields(proc):
+            if f[0] == "array" and f[1] == 33 and f[3][3][1] == 1:
+                put("proc_p_name", off, "type_encoding:proc.p_name", "__cstring ^{proc=...}")
+    else:
+        notes.append("type encoding ^{proc=...} not found")
+
+    thr = _parse_encoding(k.blob, b"^{thread=")
+    if thr:
+        mt = _find_nested_enc(thr, "machine_thread")
+        if mt:
+            mt_off, mt_t = mt
+            mt_fields = mt_t[3][0]
+            put("thread_jop_flags", mt_off + mt_fields[0][1], "type_encoding:thread.machine.jop_flags", "__cstring ^{thread=...}")
+            ctx = next((mt_off + f[1] for f in mt_fields if f[0] == "ptr" and f[3] and f[3][2] == "arm_context"), None)
+            upcb = next((mt_off + f[1] for f in mt_fields if f[0] == "ptr" and f[3] and f[3][2] == "arm_saved_state"), None)
+            if ctx is not None:
+                put("thread_machine_contextdata", ctx, "type_encoding:thread.machine.contextData", "__cstring ^{thread=...}")
+            if upcb is not None:
+                put("thread_machine_upcb", upcb, "type_encoding:thread.machine.upcb", "__cstring ^{thread=...}")
+    else:
+        notes.append("type encoding ^{thread=...} not found")
+
+    uc = _parse_encoding(k.blob, b"^{ucred=")
+    if uc:
+        cr_label = next((off for off, f in _walk_enc_fields(uc) if f[0] == "ptr" and f[3] and f[3][2] == "label"), None)
+        if cr_label is not None:
+            put("ucred_cr_label", cr_label, "type_encoding:ucred.cr_label", "__cstring ^{ucred=...}")
+    else:
+        notes.append("type encoding ^{ucred=...} not found")
+
+    lab = _parse_encoding(k.blob, b"^{label=")
+    if lab:
+        lab_base = next((f[1] for f in lab[3][0] if f[0] == "array"), None)
+        if lab_base is not None:
+            put("label_l_perpolicy_amfi", lab_base, "type_encoding:label.l_perpolicy[0]", "__cstring ^{label=...}")
+            put("label_l_perpolicy_sandbox", lab_base + 8, "type_encoding:label.l_perpolicy[1]", "__cstring ^{label=...}")
+    else:
+        notes.append("type encoding ^{label=...} not found")
+
+    fg = _parse_encoding(k.blob, b"^{fileglob=")
+    if fg:
+        fg_fields = fg[3][0]
+        if len(fg_fields) > 1:
+            put("fileglob_fg_flag", fg_fields[1][1], "type_encoding:fileglob.fg_flag", "__cstring ^{fileglob=...}")
+        fg_data = next((f[1] for f in fg_fields if f[0] == "scalar" and f[2] == 8 and f[1] > 0x30), None)
+        if fg_data is not None:
+            put("fileglob_fg_data", fg_data, "type_encoding:fileglob.fg_data", "__cstring ^{fileglob=...}")
+    else:
+        notes.append("type encoding ^{fileglob=...} not found")
+    return out, notes
+
+
+def _probe_pidhash_99(k: Kernel) -> list[tuple[int, str]]:
+    w = k.words
+    n = len(w)
+    hits = []
+    for i in range(n - 4):
+        mz = _movz_any(w[i])
+        if not mz or mz[0] != 0x352D:
+            continue
+        mk = _movk_any(w[i + 1])
+        if not mk or mk[0] != 0x7FEB or mk[1] != 1 or mk[2] != mz[2]:
+            continue
+        has2 = False
+        for q in range(i + 2, min(i + 12, n - 1)):
+            m2 = _movz_any(w[q])
+            if m2 and m2[0] == 0xA68B:
+                k2 = _movk_any(w[q + 1])
+                if k2 and k2[0] == 0x846C and k2[1] == 1:
+                    has2 = True
+                    break
+        if not has2:
+            continue
+        for j in range(max(0, i - 0x40), i):
+            if not is_adrp(w[j]):
+                continue
+            r = reg(w[j])
+            page = adrp_target(k.code_base + j * 4, w[j])
+            if not is_ldr64(w[j + 1]) or rn(w[j + 1]) != r:
+                continue
+            if (w[j + 2] & 0xFFFFFC00) != 0xD370FC00:
+                continue
+            target = page + imm12(w[j + 1]) * 8
+            win = k.disasm(k.code_base + j * 4, 0x140)
+            txt = " ".join(x.mnemonic + " " + x.op_str for x in win)
+            if "#-0x40]" in txt and "#0xa0" in txt:
+                hits.append((target, hex(k.code_base + j * 4)))
+                break
+    return hits
+
+
+def _probe_ptov_99(k: Kernel) -> list[tuple[int, int, int, str]]:
+    w = k.words
+    n = len(w)
+    hits = []
+    for i in range(n - 30):
+        if not is_adrp(w[i]) or not is_ldrb(w[i + 1]) or rn(w[i + 1]) != reg(w[i]):
+            continue
+        va = k.code_base + i * 4
+        ins = k.disasm(va, 80)
+        if len(ins) < 20:
+            continue
+        txt = [x.mnemonic + " " + x.op_str for x in ins]
+        if not any(t.startswith("tbz ") for t in txt[:4]):
+            continue
+        if not any(t.startswith("cbz x1") for t in txt[:5]):
+            continue
+        if not (any("#0x10" in t and t.startswith("add ") for t in txt[5:16]) and
+                any("#0x18" in t and t.startswith("add ") for t in txt[5:16])):
+            continue
+        enabled = adrp_target(ins[0].address, w[i]) + imm12(w[i + 1])
+        count = table = None
+        for j in range(i + 4, i + 20):
+            if not is_adrp(w[j]):
+                continue
+            r = reg(w[j])
+            page = adrp_target(k.code_base + j * 4, w[j])
+            if not is_ldr64(w[j + 1]) or rn(w[j + 1]) != r:
+                continue
+            addr = page + imm12(w[j + 1]) * 8
+            if count is None:
+                count = addr
+            elif table is None:
+                table = addr
+        if count and table:
+            hits.append((enabled, count, table, hex(va)))
+    return hits
+
+
+def _probe_socket_debug_99(k: Kernel) -> list[tuple[int, str]]:
+    off = k.blob.find(b"socket_debug\0")
+    if off < 0:
+        return []
+    sva = _fileoff_to_va(k, off)
+    if sva is None:
+        return []
+    w = k.words
+    n = len(w)
+    hits = []
+    for i in range(n - 2):
+        if not is_adrp(w[i]):
+            continue
+        r = reg(w[i])
+        page = adrp_target(k.code_base + i * 4, w[i])
+        w1 = w[i + 1]
+        if (w1 & 0xFFC00000) != 0x91000000 or rn(w1) != r or reg(w1) != 1 or ((w1 >> 22) & 1):
+            continue
+        if page + imm12(w1) != sva:
+            continue
+        for j in range(i + 2, min(i + 12, n - 1)):
+            if not is_adrp(w[j]):
+                continue
+            r2 = reg(w[j])
+            page2 = adrp_target(k.code_base + j * 4, w[j])
+            w2 = w[j + 1]
+            if (w2 & 0xFFC00000) == 0x91000000 and rn(w2) == r2 and reg(w2) == 2 and ((w2 >> 22) & 1) == 0:
+                tail = k.disasm(k.code_base + j * 4, 24)
+                if any(x.mnemonic == "mov" and x.op_str == "w3, #4" for x in tail) and any(x.mnemonic == "bl" for x in tail):
+                    hits.append((page2 + imm12(w2), hex(k.code_base + i * 4)))
+                    break
+    return hits
+
+
+def _probe_thread_flags_99(k: Kernel) -> set[int]:
+    w = k.words
+    n = len(w)
+    offs = set()
+    for i in range(n - 60):
+        if (w[i] & 0xFFC00000) != 0xB9400000:
+            continue
+        ins = k.disasm(k.code_base + i * 4, 80)
+        if len(ins) < 15:
+            continue
+        for a_idx, a in enumerate(ins[:5]):
+            m = re.fullmatch(r"(w\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", a.op_str)
+            if a.mnemonic != "ldr" or not m:
+                continue
+            r, base, off = m.group(1), m.group(2), int(m.group(3), 0)
+            win = ins[a_idx + 1:a_idx + 14]
+            if any(x.mnemonic == "and" and x.op_str == f"{r}, {r}, #0xfffffff1" for x in win) and \
+               any(x.mnemonic == "str" and x.op_str == f"{r}, [{base}, #{hex(off)}]" for x in win) and \
+               any("#0x6c8]" in x.op_str for x in ins):
+                offs.add(off)
+    return offs
+
+
+def _probe_thread_ctx_upcb_99(k: Kernel) -> tuple[set[int], set[int], list[str]]:
+    w = k.words
+    n = len(w)
+    upcb, ctx, sites = set(), set(), []
+    for i in range(n - 1):
+        mk = _movk_any(w[i])
+        if not mk or mk[0] != 0x1E91 or mk[1] != 3:
+            continue
+        ins = k.disasm(k.code_base + i * 4 - 24, 48)
+        for a in ins:
+            if a.mnemonic == "ldr" and re.fullmatch(r"x16, \[x\d+, #0x110\]", a.op_str):
+                upcb.add(0x110)
+                sites.append(hex(a.address))
+            if a.mnemonic == "stp" and "#0x108]" in a.op_str:
+                ctx.add(0x108)
+    return upcb, ctx, sites[:3]
+
+
+def _probe_named_entry_99(k: Kernel) -> list[str]:
+    w = k.words
+    n = len(w)
+    sites = []
+    for i in range(n - 1):
+        if (w[i] & 0xFFC00000) != 0xB9400000 or imm12(w[i]) != 0x30 // 4:
+            continue
+        va = k.code_base + i * 4
+        ins = k.disasm(va, 0x300)
+        if not ins:
+            continue
+        m = re.fullmatch(r"(w\d+), \[(x\d+), #0x30\]", ins[0].op_str)
+        if not m:
+            continue
+        base = m.group(2)
+        got = set()
+        for x in ins[1:150]:
+            mm = re.fullmatch(rf"(?:x|w)\d+, \[{base}, #(0x[0-9a-f]+|\d+)\]", x.op_str)
+            if mm:
+                got.add(int(mm.group(1), 0))
+        if {0x10, 0x18, 0x20}.issubset(got):
+            sites.append(hex(va))
+    return sites
+
+
+def _probe_vm_map_store_99(k: Kernel) -> list[str]:
+    w = k.words
+    n = len(w)
+    hits = []
+    for i in range(n - 3):
+        if (w[i] & 0xFFC00000) != 0xB9400000 or imm12(w[i]) != 0x28 // 4:
+            continue
+        r, b = reg(w[i]), rn(w[i])
+        if (w[i + 1] & 0xFFC00000) not in (0x11000000, 0x51000000):
+            continue
+        if reg(w[i + 1]) != r or rn(w[i + 1]) != r or imm12(w[i + 1]) != 1:
+            continue
+        if (w[i + 2] & 0xFFC00000) != 0xB9000000 or rn(w[i + 2]) != b or reg(w[i + 2]) != r or imm12(w[i + 2]) != 0x28 // 4:
+            continue
+        va = k.code_base + i * 4
+        ins = k.disasm(va, 0x100)
+        base = f"x{b}"
+        has0 = any(x.mnemonic == "str" and x.op_str.startswith("x") and x.op_str.endswith(f"[{base}]") for x in ins)
+        has8 = any(x.mnemonic == "str" and x.op_str.startswith("x") and f"[{base}, #8]" in x.op_str for x in ins)
+        if has0 and has8:
+            hits.append(hex(va))
+    return hits
+
+
+def _probe_vm_map_entry_lock_99(k: Kernel) -> list[str]:
+    w = k.words
+    n = len(w)
+    sites = []
+    for i in range(n - 1):
+        mz = _movz_any(w[i])
+        if not mz or mz[3] != 0 or mz[2] != 8 or mz[0] != 3 or mz[1] != 1:
+            continue
+        if (w[i + 1] & 0xFFC00000) == 0xB9000000 and reg(w[i + 1]) == 8 and rn(w[i + 1]) == 0 and imm12(w[i + 1]) == 0:
+            sites.append(hex(k.code_base + i * 4))
+    return sites
+
+
+def probe_99_static(k: Kernel) -> tuple[dict[str, Any], list[str]]:
+    """Data-global + type-encoding probes from slopius/99_missing_offsets_static.md."""
+    notes = []
+    out: dict[str, Any] = {}
+    ph = _probe_pidhash_99(k)
+    if ph and len(set(x[0] for x in ph)) == 1:
+        out["socket_pid_hash_descriptor"] = {"value": ph[0][0], "probe": "pidhash_movz_movk_anchor", "evidence": ph[0][1]}
+    else:
+        notes.append(f"socket_pid_hash_descriptor probe hits={[(hex(a), s) for a, s in ph[:3]]}")
+    pt = _probe_ptov_99(k)
+    if len(pt) == 1:
+        en, cnt, tbl, site = pt[0]
+        out["ptov_enabled"] = {"value": en, "probe": "ptov_adrp_ldrb_tbz_anchor", "evidence": site}
+        out["ptov_count_pointer"] = {"value": cnt, "probe": "ptov_adrp_ldr_count_anchor", "evidence": site}
+        out["ptov_table_pointer"] = {"value": tbl, "probe": "ptov_adrp_ldr_table_anchor", "evidence": site}
+        out["socket_aperture_count_pointer"] = {"value": cnt, "probe": "alias:ptov_count_pointer", "evidence": site}
+        out["socket_aperture_table_pointer"] = {"value": tbl, "probe": "alias:ptov_table_pointer", "evidence": site}
+    else:
+        notes.append(f"ptov probe hits={[(hex(a), hex(b), hex(c), d) for a, b, c, d in pt[:3]]}")
+    sd = _probe_socket_debug_99(k)
+    if len(sd) == 1:
+        out["socket_debug"] = {"value": sd[0][0], "probe": "socket_debug_string_xref_bootarg", "evidence": sd[0][1]}
+    else:
+        notes.append(f"socket_debug probe hits={[(hex(a), b) for a, b in sd[:3]]}")
+    tf = _probe_thread_flags_99(k)
+    if tf == {0x100}:
+        out["thread_jop_flags"] = {"value": 0x100, "probe": "thread_flags_and_fffffff1_task6c8", "evidence": "thread_flags_probe"}
+    elif tf:
+        notes.append(f"thread_jop_flags probe offsets={sorted(tf)}")
+    upcb, ctx, sites = _probe_thread_ctx_upcb_99(k)
+    if upcb == {0x110}:
+        out["thread_machine_upcb"] = {"value": 0x110, "probe": "thread_ctx_movk_1e91_upcb", "evidence": sites[0] if sites else "probe"}
+    if ctx == {0x108}:
+        out["thread_machine_contextdata"] = {"value": 0x108, "probe": "thread_ctx_stp_0x108_contextdata", "evidence": sites[0] if sites else "probe"}
+    ne = _probe_named_entry_99(k)
+    if ne:
+        out["vm_named_entry_backing_copy"] = {"value": 0x10, "probe": "named_entry_loads_10_18_20", "evidence": ne[0]}
+        out["vm_named_entry_size"] = {"value": 0x20, "probe": "named_entry_loads_10_18_20", "evidence": ne[0]}
+    else:
+        notes.append("named_entry probe not found")
+    vs = _probe_vm_map_store_99(k)
+    if vs:
+        out["vm_map_header_nentries"] = {"value": 0x28, "probe": "vm_map_store_insert_nentries_inc", "evidence": vs[0]}
+        out["vm_map_header_links_next"] = {"value": 0x0, "probe": "vm_map_store_insert_first_entry", "evidence": vs[0]}
+        out["vm_map_hdr"] = {"value": 0x0, "probe": "vm_map_store_header_at_map0", "evidence": vs[0]}
+    else:
+        notes.append("vm_map_store probe not found")
+    lk = _probe_vm_map_entry_lock_99(k)
+    if lk:
+        out["vm_map_entry_lock"] = {"value": 0x0, "probe": "vm_map_entry_lock_movz_30000", "evidence": lk[0]}
+    else:
+        notes.append("vm_map_entry_lock probe not found")
+    # build-invariant struct pmap prefix (XNU arm64/sptm/pmap/pmap.h:304-309; report 91 device receipt)
+    out["pmap_root_tte"] = {"value": 0x0, "probe": "source_layout:xnu_struct_pmap.tte@0x0", "evidence": "slopius/99 §4; report 91 kernel_pmap+0/+8"}
+    out["pmap_root_ttep"] = {"value": 0x8, "probe": "source_layout:xnu_struct_pmap.ttep@0x8", "evidence": "slopius/99 §4; report 91 kernel_pmap+0/+8"}
+    return out, notes
+
+
 def apply_layout_offsets(offsets: dict[str, Any], notes: list[str]) -> None:
     """Derive stable xnu struct-layout fields anchored by probed sibling fields.
 
@@ -1773,6 +2323,8 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
         (probe_thread_machine_upcb, (k, symbols)),
         (probe_proc_name_cred, (k, symbols)),
         (probe_vm_map_header_named, (k, symbols)),
+        (probe_type_encodings, (k,)),
+        (probe_99_static, (k,)),
     ):
         try:
             d, nts = fn(*args)

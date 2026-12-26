@@ -18,9 +18,14 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import os
 import re
 import sqlite3
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import signing
 
 CAPABILITY_NAMES = [
     "BootKCRead", "BootKCWrite", "UnalignedBufferIO", "ExactRelayRestore",
@@ -378,7 +383,14 @@ def main(argv=None):
     ap.add_argument("--out-dir", default="profiles")
     ap.add_argument("--device", default="")
     ap.add_argument("--build", default="")
+    ap.add_argument("--signing-key", default=os.environ.get("OFFSETS_SIGNING_KEY", ""),
+                    help="Ed25519 private key PEM (or env OFFSETS_SIGNING_KEY); required for signed profiles")
+    ap.add_argument("--public-key", default=signing.PUBLIC_KEY_DEFAULT)
     args = ap.parse_args(argv)
+    if not args.signing_key:
+        raise SystemExit("FAIL-CLOSED: --signing-key (or OFFSETS_SIGNING_KEY) is required to sign profiles")
+    if not Path(args.signing_key).is_file():
+        raise SystemExit(f"FAIL-CLOSED: signing key not found: {args.signing_key}")
 
     out_dir = Path(args.out_dir)
     term_dir = out_dir / "terminus"
@@ -400,6 +412,7 @@ def main(argv=None):
     all_lara_blocks = []
     dispatch = []
     index = []
+    lara_raw = {}
     for b in builds:
         dev, bld = b["build"]["device"], b["build"]["build"]
         ident = sanitize_id(dev, bld)
@@ -410,14 +423,21 @@ def main(argv=None):
         )
         all_entries.append(entry)
         lman, lblock, fn = build_lara(b)
-        (lara_dir / f"{ident}.json").write_text(json.dumps(lman, indent=2, sort_keys=True) + "\n")
+        lman["kernel_uuid"] = b["build"].get("kernel_uuid") or ""
+        envelope = signing.sign_profile(lman, dev, bld, lman["kernel_uuid"], args.signing_key)
+        (lara_dir / f"{ident}.json").write_text(json.dumps(envelope, indent=2, sort_keys=True) + "\n")
+        lara_raw[ident] = (lman, envelope)
         (lara_dir / f"offsets_{ident.replace(',', '_')}.m").write_text(lblock)
         all_lara_blocks.append(lblock)
         if fn:
             dispatch.append((dev, bld, fn))
         index.append({
             "device": dev, "build": bld, "version": b["build"].get("version"),
+            "kernel_uuid": b["build"].get("kernel_uuid") or "",
             "kernel_sha256": b["build"].get("kernel_sha256"),
+            "sha256": envelope["sha256"],
+            "signature_ed25519": envelope["signature_ed25519"],
+            "profile": f"lara/{ident}.json",
             "terminus_profile": f"terminus/device_profiles/{ident}.json",
             "terminus_entry": f"terminus/entries/{ident}.c",
             "lara_profile": f"lara/{ident}.json",
@@ -470,10 +490,14 @@ def main(argv=None):
             {
                 "machine": b["build"]["device"], "build": b["build"]["build"],
                 "version": b["build"].get("version"),
+                "kernel_uuid": b["build"].get("kernel_uuid") or "",
                 "kernel_sha256": b["build"].get("kernel_sha256"),
-                "lara_offsets": json.loads((lara_dir / f"{sanitize_id(b['build']['device'], b['build']['build'])}.json").read_text())["lara_offsets"],
-                "carrier_offsets": json.loads((lara_dir / f"{sanitize_id(b['build']['device'], b['build']['build'])}.json").read_text()).get("carrier_offsets", {}),
-                "completeness": json.loads((lara_dir / f"{sanitize_id(b['build']['device'], b['build']['build'])}.json").read_text())["completeness"],
+                "sha256": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][1]["sha256"],
+                "signature_ed25519": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][1]["signature_ed25519"],
+                "profile": f"lara/{sanitize_id(b['build']['device'], b['build']['build'])}.json",
+                "lara_offsets": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["lara_offsets"],
+                "carrier_offsets": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("carrier_offsets", {}),
+                "completeness": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["completeness"],
             }
             for b in builds
         ],
@@ -484,11 +508,14 @@ def main(argv=None):
         "schema": 1,
         "generated_at": now_iso(),
         "source_db": args.db,
+        "public_key": args.public_key,
         "builds": index,
         "lara_dispatch_entries": [{"machine": d, "build": b, "function": f} for d, b, f in dispatch],
     }
-    (out_dir / "index.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    print(json.dumps({"profiles": len(index), "lara_complete": len(dispatch), "out_dir": str(out_dir)}))
+    signed_manifest = signing.sign_index(manifest, args.signing_key)
+    (out_dir / "index.json").write_text(json.dumps(signed_manifest, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({"profiles": len(index), "lara_complete": len(dispatch), "signed": len(index),
+                      "public_key": args.public_key, "out_dir": str(out_dir)}))
 
 
 if __name__ == "__main__":

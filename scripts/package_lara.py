@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_profiles as ep
+import signing
 
 
 def main(argv=None):
@@ -29,6 +31,9 @@ def main(argv=None):
     ap.add_argument("--build", default="24A435")
     ap.add_argument("--cc", default="cc")
     ap.add_argument("--skip-compile", action="store_true")
+    ap.add_argument("--profiles-dir", default="", help="reuse existing profiles dir (signed) instead of regenerating")
+    ap.add_argument("--signing-key", default=os.environ.get("OFFSETS_SIGNING_KEY", ""))
+    ap.add_argument("--public-key", default=signing.PUBLIC_KEY_DEFAULT)
     args = ap.parse_args(argv)
 
     builds = ep.load_db(Path(args.db))
@@ -45,14 +50,30 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="lara_prof_") as td:
-        prof_dir = Path(td) / "profiles"
-        subprocess.run(
-            [sys.executable, str(Path(__file__).resolve().parent / "export_profiles.py"),
-             "--db", args.db, "--out-dir", str(prof_dir)],
-            check=True, capture_output=True, text=True,
-        )
+        if args.profiles_dir:
+            prof_dir = Path(args.profiles_dir)
+        else:
+            if not args.signing_key or not Path(args.signing_key).is_file():
+                raise SystemExit("FAIL-CLOSED: --signing-key (or OFFSETS_SIGNING_KEY) required to generate signed profiles")
+            prof_dir = Path(td) / "profiles"
+            subprocess.run(
+                [sys.executable, str(Path(__file__).resolve().parent / "export_profiles.py"),
+                 "--db", args.db, "--out-dir", str(prof_dir),
+                 "--signing-key", args.signing_key, "--public-key", args.public_key],
+                check=True, capture_output=True, text=True,
+            )
         ident = ep.sanitize_id(args.device, args.build)
         lara_src = prof_dir / "lara"
+        envelope = json.loads((lara_src / f"{ident}.json").read_text())
+        pub = Path(args.public_key)
+        if not pub.is_file():
+            raise SystemExit(f"FAIL-CLOSED: public key not found: {pub}")
+        ok_sig, msg_sig = signing.verify_profile_envelope(envelope, pub)
+        if not ok_sig:
+            raise SystemExit(f"FAIL-CLOSED: signed lara profile verification failed: {msg_sig}")
+        if envelope.get("machine") != args.device or envelope.get("build") != args.build:
+            raise SystemExit("FAIL-CLOSED: signed envelope identity mismatch")
+        tman = envelope["profile"]
         files = {
             "offsets_generated.m": lara_src / "offsets_generated.m",
             "offsets_generated.h": lara_src / "offsets_generated.h",
@@ -66,10 +87,11 @@ def main(argv=None):
     (out_dir / "README.md").write_text(
         f"# lara drop-in offsets for {args.device} {args.build}\n\n"
         f"- Generated from `{args.db}` (kernel sha256 `{target['build']['kernel_sha256']}`).\n"
+        f"- Signed profile: `lara_offsets_{ep.sanitize_id(args.device, args.build)}.json` "
+        f"(Ed25519, sha256 `{envelope['sha256']}`); verify with `scripts/signing.py verify-profile`.\n"
         "- `offsets_generated.m` / `offsets_generated.h`: include/compile in lara; "
         "call `lara_apply_generated_offsets(machine, build)` and fail closed on non-zero return.\n"
-        f"- `lara_offsets_{ep.sanitize_id(args.device, args.build)}.json`: loadable profile "
-        f"({tman['completeness']['covered']}/{tman['completeness']['total']} lara vars, 0 missing).\n"
+        f"- Profile completeness: {tman['completeness']['covered']}/{tman['completeness']['total']} lara vars, 0 missing.\n"
         "- `offsets_all.json`: all complete builds in the DB.\n"
     )
 

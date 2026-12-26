@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_profiles as ep
+import signing
 
 
 def main(argv=None):
@@ -16,6 +18,7 @@ def main(argv=None):
     ap.add_argument("--profiles", default="profiles")
     ap.add_argument("--db", default="data/offsets.db")
     ap.add_argument("--baseline", default="baseline/known_24A435.json")
+    ap.add_argument("--public-key", default=signing.PUBLIC_KEY_DEFAULT)
     args = ap.parse_args(argv)
 
     errs: list[str] = []
@@ -24,8 +27,19 @@ def main(argv=None):
     builds = ep.load_db(Path(args.db))
     manifest = json.loads((pdir / "index.json").read_text())
     by_key = {(b["build"]["device"], b["build"]["build"]): b for b in builds}
+    pubkey = Path(args.public_key)
+    if not pubkey.is_file():
+        errs.append(f"public key missing: {pubkey}")
+    else:
+        checks.append(f"public key {pubkey} sha256={hashlib.sha256(pubkey.read_bytes()).hexdigest()[:16]}")
+    ok_idx, msg_idx = signing.verify_index_envelope(manifest, pubkey) if pubkey.is_file() else (False, "no pubkey")
+    if not ok_idx:
+        errs.append(f"index signature verification failed: {msg_idx}")
+    else:
+        checks.append("index.json Ed25519 signature PASS")
     if len(manifest.get("builds", [])) != len(builds):
         errs.append(f"profile manifest builds={len(manifest.get('builds', []))} db builds={len(builds)}")
+    manifest_by_key = {(e.get("device"), e.get("build")): e for e in manifest.get("builds", [])}
 
     for b in builds:
         dev, bld = b["build"]["device"], b["build"]["build"]
@@ -62,27 +76,44 @@ def main(argv=None):
             if f".{field} =" not in expected_entry:
                 errs.append(f"{ident}: Terminus entry missing field {field}")
 
-        # lara profile
+        # lara signed profile envelope
         lpath = pdir / "lara" / f"{ident}.json"
         if not lpath.is_file():
             errs.append(f"missing {lpath}")
             continue
-        lman = json.loads(lpath.read_text())
+        envelope = json.loads(lpath.read_text())
+        ok_sig, msg_sig = signing.verify_profile_envelope(envelope, pubkey) if pubkey.is_file() else (False, "no pubkey")
+        if not ok_sig:
+            errs.append(f"{ident}: signed profile verification failed: {msg_sig}")
+        if envelope.get("machine") != dev or envelope.get("build") != bld:
+            errs.append(f"{ident}: signed envelope identity mismatch")
+        if envelope.get("kernel_uuid") != (b["build"].get("kernel_uuid") or ""):
+            errs.append(f"{ident}: signed envelope kernel_uuid mismatch")
+        lman = envelope.get("profile", {})
         exp_lman, exp_block, fn = ep.build_lara(b)
-        for k in ("lara_offsets", "missing", "completeness"):
+        for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256"):
             if lman.get(k) != exp_lman.get(k):
-                errs.append(f"{ident}: lara JSON {k} differs from DB-derived expectation")
+                errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
         cpath = pdir / "lara" / f"offsets_{ident.replace(',', '_')}.m"
         if not cpath.is_file() or exp_block not in cpath.read_text():
             errs.append(f"{ident}: lara C block mismatch")
-        if lman["missing"]:
+        if lman.get("missing"):
             errs.append(f"{ident}: lara profile incomplete, missing {lman['missing']}")
         if fn:
             if f"apply_offsets_{ep.c_ident(dev, bld)}" not in (pdir / "lara" / "offsets_generated.m").read_text():
                 errs.append(f"{ident}: lara dispatch missing complete build")
         else:
             errs.append(f"{ident}: lara profile incomplete (no dispatch function)")
-        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])}")
+        # index entry must reference the same signed profile sha/signature
+        ent = manifest_by_key.get((dev, bld))
+        if not ent:
+            errs.append(f"{ident}: missing from index.json builds")
+        else:
+            if ent.get("sha256") != envelope.get("sha256") or ent.get("signature_ed25519") != envelope.get("signature_ed25519"):
+                errs.append(f"{ident}: index.json sha256/signature mismatch with signed profile")
+            if ent.get("profile") != f"lara/{ident}.json":
+                errs.append(f"{ident}: index.json profile path mismatch")
+        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
     for req in ("lara/offsets_generated.m", "lara/offsets_generated.h", "lara/offsets_all.json"):
         if not (pdir / req).is_file():
             errs.append(f"missing generated lara file {req}")
@@ -94,7 +125,7 @@ def main(argv=None):
         dev, bld = base["device"], base["build"]
         if (dev, bld) in by_key:
             ident = ep.sanitize_id(dev, bld)
-            lman = json.loads((pdir / "lara" / f"{ident}.json").read_text())
+            lman = json.loads((pdir / "lara" / f"{ident}.json").read_text()).get("profile", {})
             ref = base.get("lara_offsets_27_0_reference", {})
             for var, exp in ref.items():
                 got = lman["lara_offsets"].get(var)
