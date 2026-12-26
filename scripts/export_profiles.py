@@ -1,0 +1,425 @@
+#!/usr/bin/env python3
+"""Generate Terminus + lara profiles from data/offsets.db.
+
+Outputs (under --out-dir, default profiles/):
+  terminus/device_profiles/<machine_lower>-<build_lower>.json  Terminus schema 1
+  terminus/target_profile_generated.m                          kProfiles[] entries
+  terminus/entries/<id>.c                                      per-build entry
+  lara/<id>.json                                               lara offsets JSON
+  lara/offsets_<id>.m                                          per-build C block
+  lara/offsets_generated.m                                     combined dispatch
+  index.json                                                   manifest/completeness
+
+Nothing is hardcoded here: every value comes from the SQLite database (which is
+rebuilt from per-build JSON records + documented baseline reference offsets).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+CAPABILITY_NAMES = [
+    "BootKCRead", "BootKCWrite", "UnalignedBufferIO", "ExactRelayRestore",
+    "TransientZeroWrite", "ArbitraryMappedRead", "ArbitraryMappedWrite",
+    "CrossQwordIO", "CrossPageIO", "NeighborPreserving", "NoTargetZero",
+    "PersistentLifecycle",
+]
+
+# (Terminus struct field, DB offset name, kind)
+TERMINUS_FIELDS = [
+    ("staticKernelBase", "static_kernel_base", "hex64"),
+    ("imageSize", "image_size", "hex64"),
+    ("traceRingBase", "trace_ring_base", "hex64"),
+    ("traceRingCounter", "trace_ring_counter", "hex64"),
+    ("scratchBase", "scratch_base", "hex64"),
+    ("scratchSize", "scratch_size", "hex64"),
+    ("textExecBase", "text_exec_base", "hex64"),
+    ("textExecProbeSize", "text_exec_probe_size", "hex64"),
+    ("hostVMInfo64ControlBase", "host_vm_info64_control_base", "hex64"),
+    ("hostVMInfo64DataBase", "host_vm_info64_data_base", "hex64"),
+    ("hostVMInfo64Size", "host_vm_info64_size", "hex"),
+    ("bulkReadControlBase", "bulk_read_control_base", "hex64"),
+    ("bulkReadDataBase", "bulk_read_data_base", "hex64"),
+    ("bulkReadFlavor", "bulk_read_flavor", "dec"),
+    ("bulkReadCount", "bulk_read_count", "dec"),
+    ("bulkReadAckControlBase", "bulk_read_ack_control_base", "hex64"),
+    ("bulkReadAckDataBase", "bulk_read_ack_data_base", "hex64"),
+    ("bulkReadAckFlavor", "bulk_read_ack_flavor", "dec"),
+    ("bulkReadAckCount", "bulk_read_ack_count", "dec"),
+    ("readPostObjectLinkOffset", "read_post_object_link_offset", "hex"),
+    ("readSinkLowPlane", "read_sink_low_plane", "dec"),
+    ("readSinkHighPlane", "read_sink_high_plane", "dec"),
+    ("hwxCPUSubtype", "hwx_cpusubtype", "dec"),
+    ("readTemplate", "read_template", "str"),
+    ("readTemplateSize", "read_template_size", "dec"),
+    ("readTemplateSHA256", "read_template_sha256", "str"),
+    ("writeTemplate", "write_template", "str"),
+    ("writeTemplateSize", "write_template_size", "dec"),
+    ("writeTemplateSHA256", "write_template_sha256", "str"),
+    ("writeLowPlane", "write_low_plane", "dec"),
+    ("writeHighPlane", "write_high_plane", "dec"),
+    ("exactBindVectorOffset", "exact_bind_vector_offset", "hex"),
+    ("exactWriteTemplate", "exact_write_template", "str"),
+    ("exactWriteTemplateSize", "exact_write_template_size", "dec"),
+    ("exactWriteTemplateSHA256", "exact_write_template_sha256", "str"),
+    ("zeroTemplate", "zero_template", "str"),
+    ("zeroTemplateSize", "zero_template_size", "dec"),
+    ("zeroTemplateSHA256", "zero_template_sha256", "str"),
+    ("zeroMapCount", "zero_map_count", "dec"),
+]
+
+TERMINUS_ADDRESS_KEYS = [
+    "static_kernel_base", "image_size", "trace_ring_base", "trace_ring_counter",
+    "scratch_base", "scratch_size", "text_exec_base", "text_exec_probe_size",
+    "host_vm_info64_control_base", "host_vm_info64_data_base", "host_vm_info64_size",
+    "bulk_read_control_base", "bulk_read_data_base",
+    "bulk_read_ack_control_base", "bulk_read_ack_data_base",
+]
+
+# lara offsets.m 27.0 block variable -> DB offset name
+LARA_VAR_TO_DB = {
+    "off_thread_t_tro": "thread_t_tro",
+    "off_thread_ro_tro_proc": "thread_ro_tro_proc",
+    "off_thread_ro_tro_task": "thread_ro_tro_task",
+    "off_thread_machine_upcb": "thread_machine_upcb",
+    "off_thread_machine_contextdata": "thread_machine_contextdata",
+    "off_thread_ctid": "thread_ctid",
+    "off_thread_options": "thread_options",
+    "off_thread_mutex_lck_mtx_data": "thread_mutex_lock_word",
+    "off_thread_machine_kstackptr": "thread_machine_kstackptr",
+    "off_thread_guard_exc_info_code": "thread_mach_exc_info_code",
+    "off_thread_mach_exc_info_code": "thread_mach_exc_info_code",
+    "off_thread_mach_exc_info_os_reason": "thread_mach_exc_info_os_reason",
+    "off_thread_mach_exc_info_exception_type": "thread_mach_exc_info_exception_type",
+    "off_thread_ast": "thread_ast",
+    "off_thread_task_threads_next": "thread_task_threads_next",
+    "off_thread_machine_jop_pid": "thread_machine_jop_pid",
+    "off_thread_machine_rop_pid": "thread_machine_rop_pid",
+    "off_proc_p_list_le_next": "proc_p_list_le_next",
+    "off_proc_p_list_le_prev": "proc_p_list_le_prev",
+    "off_proc_p_proc_ro": "proc_p_proc_ro",
+    "off_proc_p_pid": "proc_p_pid",
+    "off_proc_p_fd": "proc_p_fd",
+    "off_proc_p_flag": "proc_p_flag",
+    "off_proc_p_textvp": "proc_p_textvp",
+    "off_proc_p_name": "proc_p_name",
+    "off_proc_ro_pr_task": "proc_ro_pr_task",
+    "off_proc_ro_p_ucred": "proc_ro_p_ucred",
+    "off_ucred_cr_label": "ucred_cr_label",
+    "off_task_itk_space": "task_itk_space",
+    "off_task_threads_next": "task_threads_next",
+    "off_task_task_exc_guard": "task_exc_guard",
+    "off_task_map": "task_map",
+    "off_ipc_space_is_table": "ipc_space_is_table",
+    "off_ipc_entry_ie_object": "ipc_entry_ie_object",
+    "off_ipc_port_ip_kobject": "ipc_port_ip_kobject",
+    "off_arm_kernel_saved_state_sp": "arm_kernel_saved_state_sp",
+    "off_vm_map_hdr": "vm_map_hdr",
+    "off_vm_map_header_nentries": "vm_map_header_nentries",
+    "off_vm_map_entry_links_next": "vm_map_entry_links_next",
+    "off_vm_map_entry_vme_object_or_delta": "vm_map_entry_object_or_delta",
+    "off_vm_map_entry_vme_alias": "vm_map_entry_alias",
+    "off_vm_map_header_links_next": "vm_map_header_links_next",
+    "off_vm_object_vo_un1_vou_size": "vm_object_vo_un1_vou_size",
+    "off_vm_object_ref_count": "vm_object_ref_count",
+    "off_vm_named_entry_backing_copy": "vm_named_entry_backing_copy",
+    "off_vm_named_entry_size": "vm_named_entry_size",
+    "off_label_l_perpolicy_amfi": "label_l_perpolicy_amfi",
+    "off_label_l_perpolicy_sandbox": "label_l_perpolicy_sandbox",
+    "sizeof_ipc_entry": "sizeof_ipc_entry",
+}
+
+
+def now_iso() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sanitize_id(machine: str, build: str) -> str:
+    return f"{machine.lower()}-{build.lower()}"
+
+
+def c_ident(machine: str, build: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_]", "_", f"{machine}_{build}".replace(",", "_"))
+
+
+def parse_val(row) -> int | str:
+    if row["value_int"] is not None:
+        return row["value_int"]
+    txt = row["value_text"]
+    if isinstance(txt, str):
+        try:
+            return int(txt, 0)
+        except Exception:
+            return txt
+    return txt
+
+
+def load_db(db_path: Path):
+    conn = sqlite3.connect(str(db_path))
+    conn.row_factory = sqlite3.Row
+    builds = [dict(r) for r in conn.execute("SELECT * FROM builds ORDER BY device, build")]
+    out = []
+    for b in builds:
+        offs = {}
+        cats = {}
+        for r in conn.execute("SELECT * FROM offsets WHERE device=? AND build=?", (b["device"], b["build"])):
+            offs[r["name"]] = parse_val(r)
+            cats[r["name"]] = r["category"]
+        kexts = [dict(r) for r in conn.execute("SELECT * FROM kexts WHERE device=? AND build=?", (b["device"], b["build"]))]
+        out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts})
+    conn.close()
+    return out
+
+
+def find_ane_interface(kexts: list[dict]) -> str | None:
+    for k in kexts:
+        if re.fullmatch(r"com\.apple\.driver\.AppleH\d+ANEInterface", k.get("bundle_id") or ""):
+            return k["bundle_id"]
+    return None
+
+
+def capability_names(offsets: dict) -> list[str]:
+    if isinstance(offsets.get("capabilities_names"), str):
+        return [x for x in offsets["capabilities_names"].split("|") if x]
+    mask = offsets.get("capabilities")
+    if isinstance(mask, int):
+        return [n for i, n in enumerate(CAPABILITY_NAMES) if mask & (1 << i)]
+    return []
+
+
+def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
+    offs = b["offsets"]
+    missing = []
+    for _, dbname, _ in TERMINUS_FIELDS:
+        if dbname not in offs:
+            missing.append(dbname)
+    if "capabilities" not in offs and "capabilities_names" not in offs:
+        missing.append("capabilities")
+    for k in TERMINUS_ADDRESS_KEYS:
+        if k not in offs:
+            missing.append(k)
+    if missing:
+        raise ValueError(f"{b['build']['device']} {b['build']['build']}: missing Terminus fields {sorted(set(missing))}")
+    dev = b["build"]["device"]
+    bld = b["build"]["build"]
+    ident = sanitize_id(dev, bld)
+    ane = find_ane_interface(b["kexts"])
+    addresses = {}
+    for k in TERMINUS_ADDRESS_KEYS:
+        v = offs[k]
+        if k.endswith("_size") and k in ("host_vm_info64_size",):
+            addresses[k] = f"0x{v:x}" if isinstance(v, int) else str(v)
+        elif k == "image_size":
+            addresses[k] = f"0x{v:x}"
+        else:
+            addresses[k] = f"0x{v:016x}" if isinstance(v, int) and v > 0xFFFF else f"0x{v:x}"
+    templates = []
+    for slot, tname, tsize, tsha in (
+        ("read", "read_template", "read_template_size", "read_template_sha256"),
+        ("write", "write_template", "write_template_size", "write_template_sha256"),
+        ("exact", "exact_write_template", "exact_write_template_size", "exact_write_template_sha256"),
+        ("zero", "zero_template", "zero_template_size", "zero_template_sha256"),
+    ):
+        templates.append({"name": offs.get(tname), "size": offs.get(tsize), "sha256": offs.get(tsha)})
+    evidence = {
+        "host_stats_signature": f"0x{offs['host_stats_umull_site']:016x}" if isinstance(offs.get("host_stats_umull_site"), int) else None,
+        "host_stats_variant": offs.get("host_stats_variant"),
+        "hwx_cpu_subtype": offs.get("hwx_cpusubtype"),
+        "ane_planar_result_planes": [offs.get("read_sink_low_plane"), offs.get("read_sink_high_plane")],
+        "write_max_sink_planes": [offs.get("write_low_plane"), offs.get("write_high_plane")],
+        "ane_planar_helper": f"0x{offs['ane_helper']:016x}" if isinstance(offs.get("ane_helper"), int) else None,
+        "ane_planar_immediate_caller": f"0x{offs['ane_immediate_caller']:016x}" if isinstance(offs.get("ane_immediate_caller"), int) else None,
+        "ane_planar_consumer": f"0x{offs['ane_consumer']:016x}" if isinstance(offs.get("ane_consumer"), int) else None,
+        "ane_planar_immediate_stack_frame_size": f"0x{offs['ane_frame_size']:x}" if isinstance(offs.get("ane_frame_size"), int) else None,
+        "ane_read_post_object_link_offset": f"0x{offs['read_post_object_link_offset']:x}" if isinstance(offs.get("read_post_object_link_offset"), int) else None,
+        "ane_read_envelope_link_offset": f"0x{offs['read_post_object_link_offset'] + 8:x}" if isinstance(offs.get("read_post_object_link_offset"), int) and offs["read_post_object_link_offset"] else "0x0",
+        "exact_bind_vector_offset": f"0x{offs['exact_bind_vector_offset']:x}" if isinstance(offs.get("exact_bind_vector_offset"), int) else None,
+        "capabilities": f"0x{offs['capabilities']:x}" if isinstance(offs.get("capabilities"), int) else None,
+        "zero_map_count": offs.get("zero_map_count"),
+        "templates": templates,
+        "source": "data/offsets.db",
+    }
+    evidence = {k: v for k, v in evidence.items() if v is not None}
+    profile = {
+        "schema": 1,
+        "status": "candidate",
+        "machine": dev,
+        "build": bld,
+        "kernel_sha256": b["build"]["kernel_sha256"],
+        "ane_interface": ane,
+        "addresses": addresses,
+        "evidence": evidence,
+        "firmware": {"ipsw_url": b["build"].get("ipsw_url")},
+        "templates": templates,
+        "templates_validated": False,
+        "runtime_validated": False,
+        "generated_from": "data/offsets.db",
+        "generated_at": now_iso(),
+    }
+    # C initializer
+    lines = []
+    lines.append("    {")
+    lines.append(f'        .identifier = "{ident}",')
+    lines.append(f'        .machine = "{dev}",')
+    lines.append(f'        .build = "{bld}",')
+    caps = capability_names(offs)
+    cap_expr = " |\n            ".join(f"KRWCapability{x}" for x in caps) if caps else "0"
+    lines.append(f"        .capabilities = {cap_expr},")
+    for field, dbname, kind in TERMINUS_FIELDS:
+        v = offs[dbname]
+        if kind == "str":
+            lit = json.dumps(str(v))
+        elif kind == "hex64":
+            lit = f"0x{int(v):x}ULL"
+        elif kind == "hex":
+            lit = f"0x{int(v):x}"
+        else:
+            lit = str(int(v))
+        lines.append(f"        .{field} = {lit},")
+    lines.append("    },")
+    return profile, "\n".join(lines) + "\n", []
+
+
+def build_lara(b: dict) -> tuple[dict, str, str | None]:
+    offs = b["offsets"]
+    dev = b["build"]["device"]
+    bld = b["build"]["build"]
+    ident = sanitize_id(dev, bld)
+    lara_offsets = {}
+    missing = []
+    for var, dbname in LARA_VAR_TO_DB.items():
+        if dbname in offs and isinstance(offs[dbname], int):
+            lara_offsets[var] = offs[dbname]
+        else:
+            missing.append(var)
+    extra = {k: v for k, v in sorted(offs.items()) if k not in set(LARA_VAR_TO_DB.values()) and isinstance(v, (int, str))}
+    manifest = {
+        "schema": 1,
+        "machine": dev,
+        "build": bld,
+        "kernel_sha256": b["build"]["kernel_sha256"],
+        "generated_from": "data/offsets.db",
+        "generated_at": now_iso(),
+        "lara_offsets": lara_offsets,
+        "lara_offsets_hex": {k: f"0x{v:x}" for k, v in lara_offsets.items()},
+        "missing": missing,
+        "completeness": {"covered": len(lara_offsets), "total": len(LARA_VAR_TO_DB)},
+        "extra_db_offsets": extra,
+    }
+    fn = f"apply_offsets_{c_ident(dev, bld)}"
+    lines = [f"// Generated from data/offsets.db for {dev} {bld} (kernel {b['build']['kernel_sha256'][:16]}...)"]
+    if missing:
+        lines.append(f"// INCOMPLETE: {len(missing)} lara offset(s) missing: {', '.join(missing)}")
+    lines.append(f"static void {fn}(void) {{")
+    for var in sorted(LARA_VAR_TO_DB):
+        if var in lara_offsets:
+            lines.append(f"    {var} = 0x{lara_offsets[var]:x};")
+    for var in missing:
+        lines.append(f"    // MISSING: {var} = <not extracted for this build>;")
+    lines.append("}")
+    block = "\n".join(lines) + "\n"
+    return manifest, block, (None if missing else fn)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default="data/offsets.db")
+    ap.add_argument("--out-dir", default="profiles")
+    ap.add_argument("--device", default="")
+    ap.add_argument("--build", default="")
+    args = ap.parse_args(argv)
+
+    out_dir = Path(args.out_dir)
+    term_dir = out_dir / "terminus"
+    term_json_dir = term_dir / "device_profiles"
+    term_entry_dir = term_dir / "entries"
+    lara_dir = out_dir / "lara"
+    for d in (term_json_dir, term_entry_dir, lara_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    builds = load_db(Path(args.db))
+    if args.device:
+        builds = [b for b in builds if b["build"]["device"] == args.device]
+    if args.build:
+        builds = [b for b in builds if b["build"]["build"] == args.build]
+    if not builds:
+        raise SystemExit("no builds selected from database")
+
+    all_entries = []
+    all_lara_blocks = []
+    dispatch = []
+    index = []
+    for b in builds:
+        dev, bld = b["build"]["device"], b["build"]["build"]
+        ident = sanitize_id(dev, bld)
+        tprof, entry, _ = build_terminus(b)
+        (term_json_dir / f"{ident}.json").write_text(json.dumps(tprof, indent=2, sort_keys=True) + "\n")
+        (term_entry_dir / f"{ident}.c").write_text(
+            f"// Terminus target profile for {dev} {bld} generated from data/offsets.db\n" + entry
+        )
+        all_entries.append(entry)
+        lman, lblock, fn = build_lara(b)
+        (lara_dir / f"{ident}.json").write_text(json.dumps(lman, indent=2, sort_keys=True) + "\n")
+        (lara_dir / f"offsets_{ident.replace(',', '_')}.m").write_text(lblock)
+        all_lara_blocks.append(lblock)
+        if fn:
+            dispatch.append((dev, bld, fn))
+        index.append({
+            "device": dev, "build": bld, "version": b["build"].get("version"),
+            "kernel_sha256": b["build"].get("kernel_sha256"),
+            "terminus_profile": f"terminus/device_profiles/{ident}.json",
+            "terminus_entry": f"terminus/entries/{ident}.c",
+            "lara_profile": f"lara/{ident}.json",
+            "lara_c": f"lara/offsets_{ident.replace(',', '_')}.m",
+            "lara_completeness": lman["completeness"],
+            "lara_missing": lman["missing"],
+            "offset_count": len(b["offsets"]),
+        })
+
+    # Combined Terminus entries file (paste/merge into kProfiles[])
+    combined = [
+        "// AUTO-GENERATED by scripts/export_profiles.py from data/offsets.db.",
+        "// Do not edit by hand. Merge these entries into sources/krw/target_profile.m kProfiles[].",
+        "",
+        "static const KRWTargetProfile kGeneratedProfiles[] = {",
+        "".join(all_entries),
+        "};",
+        "",
+    ]
+    (term_dir / "target_profile_generated.m").write_text("\n".join(combined))
+
+    # Combined lara generated file
+    llines = [
+        "// AUTO-GENERATED by scripts/export_profiles.py from data/offsets.db.",
+        "// Do not edit by hand. Include after offsets.h; call lara_apply_generated_offsets().",
+        "#include <string.h>",
+        '#include "offsets.h"',
+        "",
+    ]
+    llines.append("\n".join(all_lara_blocks))
+    llines.append("int lara_apply_generated_offsets(const char *machine, const char *build) {")
+    if dispatch:
+        for dev, bld, fn in dispatch:
+            llines.append(f'    if (!strcmp(machine, "{dev}") && !strcmp(build, "{bld}")) {{ {fn}(); return 0; }}')
+    llines.append("    return -1; // fail closed: no complete generated profile for this exact machine+build")
+    llines.append("}")
+    llines.append("")
+    (lara_dir / "offsets_generated.m").write_text("\n".join(llines))
+
+    manifest = {
+        "schema": 1,
+        "generated_at": now_iso(),
+        "source_db": args.db,
+        "builds": index,
+        "lara_dispatch_entries": [{"machine": d, "build": b, "function": f} for d, b, f in dispatch],
+    }
+    (out_dir / "index.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({"profiles": len(index), "lara_complete": len(dispatch), "out_dir": str(out_dir)}))
+
+
+if __name__ == "__main__":
+    main()

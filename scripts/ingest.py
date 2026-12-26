@@ -58,8 +58,54 @@ def load_records(builds_dir: Path) -> list[dict]:
         except Exception as exc:
             raise SystemExit(f"invalid record {p}: {exc}")
         if isinstance(r, dict) and r.get("device") and r.get("build") and isinstance(r.get("offsets"), list):
+            r["_path"] = str(p)
             recs.append(r)
     return recs
+
+
+def apply_reference_offsets(recs: list[dict], baseline_path: Path) -> int:
+    """Merge curated baseline reference offsets into matching records.
+
+    Only offsets missing from the extracted record are added, with
+    provenance `baseline:<device>-<build>` and confidence `static-reference`.
+    The enriched record is written back to its per-build JSON so DB and JSON
+    stay in sync. Returns number of offsets added.
+    """
+    if not baseline_path.is_file():
+        return 0
+    base = json.loads(baseline_path.read_text())
+    refs = base.get("reference_offsets", {})
+    if not refs:
+        return 0
+    dev, bld = base.get("device"), base.get("build")
+    added = 0
+    for rec in recs:
+        if rec.get("device") != dev or rec.get("build") != bld:
+            continue
+        have = {(o.get("category"), o.get("name")) for o in rec.get("offsets", [])}
+        new_offsets = list(rec.get("offsets", []))
+        for name, info in sorted(refs.items()):
+            cat = info.get("category", "kernel")
+            if (cat, name) in have:
+                continue
+            val = info["value"]
+            v = int(val, 0) if isinstance(val, str) else val
+            new_offsets.append({
+                "category": cat, "name": name, "value": v,
+                "value_type": "hex" if isinstance(v, int) else "string",
+                "provenance": f"baseline:{dev}-{bld}",
+                "confidence": "static-reference",
+                "evidence": info.get("source", str(baseline_path)),
+            })
+            added += 1
+        if added and "_path" in rec:
+            rec["offsets"] = sorted(new_offsets, key=lambda x: (x.get("category", ""), x.get("name", "")))
+            rec["reference_offsets_applied"] = sum(
+                1 for o in rec["offsets"] if str(o.get("provenance", "")).startswith("baseline:")
+            )
+            path = Path(rec["_path"])
+            path.write_text(json.dumps({k: v for k, v in rec.items() if k != "_path"}, indent=2) + "\n")
+    return added
 
 
 def upsert_record(conn: sqlite3.Connection, rec: dict, ingested_at: str) -> None:
@@ -200,6 +246,7 @@ def main(argv=None):
     ap.add_argument("--index", default="data/index.json")
     ap.add_argument("--readme", default="data/README.md")
     ap.add_argument("--record", action="append", default=[], help="optional extra record file(s) to copy into builds-dir first")
+    ap.add_argument("--baseline", default="baseline/known_24A435.json", help="baseline JSON with reference_offsets to merge (empty to disable)")
     args = ap.parse_args(argv)
 
     builds_dir = Path(args.builds_dir)
@@ -212,6 +259,11 @@ def main(argv=None):
     recs = load_records(builds_dir)
     if not recs:
         raise SystemExit(f"no build records found under {builds_dir}")
+    ref_added = apply_reference_offsets(recs, Path(args.baseline)) if args.baseline else 0
+    if ref_added:
+        print(f"applied {ref_added} baseline reference offset(s) to matching build record(s)")
+    for r in recs:
+        r.pop("_path", None)
 
     db_path = Path(args.db)
     db_path.parent.mkdir(parents=True, exist_ok=True)

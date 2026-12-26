@@ -27,11 +27,12 @@ import of2_parse
 
 CATEGORY_PREFIX = [
     ("allproc", "symbol"), ("kernproc", "symbol"), ("rootvnode", "symbol"),
-    ("vm_map_", "vm"), ("vm_object_", "vm"),
+    ("vm_map_", "vm"), ("vm_object_", "vm"), ("vm_named_", "vm"),
     ("ipc_", "ipc"), ("sizeof_ipc_", "ipc"),
     ("thread_", "thread"), ("arm_kernel_saved_state_", "thread"),
     ("task_", "task"),
-    ("proc_", "proc"),
+    ("proc_", "proc"), ("ucred_", "proc"), ("label_", "proc"),
+    ("vnode_", "vnode"), ("namecache_", "namecache"),
 ]
 
 
@@ -131,6 +132,7 @@ def main(argv=None):
     ap.add_argument("--ipsw-bin", default="ipsw")
     ap.add_argument("--out", required=True)
     ap.add_argument("--kexts-dir", default="", help="extract all kexts here (ipsw kernel extract --all); hashed, never uploaded")
+    ap.add_argument("--of2-args", default="", help="extra arguments passed to OffsetFinder2 terminus_profile.py (e.g. '--read-sink 237,238')")
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args(argv)
 
@@ -143,7 +145,7 @@ def main(argv=None):
 
     symbols, sym_path, sym_stats = symbolicate(kc, Path(args.sig_dir), args.ipsw_bin)
     kext_meta = get_kext_meta(kc, args.ipsw_bin)
-    of2 = of2_parse.run_of2(Path(args.of2_dir), kc, args.device, args.build)
+    of2 = of2_parse.run_of2(Path(args.of2_dir), kc, args.device, args.build, extra_args=args.of2_args)
     ext = oe.extract(blob, symbols, kext_meta)
 
     # Extract all kexts from the fileset with ipsw (fast, ~0.5s) so kext hashes
@@ -203,7 +205,7 @@ def main(argv=None):
         "kernel": ext["kernel"],
         "anchor_symbols": ext["anchor_symbols"],
         "symbolicator": {**sym_stats, "symbols_total": len(symbols)},
-        "of2": {"fields": of2["fields"], "notes": of2["notes"]},
+        "of2": {"fields": of2["fields"], "notes": of2["notes"], "extra_args": args.of2_args},
         "offsets": offsets,
         "kexts": ext["kexts"],
         "warnings": ext["notes"],

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -74,7 +75,7 @@ SNAKE = {
 }
 
 
-def run_of2(of2_dir: Path, kernelcache: Path, machine: str, build: str, timeout: int = 300) -> dict:
+def run_of2(of2_dir: Path, kernelcache: Path, machine: str, build: str, timeout: int = 300, extra_args: str = "") -> dict:
     script = of2_dir / "terminus_profile.py"
     templates = of2_dir / "terminus" / "resources"
     if not script.is_file():
@@ -86,6 +87,8 @@ def run_of2(of2_dir: Path, kernelcache: Path, machine: str, build: str, timeout:
         "--build", build,
         "--templates", str(templates),
     ]
+    if extra_args:
+        cmd.extend(shlex.split(extra_args))
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     if proc.returncode != 0:
         raise RuntimeError(
@@ -150,11 +153,15 @@ def parse_of2_output(stdout: str, stderr: str) -> dict:
                 "category": "ane", "name": key, "value": int(val, 16), "value_type": "hex",
                 "provenance": "offsetfinder2:ane_kext note", "confidence": "static",
             }
-    m = re.search(r"host_stats: umull signature (0x[0-9a-f]+)", note_text)
+    m = re.search(r"host_stats: (umull|maddpt) signature (0x[0-9a-f]+)", note_text)
     if m:
         offsets["host_stats_umull_site"] = {
-            "category": "kernel", "name": "host_stats_umull_site", "value": int(m.group(1), 16),
+            "category": "kernel", "name": "host_stats_umull_site", "value": int(m.group(2), 16),
             "value_type": "hex", "provenance": "offsetfinder2:host_stats note", "confidence": "static",
+        }
+        offsets["host_stats_variant"] = {
+            "category": "kernel", "name": "host_stats_variant", "value": m.group(1),
+            "value_type": "string", "provenance": "offsetfinder2:host_stats note", "confidence": "static",
         }
     return {"fields": fields, "notes": notes, "offsets": offsets}
 
@@ -166,9 +173,10 @@ if __name__ == "__main__":
     ap.add_argument("--kernelcache", required=True)
     ap.add_argument("--machine", required=True)
     ap.add_argument("--build", required=True)
+    ap.add_argument("--of2-args", default="")
     ap.add_argument("--out")
     args = ap.parse_args()
-    res = run_of2(Path(args.of2_dir), Path(args.kernelcache), args.machine, args.build)
+    res = run_of2(Path(args.of2_dir), Path(args.kernelcache), args.machine, args.build, extra_args=args.of2_args)
     out = json.dumps(res, indent=2)
     if args.out:
         open(args.out, "w").write(out + "\n")

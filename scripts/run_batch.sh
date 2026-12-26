@@ -30,7 +30,9 @@ COMMIT_DB="true"
 OF2_REF="fc5e8ed065ff9cd209a3bfe817911bf621119136"
 SYMBOLICATOR_REF="72fb30ae623e1c5bdbbd882accb8a58fa12ff66f"
 IPSW_TAG=""
+OF2_ARGS=""
 WATCH="true"
+NIGHTLY_ACTION=""
 
 usage() {
   sed -n '2,20p' "$0"
@@ -50,9 +52,18 @@ Options:
   --of2-ref SHA             OffsetFinder2 ref (default pinned)
   --symbolicator-ref SHA    symbolicator ref (default pinned)
   --ipsw-tag TAG            ipsw release tag (empty=latest)
+  --of2-args "ARGS"         extra OffsetFinder2 args (e.g. "--read-sink 237,238" for fixed 27.3+ ANE)
+  --devices-file FILE       read device IDs from FILE (whitespace/comma separated, # comments skipped)
+  --builds-file FILE        read build IDs from FILE (whitespace/comma separated, # comments skipped)
+  --nightly-on              set repo variable OFFSETS_NIGHTLY=true (enables cron 03:17 UTC sweep)
+  --nightly-off             set repo variable OFFSETS_NIGHTLY=false
   --repo OWNER/REPO         GitHub repo for --ci (default Ping-2o/ios-offsets-db)
   --no-watch                do not `gh run watch` in --ci mode
 EOF
+}
+
+read_list_file() {
+  sed 's/#.*//' "$1" | tr ',\n' '  ' | xargs
 }
 
 while [ $# -gt 0 ]; do
@@ -72,12 +83,25 @@ while [ $# -gt 0 ]; do
     --of2-ref) OF2_REF="$2"; shift 2 ;;
     --symbolicator-ref) SYMBOLICATOR_REF="$2"; shift 2 ;;
     --ipsw-tag) IPSW_TAG="$2"; shift 2 ;;
+    --of2-args) OF2_ARGS="$2"; shift 2 ;;
+    --devices-file) DEVICES="$(read_list_file "$2")"; shift 2 ;;
+    --builds-file) BUILDS="$(read_list_file "$2")"; shift 2 ;;
+    --nightly-on) NIGHTLY_ACTION="on"; shift ;;
+    --nightly-off) NIGHTLY_ACTION="off"; shift ;;
     --repo) REPO="$2"; shift 2 ;;
     --no-watch) WATCH="false"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "unknown option: $1" >&2; usage >&2; exit 2 ;;
   esac
 done
+
+if [ -n "$NIGHTLY_ACTION" ]; then
+  command -v gh >/dev/null || { echo "gh CLI required for --nightly-*" >&2; exit 1; }
+  val=false; [ "$NIGHTLY_ACTION" = "on" ] && val=true
+  gh variable set OFFSETS_NIGHTLY --repo "$REPO" --body "$val"
+  echo "OFFSETS_NIGHTLY=${val} on ${REPO}; configure optional vars OFFSETS_DEVICES/OFFSETS_BUILDS/OFFSETS_VERSION_RANGE/OFFSETS_LATEST/OFFSETS_BATCH_SIZE/OFFSETS_MAX_PARALLEL/OFFSETS_OF2_ARGS"
+  [ -z "$DEVICES$BUILDS$VERSION_RANGE" ] && exit 0
+fi
 
 if [ "$MODE_RUN" = "ci" ]; then
   command -v gh >/dev/null || { echo "gh CLI required for --ci" >&2; exit 1; }
@@ -95,6 +119,7 @@ if [ "$MODE_RUN" = "ci" ]; then
     -f "of2_ref=${OF2_REF}"
     -f "symbolicator_ref=${SYMBOLICATOR_REF}"
     -f "ipsw_tag=${IPSW_TAG}"
+    -f "of2_args=${OF2_ARGS}"
   )
   echo "Triggering ${REPO} ${WORKFLOW}: devices='${DEVICES}' builds='${BUILDS}' range='${VERSION_RANGE}' batch_size=${BATCH_SIZE} mode=${MODE} force=${FORCE}"
   gh workflow run "$WORKFLOW" --repo "$REPO" "${args[@]}"
@@ -161,7 +186,7 @@ while IFS= read -r t; do
     kc="$(jq -r '.kernelcache' "$work/fetch.json")"
     if python3 scripts/extract_build.py --device "$device" --build "$build" --version "$version" --url "$url" \
          --kernelcache "$kc" --of2-dir "$OF2_DIR" --sig-dir "$SIG_DIR" --ipsw-bin ipsw \
-         --kexts-dir "$work/kexts" --out "$work/record.json"; then
+         --of2-args "$OF2_ARGS" --kexts-dir "$work/kexts" --out "$work/record.json"; then
       python3 - "$work/record.json" "$work/fetch.json" "$MODE" <<'PY'
 import json, sys
 rec_path, fetch_path, mode = sys.argv[1:4]
@@ -186,6 +211,9 @@ args=()
 for f in "$RECORDS_DIR"/*.json; do [ -f "$f" ] && args+=(--record "$f"); done
 python3 scripts/ingest.py --builds-dir data/builds --db data/offsets.db \
   --csv data/offsets.csv --kexts-csv data/kexts.csv --index data/index.json --readme data/README.md \
-  "${args[@]}"
+  --baseline baseline/known_24A435.json "${args[@]}"
 python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
-echo "local batch done; inspect data/offsets.db and data/builds/"
+rm -rf profiles
+python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles
+python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db --baseline baseline/known_24A435.json
+echo "local batch done; inspect data/offsets.db, data/builds/ and profiles/"

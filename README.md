@@ -27,7 +27,18 @@ scripts/run_batch.sh --ci --devices "iPhone17,5" --builds "24A435" --mode full -
 
 # 5) Local run (same scripts; needs ipsw CLI, python3 + capstone, jq)
 scripts/run_batch.sh --local --devices "iPhone17,5" --builds "24A437" --force --mode remote
+
+# 6) 27.3+ fixed ANE kext: OffsetFinder2 needs explicit read-sink geometry (candidate profile)
+scripts/run_batch.sh --ci --devices "iPhone17,5" --builds "24C69" --force --of2-args "--read-sink 237,238"
+
+# 7) Nightly cron (03:17 UTC): disabled until repo variable OFFSETS_NIGHTLY=true
+scripts/run_batch.sh --nightly-on
+gh variable set OFFSETS_VERSION_RANGE --repo Ping-2o/ios-offsets-db --body "27.0-27.2"
+gh variable set OFFSETS_LATEST --repo Ping-2o/ios-offsets-db --body "2"
 ```
+
+List files for bulk runs: `--devices-file devices.txt --builds-file builds.txt`
+(whitespace/comma separated, `#` comments skipped).
 
 Workflow inputs (`workflow_dispatch`): `devices`, `builds` (supports `DEVICE:BUILD`
 tokens; empty = resolve via `version_range`/`latest` from ipsw.me), `version_range`,
@@ -60,8 +71,35 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
 3. **merge** — downloads records, `scripts/ingest.py` upserts into
    `data/offsets.db` and regenerates `data/builds/`, `data/offsets.csv`,
    `data/kexts.csv`, `data/index.json`, `data/README.md`; runs
-   `scripts/validate_db.py` incl. the 24A435 known-good cross-check; commits to
-   `main` with push/rebase retries when `commit_db=true`; uploads the DB bundle.
+   `scripts/validate_db.py` incl. the 24A435 known-good cross-check;
+   `scripts/export_profiles.py` generates Terminus + lara profiles into
+   `profiles/` from the DB; `scripts/validate_profiles.py` validates them;
+   commits `data/` + `profiles/` to `main` with push/rebase retries when
+   `commit_db=true`; uploads the DB + profile bundle.
+
+### Generated profiles (`profiles/`, from `data/offsets.db`)
+
+- `profiles/terminus/device_profiles/<machine_lower>-<build_lower>.json` —
+  Terminus schema 1 (`schema`, `status`, `machine`, `build`, `kernel_sha256`,
+  `ane_interface`, `addresses`, `evidence`, `templates`, `templates_validated:false`,
+  `runtime_validated:false`, `firmware.ipsw_url`, `generated_from`).
+- `profiles/terminus/target_profile_generated.m` + `entries/<id>.c` —
+  `KRWTargetProfile` C initializers for `kProfiles[]` (all 43 struct fields,
+  capabilities decoded from the DB mask/names). Includes `iphone17,5-24A435`.
+- `profiles/lara/<id>.json` + `offsets_<id>.m` + `offsets_generated.m` —
+  lara `off_*` values for all 49 fields of the 27.0 `offsets.m` block, plus
+  extra DB offsets; `lara_apply_generated_offsets(machine, build)` dispatches
+  only complete profiles and fails closed otherwise. Replaces the hardcoded
+  27.0 block: call the generated function instead of editing offsets by hand.
+- `profiles/index.json` — manifest with per-build lara completeness/missing.
+
+24A435 has 14 documented baseline-reference fields (`baseline/known_24A435.json`
+`reference_offsets`, merged by `ingest.py` with provenance
+`baseline:iPhone17,5-24A435`) so its generated lara profile is complete 49/49;
+other builds currently cover 35/49 and report the 14 missing fields fail-closed
+until more probes/baseline evidence are added. `validate_profiles.py` checks
+Terminus JSON/C fields against the DB, lara values against the DB, and 24A435
+against the 27.0 lara reference map.
 
 Concurrency group `offsets-db-<ref>` serializes DB commits. Jobs are
 `fail-fast: false`; any failed target fails its batch job and blocks the merge.
@@ -129,11 +167,20 @@ SELECT o.name, a.value_text AS a435, b.value_text AS b115
   anchor function addresses from `ipsw kernel symbolicate`.
 - **Thread/exception**: options, ctid, mutex lock word (+lck_mtx_s), mach_exc_info
   os_reason/exception_type/code/subcode, ast, machine CpuDatap/kstackptr/rop_pid/
-  jop_pid, thread_id, cthread_self, arm_kernel_saved_state sp.
-- **Task**: task_exc_guard, security_config.
-- **IPC**: ipc_space.is_table, sizeof(ipc_entry), ie_object, ie_bits.
+  jop_pid, thread_id, cthread_self, arm_kernel_saved_state sp, thread_t_tro,
+  thread_ro tro_proc/tro_task/tro_exc_actions, thread_task_threads next/prev.
+- **Proc**: p_list next/prev, p_proc_ro, p_pid, p_flag, p_textvp, proc_task_alloc,
+  proc_ro pr_task (plus baseline-reference p_fd/p_name/p_ucred/ucred label/label
+  slots for 24A435).
+- **Task**: task_exc_guard, security_config, map, threads head, proc_ro,
+  itk_space, task_size.
+- **IPC**: ipc_space.is_table, sizeof(ipc_entry), ie_object, ie_bits,
+  ipc_port.ip_kobject.
 - **VM**: vm_map page_shift/lock/pmap; vm_map_entry start/end/object_or_delta/
-  alias/flags/wired_count; vm_object vo_un1_vou_size/ref_count.
+  alias/flags/wired_count; vm_object vo_un1_vou_size/ref_count (plus
+  baseline-reference header links/nentries/named_entry for 24A435).
+- **Vnode/namecache**: v_name, v_mount, v_usecount/iocount/writecount/flag,
+  v_ncchildren/v_nclinks; nc_vp/nc_dvp/nc_name, nc_child next/prev.
 - **Kexts**: all fileset kexts (bundle id, version, vmaddr, size, canonical
   `ipsw kernel extract` sha256; ANE kexts flagged).
 
@@ -148,6 +195,16 @@ documented there rather than silently asserted.
 
 - Target range is iOS 27.0–27.3 (OffsetFinder2 + symbolicator `kernel/27.x` +
   probe anchors). Older iOS is not supported by this workflow as configured.
+- iOS 27.3+ fixed `AppleH*ANEInterface` no longer keeps the read result in a
+  callee-saved register, so OffsetFinder2 cannot derive `readSink`; pass
+  `of2_args="--read-sink 237,238"` (workflow input / `--of2-args`) to emit a
+  candidate profile (readPostObjectLinkOffset may be 0). Without it the build
+  fails closed in OffsetFinder2.
+- Optional nightly cron (`03:17 UTC`) is gated on repo variable
+  `OFFSETS_NIGHTLY=true`; configure `OFFSETS_DEVICES`, `OFFSETS_BUILDS` or
+  `OFFSETS_VERSION_RANGE`, `OFFSETS_LATEST`, `OFFSETS_BATCH_SIZE`,
+  `OFFSETS_MAX_PARALLEL`, `OFFSETS_OF2_ARGS` repo variables. Existing builds
+  are skipped unless `OFFSETS_FORCE=true`.
 - Probes are static instruction-pattern matchers anchored on symbolicator names
   (`pinsertchild`, `imageboot_mount_image`, `vm_map_protect`,
   `vm_object_deallocate`, `vm_object_compressor_pager_create`) plus unique

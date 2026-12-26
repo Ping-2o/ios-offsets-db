@@ -86,6 +86,16 @@ on:
         required: false
         default: ''
         type: string
+      of2_args:
+        description: 'Extra args for OffsetFinder2 terminus_profile.py (e.g. "--read-sink 237,238" for fixed 27.3+ ANE kext)'
+        required: false
+        default: ''
+        type: string
+  # Optional nightly sweep. Disabled unless repository variable OFFSETS_NIGHTLY=true.
+  # Configure with repo variables OFFSETS_DEVICES / OFFSETS_BUILDS / OFFSETS_VERSION_RANGE /
+  # OFFSETS_LATEST / OFFSETS_BATCH_SIZE / OFFSETS_MAX_PARALLEL / OFFSETS_OF2_ARGS.
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions: {}
 
@@ -93,8 +103,25 @@ concurrency:
   group: offsets-db-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  IN_DEVICES: ${{ github.event.inputs.devices || vars.OFFSETS_DEVICES || 'iPhone17,5' }}
+  IN_BUILDS: ${{ github.event.inputs.builds || vars.OFFSETS_BUILDS || (github.event_name != 'schedule' && '24A435' || '') }}
+  IN_VERSION_RANGE: ${{ github.event.inputs.version_range || vars.OFFSETS_VERSION_RANGE || '' }}
+  IN_LATEST: ${{ github.event.inputs.latest || vars.OFFSETS_LATEST || '0' }}
+  IN_BATCH_SIZE: ${{ github.event.inputs.batch_size || vars.OFFSETS_BATCH_SIZE || '2' }}
+  IN_MAX_PARALLEL: ${{ github.event.inputs.max_parallel || vars.OFFSETS_MAX_PARALLEL || '4' }}
+  IN_MODE: ${{ github.event.inputs.mode || vars.OFFSETS_MODE || 'remote' }}
+  IN_EXTRACT_DYLD: ${{ github.event.inputs.extract_dyld || vars.OFFSETS_EXTRACT_DYLD || 'false' }}
+  IN_FORCE: ${{ github.event.inputs.force || vars.OFFSETS_FORCE || 'false' }}
+  IN_COMMIT_DB: ${{ github.event.inputs.commit_db || vars.OFFSETS_COMMIT_DB || 'true' }}
+  IN_OF2_REF: ${{ github.event.inputs.of2_ref || 'fc5e8ed065ff9cd209a3bfe817911bf621119136' }}
+  IN_SYMBOLICATOR_REF: ${{ github.event.inputs.symbolicator_ref || '72fb30ae623e1c5bdbbd882accb8a58fa12ff66f' }}
+  IN_IPSW_TAG: ${{ github.event.inputs.ipsw_tag || '' }}
+  IN_OF2_ARGS: ${{ github.event.inputs.of2_args || vars.OFFSETS_OF2_ARGS || '' }}
+
 jobs:
   prepare:
+    if: github.event_name != 'schedule' || vars.OFFSETS_NIGHTLY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -117,7 +144,7 @@ jobs:
         id: refs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          INPUT_IPSW_TAG: ${{ github.event.inputs.ipsw_tag }}
+          INPUT_IPSW_TAG: ${{ env.IN_IPSW_TAG }}
         run: |
           set -euo pipefail
           if [ -n "${INPUT_IPSW_TAG:-}" ]; then
@@ -202,12 +229,12 @@ jobs:
       - name: Plan batches
         id: plan
         env:
-          DEVICES: ${{ github.event.inputs.devices }}
-          BUILDS: ${{ github.event.inputs.builds }}
-          VERSION_RANGE: ${{ github.event.inputs.version_range }}
-          LATEST: ${{ github.event.inputs.latest }}
-          BATCH_SIZE: ${{ github.event.inputs.batch_size }}
-          FORCE: ${{ github.event.inputs.force }}
+          DEVICES: ${{ env.IN_DEVICES }}
+          BUILDS: ${{ env.IN_BUILDS }}
+          VERSION_RANGE: ${{ env.IN_VERSION_RANGE }}
+          LATEST: ${{ env.IN_LATEST }}
+          BATCH_SIZE: ${{ env.IN_BATCH_SIZE }}
+          FORCE: ${{ env.IN_FORCE }}
         run: |
           set -euo pipefail
           force_arg=""
@@ -228,7 +255,7 @@ jobs:
           {
             echo "### Offsets DB plan"
             echo "- targets: **${tc}** in **${bc}** batch(es)"
-            echo "- mode: \`${{ github.event.inputs.mode }}\`, batch_size: \`${{ github.event.inputs.batch_size }}\`"
+            echo "- mode: \`${{ env.IN_MODE }}\`, batch_size: \`${{ env.IN_BATCH_SIZE }}\`"
             echo '```json'
             jq '{target_count,batch_count,targets:[.targets[]|{device,build,version,url}]}' plan.json
             echo '```'
@@ -251,7 +278,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: ${{ fromJSON(github.event.inputs.max_parallel || '4') }}
+      max-parallel: ${{ fromJSON(github.event.inputs.max_parallel || vars.OFFSETS_MAX_PARALLEL || '4') }}
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
       - name: Checkout
@@ -290,7 +317,7 @@ jobs:
           ipsw version
 
       - name: Install aria2 for full-IPSW mode
-        if: github.event.inputs.mode == 'full'
+        if: env.IN_MODE == 'full'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends aria2
@@ -303,12 +330,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/offsets-db/symbolicator
-          key: symbolicator-kernel27-${{ github.event.inputs.symbolicator_ref }}
+          key: symbolicator-kernel27-${{ env.IN_SYMBOLICATOR_REF }}
 
       - name: Fetch symbolicator signatures
         if: steps.cache-sig.outputs.cache-hit != 'true'
         env:
-          SIG_REF: ${{ github.event.inputs.symbolicator_ref }}
+          SIG_REF: ${{ env.IN_SYMBOLICATOR_REF }}
         run: |
           set -euo pipefail
           dir="$HOME/.cache/offsets-db/symbolicator"
@@ -328,12 +355,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/offsets-db/OffsetFinder2
-          key: of2-${{ github.event.inputs.of2_ref }}
+          key: of2-${{ env.IN_OF2_REF }}
 
       - name: Fetch OffsetFinder2
         if: steps.cache-of2.outputs.cache-hit != 'true'
         env:
-          OF2_REF: ${{ github.event.inputs.of2_ref }}
+          OF2_REF: ${{ env.IN_OF2_REF }}
         run: |
           set -euo pipefail
           dir="$HOME/.cache/offsets-db/OffsetFinder2"
@@ -357,9 +384,10 @@ jobs:
         env:
           TARGETS: ${{ matrix.targets }}
           BATCH_ID: ${{ matrix.batch_id }}
-          MODE: ${{ github.event.inputs.mode }}
-          EXTRACT_DYLD: ${{ github.event.inputs.extract_dyld }}
-          FORCE: ${{ github.event.inputs.force }}
+          MODE: ${{ env.IN_MODE }}
+          EXTRACT_DYLD: ${{ env.IN_EXTRACT_DYLD }}
+          FORCE: ${{ env.IN_FORCE }}
+          OF2_ARGS: ${{ env.IN_OF2_ARGS }}
         run: |
           set -uo pipefail
           OF2_DIR="$HOME/.cache/offsets-db/OffsetFinder2"
@@ -396,6 +424,7 @@ jobs:
                    --kernelcache "$kc" \
                    --of2-dir "$OF2_DIR" --sig-dir "$SIG_DIR" --ipsw-bin ipsw \
                    --kexts-dir "$work/kexts" \
+                   --of2-args "${OF2_ARGS:-}" \
                    --out "$work/record.json" 2>>"$log"; then
                 python3 - "$work/record.json" "$work/fetch.json" "${MODE:-remote}" <<'PY'
           import json, sys
@@ -487,8 +516,19 @@ jobs:
           set -euo pipefail
           python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
 
-      - name: Commit database + exports
-        if: github.event.inputs.commit_db == 'true'
+      - name: Export Terminus + lara profiles from DB
+        run: |
+          set -euo pipefail
+          rm -rf profiles
+          python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles
+
+      - name: Validate generated profiles (fail-closed)
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db --baseline baseline/known_24A435.json
+
+      - name: Commit database + exports + profiles
+        if: env.IN_COMMIT_DB == 'true'
         env:
           TARGET_COUNT: ${{ needs.prepare.outputs.target_count }}
           BATCH_COUNT: ${{ needs.prepare.outputs.batch_count }}
@@ -497,12 +537,12 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- data/
+          git add -- data/ profiles/
           if git diff --cached --quiet; then
-            echo "No database changes to commit"
+            echo "No database/profile changes to commit"
             exit 0
           fi
-          git commit -m "chore(offsets): update offsets DB (${TARGET_COUNT} target(s), ${BATCH_COUNT} batch(es), run ${RUN_ID})"
+          git commit -m "chore(offsets): update offsets DB + generated profiles (${TARGET_COUNT} target(s), ${BATCH_COUNT} batch(es), run ${RUN_ID})"
           pushed=0
           for attempt in 1 2 3 4 5; do
             if git push; then pushed=1; break; fi
@@ -528,6 +568,9 @@ jobs:
             data/index.json
             data/README.md
             data/builds/**/*.json
+            profiles/**/*.json
+            profiles/**/*.m
+            profiles/**/*.c
           retention-days: 30
 
       - name: Summary
@@ -536,10 +579,12 @@ jobs:
           {
             echo "### Offsets DB merged"
             echo "- targets: ${{ needs.prepare.outputs.target_count }}, batches: ${{ needs.prepare.outputs.batch_count }}"
-            echo "- commit_db: ${{ github.event.inputs.commit_db }}"
-            echo "- validation: PASS"
+            echo "- commit_db: ${{ env.IN_COMMIT_DB }}"
+            echo "- validation: PASS (DB + profiles)"
             echo ""
             echo '```'
             cat data/README.md
             echo '```'
+            echo ""
+            echo "Generated profiles: $(jq -r '.builds|length' profiles/index.json) build(s), lara dispatch entries: $(jq -r '.lara_dispatch_entries|length' profiles/index.json)"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -293,7 +293,405 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
         notes.append("kernproc pattern not found in pinsertchild")
     else:
         out["kernproc"] = kernproc
+
+    # proc fields visible in pinsertchild
+    def add(name, val, addr, probe):
+        out[name] = {"value": val, "evidence": hex(addr), "probe": probe}
+
+    # p_pid: ldr wR, [x20, #imm]; str wR, [x21, #0x20]
+    for idx in range(len(insns) - 1):
+        a, b = insns[idx:idx + 2]
+        m = re.fullmatch(r"ldr (w\d+), \[x20, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+        if not m:
+            continue
+        r = m.group(1)
+        m2 = re.fullmatch(rf"str {r}, \[x21, #(0x[0-9a-f]+|\d+)\]", f"{b.mnemonic} {b.op_str}")
+        if m2 and int(m2.group(1), 0) == 0x20:
+            add("proc_p_pid", int(m.group(2), 0), a.address, "pinsertchild_parent_pid_copy")
+            break
+    # p_proc_ro: ldr x1, [x20, #imm] followed by a proc_ro range/compare using x1
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"ldr (x\d+), \[x20, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        r = m.group(1)
+        imm = int(m.group(2), 0)
+        if not (0x10 <= imm <= 0x40):
+            continue
+        if any(x.mnemonic == "cmp" and x.op_str.endswith(f", {r}") for x in insns[idx + 1:idx + 8]):
+            add("proc_p_proc_ro", imm, ins.address, "pinsertchild_proc_ro_compare")
+            break
+    # p_flag: add xD, x21, #imm ; ... ldclr w?, xD, [xD]
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"add (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        rd = m.group(1)
+        imm = int(m.group(2), 0)
+        if any(x.mnemonic.startswith("ldclr") and f"[{rd}]" in x.op_str for x in insns[idx + 1:idx + 5]):
+            add("proc_p_flag", imm, ins.address, "pinsertchild_flag_ldclr")
+            break
+    # proc_task_alloc: adds xD, x21, #imm (>0x800)
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"adds? (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+        if m:
+            imm = int(m.group(2), 0)
+            if imm >= 0x800:
+                add("proc_task_alloc", imm, ins.address, "pinsertchild_proc_task_alloc")
+                break
+    # p_list layout: str x21,[x8]; str x8,[x21,#8] around allproc insertion
+    for idx in range(len(insns) - 1):
+        a, b = insns[idx:idx + 2]
+        if a.mnemonic == "str" and a.op_str.startswith("x21, [x") and b.mnemonic == "str" and re.fullmatch(r"x\d+, \[x21, #8\]", b.op_str):
+            add("proc_p_list_le_next", 0, a.address, "pinsertchild_allproc_list_insert")
+            add("proc_p_list_le_prev", 8, b.address, "pinsertchild_allproc_list_insert")
+            break
     return out, notes
+
+
+def probe_thread_ro(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    """Derive thread->thread_ro, thread_ro->proc/task from panic_get_thread_proc_task."""
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("panic_get_thread_proc_task")
+    if start is None:
+        notes.append("symbol panic_get_thread_proc_task missing; thread_ro offsets skipped")
+        return out, notes
+    insns = k.disasm(start, 0x200)
+    t_tro = None
+    t_tro_reg = None
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"ldr (x\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        imm = int(m.group(3), 0)
+        if not (0x300 <= imm <= 0x800):
+            continue
+        rd = m.group(1)
+        children = []
+        for x in insns[idx + 1:idx + 40]:
+            m2 = re.fullmatch(rf"ldr (x\d+), \[{rd}, #(0x[0-9a-f]+|\d+)\]", f"{x.mnemonic} {x.op_str}")
+            if m2:
+                children.append((int(m2.group(2), 0), x.address))
+        if len(children) >= 2:
+            t_tro, t_tro_reg = imm, rd
+            out["thread_t_tro"] = {"value": imm, "evidence": hex(ins.address), "probe": "panic_get_thread_proc_task_tro_load"}
+            for child_imm, addr in children:
+                if child_imm == 0x28:
+                    out["thread_ro_tro_task"] = {"value": child_imm, "evidence": hex(addr), "probe": "panic_get_thread_proc_task_tro_task"}
+                elif child_imm == 0x18:
+                    out["thread_ro_tro_proc"] = {"value": child_imm, "evidence": hex(addr), "probe": "panic_get_thread_proc_task_tro_proc"}
+            break
+    if t_tro is None:
+        notes.append("thread_t_tro pattern not found in panic_get_thread_proc_task")
+    for name in ("thread_t_tro", "thread_ro_tro_proc", "thread_ro_tro_task"):
+        if name not in out:
+            notes.append(f"{name} probe not found")
+    return out, notes
+
+
+def probe_proc_fields(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    # p_textvp from proc_pidpathinfo_internal: ldr x16,[x0,#imm]; add x17,x0,#imm
+    start = syms.get("proc_pidpathinfo_internal")
+    if start is not None:
+        insns = k.disasm(start, 0x200)
+        for idx, a in enumerate(insns):
+            m = re.fullmatch(r"ldr x16, \[x0, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+            if not m:
+                continue
+            imm = int(m.group(1), 0)
+            if any(b.mnemonic == "add" and b.op_str == f"x17, x0, #{hex(imm)}" for b in insns[idx + 1:idx + 4]):
+                out["proc_p_textvp"] = {"value": imm, "evidence": hex(a.address), "probe": "proc_pidpathinfo_textvp_autda"}
+                break
+        if "proc_p_textvp" not in out:
+            notes.append("proc_p_textvp probe not found")
+    else:
+        notes.append("symbol proc_pidpathinfo_internal missing; p_textvp skipped")
+    # proc_ro->task from proc_ro_ref_task: ldr x8,[x0,#imm]
+    start = syms.get("proc_ro_ref_task")
+    if start is not None:
+        insns = k.disasm(start, 0x80)
+        for ins in insns:
+            m = re.fullmatch(r"ldr x\d+, \[x0, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if m and int(m.group(1), 0) < 0x40:
+                out["proc_ro_pr_task"] = {"value": int(m.group(1), 0), "evidence": hex(ins.address), "probe": "proc_ro_ref_task_task_load"}
+                break
+        if "proc_ro_pr_task" not in out:
+            notes.append("proc_ro_pr_task probe not found")
+    else:
+        notes.append("symbol proc_ro_ref_task missing; pr_task skipped")
+    return out, notes
+
+
+def probe_task_fields(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("task_create_internal")
+    if start is not None:
+        insns = k.disasm(start, 0xa00)
+        base_reg = None
+        size = None
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"adds (x\d+), (x\d+), #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+            if m and 0x400 <= int(m.group(3), 0) <= 0x1000:
+                base_reg = m.group(2)
+                size = int(m.group(3), 0)
+                out["task_size"] = {"value": size, "evidence": hex(ins.address), "probe": "task_create_internal_size_add"}
+                break
+        if base_reg:
+            for idx, ins in enumerate(insns):
+                m = re.fullmatch(rf"stp (x\d+), (x\d+), \[{base_reg}, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+                if m and 0x40 <= int(m.group(3), 0) <= 0x80 and m.group(1) == m.group(2):
+                    out["task_threads_next"] = {"value": int(m.group(3), 0), "evidence": hex(ins.address), "probe": "task_create_internal_threads_list_init"}
+                    break
+            store_imms = set()
+            for ins in insns:
+                m = re.fullmatch(rf"str (x\d+), \[{base_reg}, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+                if not m:
+                    continue
+                imm = int(m.group(2), 0)
+                if 0x20 <= imm <= 0x40:
+                    out.setdefault("task_map", {"value": imm, "evidence": hex(ins.address), "probe": "task_create_internal_map_store"})
+                elif 0x300 <= imm <= 0x500:
+                    store_imms.add(imm)
+            # task->proc_ro: store immediately after the proc_ro_ref_task call in
+            # task_create_internal (bl proc_ro_ref_task ... str xR,[task,#imm]).
+            prt = syms.get("proc_ro_ref_task")
+            found_ro = False
+            if prt is not None:
+                for idx, ins in enumerate(insns):
+                    if ins.mnemonic == "bl" and ins.op_str == f"#{hex(prt)}":
+                        for x in insns[idx + 1:idx + 40]:
+                            m = re.fullmatch(rf"str x\d+, \[{base_reg}, #(0x[0-9a-f]+|\d+)\]", f"{x.mnemonic} {x.op_str}")
+                            if m and 0x300 <= int(m.group(1), 0) <= 0x500:
+                                out["task_proc_ro"] = {"value": int(m.group(1), 0), "evidence": hex(x.address), "probe": "task_create_internal_proc_ro_after_ref_task"}
+                                found_ro = True
+                                break
+                        if found_ro:
+                            break
+            if not found_ro and store_imms:
+                # fallback: the highest-offset pointer store in the task struct
+                imm = max(store_imms)
+                out["task_proc_ro"] = {"value": imm, "evidence": hex(insns[0].address), "probe": "task_create_internal_proc_ro_store"}
+        for name in ("task_map", "task_threads_next", "task_proc_ro"):
+            if name not in out:
+                notes.append(f"{name} probe not found")
+    else:
+        notes.append("symbol task_create_internal missing; task fields skipped")
+    start = syms.get("task_init")
+    if start is not None:
+        insns = k.disasm(start, 0x400)
+        for idx in range(len(insns) - 2):
+            a, b = insns[idx:idx + 2]
+            m = re.fullmatch(r"ldr x16, \[x0, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+            if not m:
+                continue
+            imm = int(m.group(1), 0)
+            if b.mnemonic == "cbz" and b.op_str.startswith("x16"):
+                # look for add x17,x0,#imm and movk/autda nearby
+                win = insns[idx + 2:idx + 6]
+                if any(x.mnemonic == "add" and x.op_str == f"x17, x0, #{hex(imm)}" for x in win):
+                    out["task_itk_space"] = {"value": imm, "evidence": hex(a.address), "probe": "task_init_itk_space_autda"}
+                    break
+        if "task_itk_space" not in out:
+            notes.append("task_itk_space probe not found")
+    else:
+        notes.append("symbol task_init missing; itk_space skipped")
+    return out, notes
+
+
+def probe_ipc_port(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("mach_port_kobject_description_from_user")
+    if start is None:
+        notes.append("symbol mach_port_kobject_description_from_user missing; ipc_port skipped")
+        return out, notes
+    insns = k.disasm(start, 0x400)
+    cands = []
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"ldr x16, \[x17, #(0x[0-9a-f]+|\d+)\]!", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        imm = int(m.group(1), 0)
+        win = insns[idx + 1:idx + 6]
+        if any(x.mnemonic == "autda" for x in win):
+            cands.append((imm, ins.address))
+    uniq = sorted(set(x[0] for x in cands))
+    if len(uniq) == 1:
+        out["ipc_port_ip_kobject"] = {"value": uniq[0], "evidence": hex(cands[0][1]), "probe": "mach_port_kobject_ipc_port_autda"}
+    else:
+        notes.append(f"ipc_port_ip_kobject candidates={[hex(x) for x in uniq]}")
+    return out, notes
+
+
+def probe_vnode_fields(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("vnode_getname_printable")
+    if start is not None:
+        for ins in k.disasm(start, 0x80):
+            m = re.fullmatch(r"ldr x\d+, \[x19, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if m:
+                imm = int(m.group(1), 0)
+                if 0x80 <= imm <= 0x100:
+                    out["vnode_v_name"] = {"value": imm, "evidence": hex(ins.address), "probe": "vnode_getname_printable_name_load"}
+                    break
+        if "vnode_v_name" not in out:
+            notes.append("vnode_v_name probe not found")
+    else:
+        notes.append("symbol vnode_getname_printable missing; v_name skipped")
+    start = syms.get("vnode_rele_internal")
+    if start is not None:
+        for ins in k.disasm(start, 0x300):
+            m = re.fullmatch(r"ldr x16, \[x17, #(0x[0-9a-f]+|\d+)\]!", f"{ins.mnemonic} {ins.op_str}")
+            if m and int(m.group(1), 0) >= 0xb0:
+                out["vnode_v_mount"] = {"value": int(m.group(1), 0), "evidence": hex(ins.address), "probe": "vnode_rele_internal_mount_autda"}
+                break
+        if "vnode_v_mount" not in out:
+            notes.append("vnode_v_mount probe not found")
+    else:
+        notes.append("symbol vnode_rele_internal missing; v_mount skipped")
+    start = syms.get("vnode_ref_ext")
+    if start is not None:
+        insns = k.disasm(start, 0x1b0)
+        # v_iocount: ldr wR,[x19,#imm]; cmp wR,#0 ; then v_usecount next
+        count_offs = []
+        for idx in range(len(insns) - 1):
+            a, b = insns[idx:idx + 2]
+            m = re.fullmatch(r"ldr (w\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+            if m and b.mnemonic == "cmp" and b.op_str == f"{m.group(1)}, #0":
+                count_offs.append((int(m.group(2), 0), a.address))
+        if len(count_offs) >= 2:
+            out["vnode_v_iocount"] = {"value": count_offs[0][0], "evidence": hex(count_offs[0][1]), "probe": "vnode_ref_ext_iocount_check"}
+            out["vnode_v_usecount"] = {"value": count_offs[1][0], "evidence": hex(count_offs[1][1]), "probe": "vnode_ref_ext_usecount_check"}
+        for idx in range(len(insns) - 2):
+            a, b, c = insns[idx:idx + 3]
+            m = re.fullmatch(r"ldr (w\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+            if not m:
+                continue
+            r = m.group(1)
+            imm = int(m.group(2), 0)
+            parts = b.op_str.split(", ")
+            if b.mnemonic == "add" and len(parts) == 3 and parts[1] == r and parts[2] == "#1" and c.mnemonic == "str" and c.op_str.startswith("w") and f"[x19, #{hex(imm)}]" in c.op_str:
+                out.setdefault("vnode_v_writecount", {"value": imm, "evidence": hex(a.address), "probe": "vnode_ref_ext_writecount_inc"})
+        rmw_cands = []
+        for idx, a in enumerate(insns):
+            m = re.fullmatch(r"ldr (w\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+            if not m:
+                continue
+            imm = int(m.group(2), 0)
+            win = insns[idx + 1:idx + 30]
+            if not any(b.mnemonic == "str" and b.op_str.endswith(f"[x19, #{hex(imm)}]") for b in win):
+                continue
+            # exclude the writecount/kusecount increment pattern (add w?,w?,#1; str)
+            has_inc = any(
+                b.mnemonic == "add" and b.op_str.endswith(", #1") and
+                any(c.mnemonic == "str" and c.op_str.endswith(f"[x19, #{hex(imm)}]") for c in win[win.index(b) + 1:win.index(b) + 3])
+                for b in win
+            )
+            rmw_cands.append((imm, a.address, has_inc))
+        non_inc = [(imm, addr2) for imm, addr2, inc in rmw_cands if not inc and imm != out.get("vnode_v_writecount", {}).get("value")]
+        if non_inc:
+            imm, addr2 = non_inc[0]
+            out["vnode_v_flag"] = {"value": imm, "evidence": hex(addr2), "probe": "vnode_ref_ext_flag_rmw"}
+        for name in ("vnode_v_iocount", "vnode_v_usecount", "vnode_v_writecount", "vnode_v_flag"):
+            if name not in out:
+                notes.append(f"{name} probe not found")
+    else:
+        notes.append("symbol vnode_ref_ext missing; vnode counters skipped")
+    return out, notes
+
+
+def probe_namecache(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("cache_enter_locked")
+    if start is None:
+        notes.append("symbol cache_enter_locked missing; namecache skipped")
+        return out, notes
+    insns = k.disasm(start, 0x600)
+    # stp xA,xB,[xN,#imm] ; str w?,[xN,#imm+0x10] ; str x3,[xN,#imm+0x18]
+    for idx in range(len(insns) - 1):
+        a, b = insns[idx:idx + 2]
+        m = re.fullmatch(r"stp (x\d+), (x\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+        if not m:
+            continue
+        base = m.group(3)
+        imm = int(m.group(4), 0)
+        if not (0x40 <= imm <= 0x60):
+            continue
+        win = insns[idx + 1:idx + 12]
+        has_hash = any(x.mnemonic == "str" and re.fullmatch(rf"w\d+, \[{base}, #{hex(imm + 0x10)}\]", x.op_str) for x in win)
+        has_name = any(x.mnemonic == "str" and re.fullmatch(rf"x\d+, \[{base}, #{hex(imm + 0x18)}\]", x.op_str) for x in win)
+        if has_hash and has_name:
+            out["namecache_nc_dvp"] = {"value": imm, "evidence": hex(a.address), "probe": "cache_enter_locked_dvp_vp_pair"}
+            out["namecache_nc_vp"] = {"value": imm + 8, "evidence": hex(a.address), "probe": "cache_enter_locked_dvp_vp_pair"}
+            out["namecache_nc_name"] = {"value": imm + 0x18, "evidence": hex(a.address), "probe": "cache_enter_locked_name_store"}
+            break
+    if "namecache_nc_vp" not in out:
+        notes.append("namecache nc_vp/dvp/name probe not found")
+    # vnode ncchildren head / nclinks head: pre-index list-head loads in cache_enter_locked
+    for ins in insns:
+        m = re.fullmatch(r"ldr x\d+, \[x\d+, #(0x[0-9a-f]+|\d+)\]!", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        imm = int(m.group(1), 0)
+        if imm == 0x30:
+            out.setdefault("vnode_v_ncchildren_tqh_first", {"value": imm, "evidence": hex(ins.address), "probe": "cache_enter_locked_vnode_ncchildren"})
+        elif imm == 0x40:
+            out.setdefault("vnode_v_nclinks_lh_first", {"value": imm, "evidence": hex(ins.address), "probe": "cache_enter_locked_vnode_nclinks"})
+    for name in ("vnode_v_ncchildren_tqh_first", "vnode_v_nclinks_lh_first"):
+        if name not in out:
+            notes.append(f"{name} probe not found")
+    # namecache child next/prev: str x9,[x10,#0x10]! ; str x10,[x9,#0x18]  OR  str x21,[x8,#0x10]!/str x8,[x21,#0x18]
+    found = False
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"str (x\d+), \[(x\d+), #0x10\]!", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        ra, rb = m.group(1), m.group(2)
+        if any(x.mnemonic == "str" and x.op_str == f"{rb}, [{ra}, #0x18]" for x in insns[idx + 1:idx + 5]):
+            out["namecache_nc_child_tqe_next"] = {"value": 0x10, "evidence": hex(ins.address), "probe": "cache_enter_locked_child_tailq_insert"}
+            out["namecache_nc_child_tqe_prev"] = {"value": 0x18, "evidence": hex(ins.address), "probe": "cache_enter_locked_child_tailq_insert"}
+            found = True
+            break
+    if not found:
+        notes.append("namecache nc_child next/prev probe not found")
+    return out, notes
+
+
+def probe_thread_task_threads(k: Kernel) -> tuple[dict[str, Any], list[str]]:
+    """Raw scan for the thread->task_threads {next,prev} pair."""
+    w = k.words
+    n = len(w)
+    hits = []
+    for i in range(n - 1):
+        a, b = w[i], w[i + 1]
+        if is_ldr64(a) and is_ldr64(b) and rn(a) == rn(b) and rn(a) != 31:
+            ia = imm12(a) * 8
+            ib = imm12(b) * 8
+            if 0x300 <= ia <= 0x800 and ib == ia + 8:
+                # list-head anchor check: nearby add x?,x?,#ia and #ib (the list
+                # unlink path computes &thread->task_threads + offset)
+                near = w[i + 2:i + 24]
+                has_ia = any(is_addi64(x) and add_imm(x) == ia for x in near)
+                has_ib = any(is_addi64(x) and add_imm(x) == ib for x in near)
+                if has_ia and has_ib:
+                    # prefer the pair in the task/thread list-head unlink function
+                    # (nearby add #0x50 = task->threads head)
+                    has_head = any(is_addi64(x) and add_imm(x) == 0x50 for x in w[max(0, i - 24):i])
+                    hits.append((0 if has_head else 1, k.code_base + i * 4, ia, ib))
+    if not hits:
+        return {}, ["thread_task_threads probe not found"]
+    hits.sort()
+    _, addr, ia, ib = hits[0]
+    return {
+        "thread_task_threads_next": {"value": ia, "evidence": hex(addr), "probe": "thread_task_threads_ldr_pair"},
+        "thread_task_threads_prev": {"value": ib, "evidence": hex(addr + 4), "probe": "thread_task_threads_ldr_pair"},
+    }, []
 
 
 def probe_rootvnode(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
@@ -454,11 +852,25 @@ def scan_thread_mutex(k: Kernel) -> tuple[dict[str, Any], list[str]]:
     if len(hits) > 1:
         notes.append(f"thread_mutex probe matched {len(hits)} inlined sites with identical offsets; using first")
     addr, ctid, mutex = hits[0]
-    return {
+    out = {
         "thread_ctid": {"value": ctid, "evidence": hex(addr), "probe": "thread_set_exception_ports_casa"},
         "thread_mutex_lock_word": {"value": mutex, "evidence": hex(addr), "probe": "thread_set_exception_ports_casa"},
         "thread_mutex_lck_mtx_s": {"value": mutex - 8, "evidence": hex(addr), "probe": "derived: lock_word-8"},
-    }, notes
+    }
+    # thread_ro->tro_exc_actions: ldr x?, [x27, #imm] near a mutex block (x27 = thread_ro)
+    for hit_addr, _, _ in hits:
+        for ins in k.disasm(max(k.code_base, hit_addr - 0x80), 0x180):
+            m = re.fullmatch(r"ldr x\d+, \[x27, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if m:
+                imm = int(m.group(1), 0)
+                if 0x10 <= imm <= 0x80:
+                    out["thread_ro_tro_exc_actions"] = {"value": imm, "evidence": hex(ins.address), "probe": "thread_set_exception_ports_tro_exc_actions"}
+                    break
+        if "thread_ro_tro_exc_actions" in out:
+            break
+    if "thread_ro_tro_exc_actions" not in out:
+        notes.append("thread_ro_tro_exc_actions probe not found")
+    return out, notes
 
 
 def scan_machine_load_context(k: Kernel) -> tuple[dict[str, Any], list[str]]:
@@ -792,7 +1204,10 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
 
     # symbols
     sym_out: dict[str, Any] = {}
-    for name in ("pinsertchild", "imageboot_mount_image", "vm_map_protect", "vm_object_deallocate", "vm_object_compressor_pager_create"):
+    for name in ("pinsertchild", "imageboot_mount_image", "vm_map_protect", "vm_object_deallocate",
+                 "vm_object_compressor_pager_create", "panic_get_thread_proc_task", "proc_pidpathinfo_internal",
+                 "proc_ro_ref_task", "task_create_internal", "task_init", "mach_port_kobject_description_from_user",
+                 "vnode_getname_printable", "vnode_rele_internal", "vnode_ref_ext", "cache_enter_locked"):
         if name in symbols:
             sym_out[name] = symbols[name]
 
@@ -807,6 +1222,13 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
         (scan_ipc, (k,)),
         (scan_vm_map_protect, (k, symbols)),
         (scan_vm_object, (k, symbols)),
+        (probe_thread_ro, (k, symbols)),
+        (probe_proc_fields, (k, symbols)),
+        (probe_task_fields, (k, symbols)),
+        (probe_ipc_port, (k, symbols)),
+        (probe_vnode_fields, (k, symbols)),
+        (probe_namecache, (k, symbols)),
+        (probe_thread_task_threads, (k,)),
     ):
         try:
             d, nts = fn(*args)
