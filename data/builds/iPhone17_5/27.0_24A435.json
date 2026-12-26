@@ -3,7 +3,7 @@
   "device": "iPhone17,5",
   "build": "24A435",
   "version": "27.0",
-  "generated_at": "2026-12-26T10:16:32Z",
+  "generated_at": "2026-12-26T11:34:43Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/74353550-28e5-4da8-bd91-eefd0dc9067b/iPhone17,5_27.0_24A435_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
@@ -135,7 +135,12 @@
     "vm_map_init": "0xfffffff00b42b3fc",
     "vm_map_enter_impl": "0xfffffff00acac450",
     "sbappendstream": "0xfffffff00b17aad0",
-    "fgetattrlist": "0xfffffff00ad8d7f0"
+    "fgetattrlist": "0xfffffff00ad8d7f0",
+    "telemetry_backtrace_to_string": "0xfffffff00ad31ed4",
+    "mach_exception_ast": "0xfffffff00ac3cc50",
+    "kauth_cred_free": "0xfffffff00b0b9278",
+    "mach_memory_entry_describe": "0xfffffff00accb6c0",
+    "vm_map_copyout_internal": "0xfffffff00acb002c"
   },
   "symbolicator": {
     "matched": 5130,
@@ -1044,9 +1049,9 @@
       "name": "filedesc_fd_cdir",
       "value": 72,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+      "provenance": "layout:filedesc.fd_cdir@0x48",
+      "confidence": "static",
+      "evidence": "filedesc_fd_ofiles"
     },
     {
       "category": "proc",
@@ -1071,9 +1076,9 @@
       "name": "fileglob_fg_flag",
       "value": 16,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/60_lara_blockers_static.md (fileglob fg_flag +0x10)"
+      "provenance": "layout:fileglob.fg_flag@0x10",
+      "confidence": "static",
+      "evidence": "fileglob_fg_data"
     },
     {
       "category": "proc",
@@ -1098,18 +1103,18 @@
       "name": "label_l_perpolicy_amfi",
       "value": 8,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "lara offsets.m 27.0 block"
+      "provenance": "layout:label.l_perpolicy[0]=amfi",
+      "confidence": "static",
+      "evidence": "ucred_cr_label"
     },
     {
       "category": "proc",
       "name": "label_l_perpolicy_sandbox",
       "value": 16,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+      "provenance": "layout:label.l_perpolicy[1]=sandbox",
+      "confidence": "static",
+      "evidence": "ucred_cr_label"
     },
     {
       "category": "proc",
@@ -1161,9 +1166,9 @@
       "name": "proc_p_name",
       "value": 1389,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+      "provenance": "mach_exception_ast_proc_name_vs_pcomm",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac3ccd4"
     },
     {
       "category": "proc",
@@ -1197,9 +1202,9 @@
       "name": "proc_ro_p_ucred",
       "value": 48,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+      "provenance": "proc_ro_ref_task_layout:ucred@0x30",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0fd438"
     },
     {
       "category": "proc",
@@ -1224,9 +1229,9 @@
       "name": "ucred_cr_label",
       "value": 120,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+      "provenance": "kauth_cred_free_label_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0b931c"
     },
     {
       "category": "symbol",
@@ -1374,9 +1379,9 @@
       "name": "thread_jop_flags",
       "value": 256,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/90_optimization.md \u00a73 (thread+0x100 bit0 JOP disable)"
+      "provenance": "layout:thread.jop_flags@0x100 (report 90 device evidence)",
+      "confidence": "static",
+      "evidence": "thread_machine_upcb"
     },
     {
       "category": "thread",
@@ -1428,9 +1433,9 @@
       "name": "thread_machine_contextdata",
       "value": 264,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+      "provenance": "layout:thread_machine.contextData=upcb-8",
+      "confidence": "static",
+      "evidence": "thread_machine_upcb"
     },
     {
       "category": "thread",
@@ -1464,9 +1469,9 @@
       "name": "thread_machine_upcb",
       "value": 272,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+      "provenance": "telemetry_backtrace_upcb_pac_field",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad3244c"
     },
     {
       "category": "thread",
@@ -1599,27 +1604,27 @@
       "name": "vm_map_entry_links_next",
       "value": 8,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+      "provenance": "layout:vm_map_entry.links.next@0x8",
+      "confidence": "static",
+      "evidence": "vm_map_entry_start"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_lock",
       "value": 0,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62_lara_static_all.md (+0x00 lock/state)"
+      "provenance": "layout:vm_map_entry.lock@0x0",
+      "confidence": "static",
+      "evidence": "vm_map_entry_start"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_next",
       "value": 8,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62_lara_static_all.md (+0x08 vme_next)"
+      "provenance": "layout:vm_map_entry.links.next@0x8",
+      "confidence": "static",
+      "evidence": "vm_map_entry_start"
     },
     {
       "category": "vm",
@@ -1680,27 +1685,27 @@
       "name": "vm_map_hdr",
       "value": 0,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+      "provenance": "layout:vm_map.header@0x0",
+      "confidence": "static",
+      "evidence": "vm_map_header_nentries"
     },
     {
       "category": "vm",
       "name": "vm_map_header_links_next",
       "value": 0,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62 erratum; lara offsets.m 27.0 block"
+      "provenance": "layout:vm_map.header.links.next@0x0",
+      "confidence": "static",
+      "evidence": "vm_map_header_nentries"
     },
     {
       "category": "vm",
       "name": "vm_map_header_nentries",
       "value": 40,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62 erratum; lara offsets.m 27.0 block"
+      "provenance": "vm_map_copyout_internal_nentries_inc",
+      "confidence": "static",
+      "evidence": "0xfffffff00acb1338"
     },
     {
       "category": "vm",
@@ -1734,18 +1739,18 @@
       "name": "vm_named_entry_backing_copy",
       "value": 16,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+      "provenance": "mach_memory_entry_describe_backing_copy",
+      "confidence": "static",
+      "evidence": "0xfffffff00accb6e4"
     },
     {
       "category": "vm",
       "name": "vm_named_entry_size",
       "value": 32,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+      "provenance": "layout:vm_named_entry.size@0x20",
+      "confidence": "static",
+      "evidence": "vm_named_entry_backing_copy"
     },
     {
       "category": "vm",
@@ -1788,9 +1793,9 @@
       "name": "vnode_v_data",
       "value": 224,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/60_lara_blockers_static.md"
+      "provenance": "vnode_accessor_pair:data=v_mount+8",
+      "confidence": "static",
+      "evidence": "0xfffffff00adeb550"
     },
     {
       "category": "vnode",
@@ -1851,9 +1856,9 @@
       "name": "vnode_v_parent",
       "value": 192,
       "value_type": "hex",
-      "provenance": "baseline:iPhone17,5-24A435",
-      "confidence": "static-reference",
-      "evidence": "slopius/60_lara_blockers_static.md"
+      "provenance": "vnode_accessor_pair:parent=v_name+8",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad944e4"
     },
     {
       "category": "vnode",
@@ -5171,5 +5176,5 @@
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone17_5_24A435/kexts (300 entries; not uploaded)"
   ],
   "validation_errors": [],
-  "reference_offsets_applied": 29
+  "reference_offsets_applied": 9
 }

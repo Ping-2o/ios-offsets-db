@@ -3,7 +3,7 @@
   "device": "iPhone17,5",
   "build": "24C69",
   "version": "27.3",
-  "generated_at": "2026-12-26T10:16:44Z",
+  "generated_at": "2026-12-26T11:34:45Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/ce0e4a8e-c7f5-4ef5-832c-7315e74893ae/iPhone17,5_27.3_24C69_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
@@ -135,7 +135,12 @@
     "vm_map_init": "0xfffffff00b4c203c",
     "vm_map_enter_impl": "0xfffffff00ad33b7c",
     "sbappendstream": "0xfffffff00b20ebd8",
-    "fgetattrlist": "0xfffffff00ae18f88"
+    "fgetattrlist": "0xfffffff00ae18f88",
+    "telemetry_backtrace_to_string": "0xfffffff00adbc9b8",
+    "mach_exception_ast": "0xfffffff00acc320c",
+    "kauth_cred_free": "0xfffffff00b14c82c",
+    "mach_memory_entry_describe": "0xfffffff00ad53108",
+    "vm_map_copyout_internal": "0xfffffff00ad378a0"
   },
   "symbolicator": {
     "matched": 5172,
@@ -960,6 +965,15 @@
     },
     {
       "category": "proc",
+      "name": "filedesc_fd_cdir",
+      "value": 72,
+      "value_type": "hex",
+      "provenance": "layout:filedesc.fd_cdir@0x48",
+      "confidence": "static",
+      "evidence": "filedesc_fd_ofiles"
+    },
+    {
+      "category": "proc",
       "name": "filedesc_fd_ofiles",
       "value": 40,
       "value_type": "hex",
@@ -978,6 +992,15 @@
     },
     {
       "category": "proc",
+      "name": "fileglob_fg_flag",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "layout:fileglob.fg_flag@0x10",
+      "confidence": "static",
+      "evidence": "fileglob_fg_data"
+    },
+    {
+      "category": "proc",
       "name": "fileglob_socket",
       "value": 56,
       "value_type": "hex",
@@ -993,6 +1016,24 @@
       "provenance": "fgetattrlist_fp_glob_autda",
       "confidence": "static",
       "evidence": "0xfffffff00ae18f88"
+    },
+    {
+      "category": "proc",
+      "name": "label_l_perpolicy_amfi",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "layout:label.l_perpolicy[0]=amfi",
+      "confidence": "static",
+      "evidence": "ucred_cr_label"
+    },
+    {
+      "category": "proc",
+      "name": "label_l_perpolicy_sandbox",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "layout:label.l_perpolicy[1]=sandbox",
+      "confidence": "static",
+      "evidence": "ucred_cr_label"
     },
     {
       "category": "proc",
@@ -1041,6 +1082,15 @@
     },
     {
       "category": "proc",
+      "name": "proc_p_name",
+      "value": 1389,
+      "value_type": "hex",
+      "provenance": "mach_exception_ast_proc_name_vs_pcomm",
+      "confidence": "static",
+      "evidence": "0xfffffff00acc3290"
+    },
+    {
+      "category": "proc",
       "name": "proc_p_pid",
       "value": 96,
       "value_type": "hex",
@@ -1068,6 +1118,15 @@
     },
     {
       "category": "proc",
+      "name": "proc_ro_p_ucred",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "proc_ro_ref_task_layout:ucred@0x30",
+      "confidence": "static",
+      "evidence": "0xfffffff00b190c78"
+    },
+    {
+      "category": "proc",
       "name": "proc_ro_pr_task",
       "value": 8,
       "value_type": "hex",
@@ -1083,6 +1142,15 @@
       "provenance": "pinsertchild_proc_task_alloc",
       "confidence": "static",
       "evidence": "0xfffffff00b18bb34"
+    },
+    {
+      "category": "proc",
+      "name": "ucred_cr_label",
+      "value": 120,
+      "value_type": "hex",
+      "provenance": "kauth_cred_free_label_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00b14c8d0"
     },
     {
       "category": "symbol",
@@ -1227,6 +1295,15 @@
     },
     {
       "category": "thread",
+      "name": "thread_jop_flags",
+      "value": 256,
+      "value_type": "hex",
+      "provenance": "layout:thread.jop_flags@0x100 (report 90 device evidence)",
+      "confidence": "static",
+      "evidence": "thread_machine_upcb"
+    },
+    {
+      "category": "thread",
       "name": "thread_mach_exc_info_code",
       "value": 960,
       "value_type": "hex",
@@ -1272,6 +1349,15 @@
     },
     {
       "category": "thread",
+      "name": "thread_machine_contextdata",
+      "value": 264,
+      "value_type": "hex",
+      "provenance": "layout:thread_machine.contextData=upcb-8",
+      "confidence": "static",
+      "evidence": "thread_machine_upcb"
+    },
+    {
+      "category": "thread",
       "name": "thread_machine_jop_pid",
       "value": 464,
       "value_type": "hex",
@@ -1296,6 +1382,15 @@
       "provenance": "machine_load_context_rop_pid",
       "confidence": "static",
       "evidence": "0xfffffff00abe8158"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_upcb",
+      "value": 272,
+      "value_type": "hex",
+      "provenance": "telemetry_backtrace_upcb_pac_field",
+      "confidence": "static",
+      "evidence": "0xfffffff00adbd034"
     },
     {
       "category": "thread",
@@ -1416,6 +1511,33 @@
     },
     {
       "category": "vm",
+      "name": "vm_map_entry_links_next",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "layout:vm_map_entry.links.next@0x8",
+      "confidence": "static",
+      "evidence": "vm_map_entry_start"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_lock",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "layout:vm_map_entry.lock@0x0",
+      "confidence": "static",
+      "evidence": "vm_map_entry_start"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_next",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "layout:vm_map_entry.links.next@0x8",
+      "confidence": "static",
+      "evidence": "vm_map_entry_start"
+    },
+    {
+      "category": "vm",
       "name": "vm_map_entry_object_or_delta",
       "value": 40,
       "value_type": "hex",
@@ -1470,6 +1592,33 @@
     },
     {
       "category": "vm",
+      "name": "vm_map_hdr",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "layout:vm_map.header@0x0",
+      "confidence": "static",
+      "evidence": "vm_map_header_nentries"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_header_links_next",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "layout:vm_map.header.links.next@0x0",
+      "confidence": "static",
+      "evidence": "vm_map_header_nentries"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_header_nentries",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "vm_map_copyout_internal_nentries_inc",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad38bac"
+    },
+    {
+      "category": "vm",
       "name": "vm_map_lock",
       "value": 48,
       "value_type": "hex",
@@ -1494,6 +1643,24 @@
       "provenance": "vm_map_protect_pmap_autda",
       "confidence": "static",
       "evidence": "0xfffffff00ad391ac"
+    },
+    {
+      "category": "vm",
+      "name": "vm_named_entry_backing_copy",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "mach_memory_entry_describe_backing_copy",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad5312c"
+    },
+    {
+      "category": "vm",
+      "name": "vm_named_entry_size",
+      "value": 32,
+      "value_type": "hex",
+      "provenance": "layout:vm_named_entry.size@0x20",
+      "confidence": "static",
+      "evidence": "vm_named_entry_backing_copy"
     },
     {
       "category": "vm",
@@ -1530,6 +1697,15 @@
       "provenance": "vm_object_compressor_pager_create_size",
       "confidence": "static",
       "evidence": "0xfffffff00ad5cedc"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_data",
+      "value": 224,
+      "value_type": "hex",
+      "provenance": "vnode_accessor_pair:data=v_mount+8",
+      "confidence": "static",
+      "evidence": "0xfffffff00ae772e4"
     },
     {
       "category": "vnode",
@@ -1584,6 +1760,15 @@
       "provenance": "cache_enter_locked_vnode_nclinks",
       "confidence": "static",
       "evidence": "0xfffffff00ae29d08"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_parent",
+      "value": 192,
+      "value_type": "hex",
+      "provenance": "vnode_accessor_pair:parent=v_name+8",
+      "confidence": "static",
+      "evidence": "0xfffffff00ae1fc7c"
     },
     {
       "category": "vnode",
