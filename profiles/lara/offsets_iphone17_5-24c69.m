@@ -52,7 +52,7 @@ static void apply_offsets_iPhone17_5_24C69(void) {
     off_vm_map_entry_vme_object_or_delta = 0x28;
     off_vm_map_hdr = 0x0;
     off_vm_map_header_links_next = 0x0;
-    off_vm_map_header_nentries = 0x30;
+    off_vm_map_header_nentries = 0x28;
     off_vm_named_entry_backing_copy = 0x10;
     off_vm_named_entry_size = 0x20;
     off_vm_object_ref_count = 0x30;

@@ -3,7 +3,7 @@
   "device": "iPhone17,5",
   "build": "24A437",
   "version": "27.0",
-  "generated_at": "2026-12-26T11:38:01Z",
+  "generated_at": "2026-12-26T12:02:32Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/d79065c6-1467-4207-b204-4c8f9d080aa1/iPhone17,5_27.0_24A437_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
@@ -527,6 +527,69 @@
     },
     {
       "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446744005122735096,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b41579c"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446744005122735088,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b41579c"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446744005122735104,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b41579c"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446744005122735096,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00b41579c"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446744005122735104,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00b41579c"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_debug",
+      "value": 18446744005182603448,
+      "value_type": "hex",
+      "provenance": "socket_debug_string_xref_bootarg",
+      "confidence": "static",
+      "evidence": "0xfffffff00b16a910"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_pid_hash_descriptor",
+      "value": 18446744005183275784,
+      "value_type": "hex",
+      "provenance": "pidhash_movz_movk_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0b950c"
+    },
+    {
+      "category": "carrier",
       "name": "socket_rcv_flags",
       "value": 240,
       "value_type": "hex",
@@ -955,49 +1018,67 @@
       "evidence": "0xfffffff00ad9e40c"
     },
     {
+      "category": "pmap",
+      "name": "pmap_root_tte",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "source_layout:xnu_struct_pmap.tte@0x0",
+      "confidence": "static",
+      "evidence": "slopius/99 \u00a74; report 91 kernel_pmap+0/+8"
+    },
+    {
+      "category": "pmap",
+      "name": "pmap_root_ttep",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "source_layout:xnu_struct_pmap.ttep@0x8",
+      "confidence": "static",
+      "evidence": "slopius/99 \u00a74; report 91 kernel_pmap+0/+8"
+    },
+    {
       "category": "proc",
       "name": "fd_ofiles",
       "value": 40,
       "value_type": "hex",
       "provenance": "alias:filedesc_fd_ofiles",
       "confidence": "static",
-      "evidence": "0xfffffff00b0bee50"
+      "evidence": "__cstring ^{proc=...}"
     },
     {
       "category": "proc",
       "name": "filedesc_fd_cdir",
       "value": 72,
       "value_type": "hex",
-      "provenance": "layout:filedesc.fd_cdir@0x48",
+      "provenance": "type_encoding:filedesc.fd_cdir",
       "confidence": "static",
-      "evidence": "filedesc_fd_ofiles"
+      "evidence": "__cstring ^{proc=...}"
     },
     {
       "category": "proc",
       "name": "filedesc_fd_ofiles",
       "value": 40,
       "value_type": "hex",
-      "provenance": "fd_lookup_helper_fd_ofiles-p_fd",
+      "provenance": "type_encoding:filedesc.fd_ofiles",
       "confidence": "static",
-      "evidence": "0xfffffff00b0bee50"
+      "evidence": "__cstring ^{proc=...}"
     },
     {
       "category": "proc",
       "name": "fileglob_fg_data",
       "value": 56,
       "value_type": "hex",
-      "provenance": "fgetattrlist_fg_data_autda",
+      "provenance": "type_encoding:fileglob.fg_data",
       "confidence": "static",
-      "evidence": "0xfffffff00ad8d7f0"
+      "evidence": "__cstring ^{fileglob=...}"
     },
     {
       "category": "proc",
       "name": "fileglob_fg_flag",
       "value": 16,
       "value_type": "hex",
-      "provenance": "layout:fileglob.fg_flag@0x10",
+      "provenance": "type_encoding:fileglob.fg_flag",
       "confidence": "static",
-      "evidence": "fileglob_fg_data"
+      "evidence": "__cstring ^{fileglob=...}"
     },
     {
       "category": "proc",
@@ -1006,7 +1087,7 @@
       "value_type": "hex",
       "provenance": "alias:fileglob_fg_data",
       "confidence": "static",
-      "evidence": "0xfffffff00ad8d7f0"
+      "evidence": "__cstring ^{fileglob=...}"
     },
     {
       "category": "proc",
@@ -1022,27 +1103,27 @@
       "name": "label_l_perpolicy_amfi",
       "value": 8,
       "value_type": "hex",
-      "provenance": "layout:label.l_perpolicy[0]=amfi",
+      "provenance": "type_encoding:label.l_perpolicy[0]",
       "confidence": "static",
-      "evidence": "ucred_cr_label"
+      "evidence": "__cstring ^{label=...}"
     },
     {
       "category": "proc",
       "name": "label_l_perpolicy_sandbox",
       "value": 16,
       "value_type": "hex",
-      "provenance": "layout:label.l_perpolicy[1]=sandbox",
+      "provenance": "type_encoding:label.l_perpolicy[1]",
       "confidence": "static",
-      "evidence": "ucred_cr_label"
+      "evidence": "__cstring ^{label=...}"
     },
     {
       "category": "proc",
       "name": "proc_p_fd",
       "value": 208,
       "value_type": "hex",
-      "provenance": "fd_lookup_helper_p_fd",
+      "provenance": "type_encoding:proc.p_fd",
       "confidence": "static",
-      "evidence": "0xfffffff00b0bee50"
+      "evidence": "__cstring ^{proc=...}"
     },
     {
       "category": "proc",
@@ -1148,9 +1229,9 @@
       "name": "ucred_cr_label",
       "value": 120,
       "value_type": "hex",
-      "provenance": "kauth_cred_free_label_autda",
+      "provenance": "type_encoding:ucred.cr_label",
       "confidence": "static",
-      "evidence": "0xfffffff00b0b931c"
+      "evidence": "__cstring ^{ucred=...}"
     },
     {
       "category": "symbol",
@@ -1298,9 +1379,9 @@
       "name": "thread_jop_flags",
       "value": 256,
       "value_type": "hex",
-      "provenance": "layout:thread.jop_flags@0x100 (report 90 device evidence)",
+      "provenance": "thread_flags_and_fffffff1_task6c8",
       "confidence": "static",
-      "evidence": "thread_machine_upcb"
+      "evidence": "thread_flags_probe"
     },
     {
       "category": "thread",
@@ -1352,9 +1433,9 @@
       "name": "thread_machine_contextdata",
       "value": 264,
       "value_type": "hex",
-      "provenance": "layout:thread_machine.contextData=upcb-8",
+      "provenance": "thread_ctx_stp_0x108_contextdata",
       "confidence": "static",
-      "evidence": "thread_machine_upcb"
+      "evidence": "0xfffffff00ab9bd48"
     },
     {
       "category": "thread",
@@ -1388,9 +1469,9 @@
       "name": "thread_machine_upcb",
       "value": 272,
       "value_type": "hex",
-      "provenance": "telemetry_backtrace_upcb_pac_field",
+      "provenance": "thread_ctx_movk_1e91_upcb",
       "confidence": "static",
-      "evidence": "0xfffffff00ad3244c"
+      "evidence": "0xfffffff00ab9bd48"
     },
     {
       "category": "thread",
@@ -1478,9 +1559,9 @@
       "name": "vm_map_entry_alias",
       "value": 48,
       "value_type": "hex",
-      "provenance": "vm_map_protect_entry_alias_load",
+      "provenance": "type_encoding:vm_map_entry.alias",
       "confidence": "static",
-      "evidence": "0xfffffff00acb1820"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
@@ -1489,7 +1570,7 @@
       "value_type": "hex",
       "provenance": "alias:vm_map_entry_alias",
       "confidence": "static",
-      "evidence": "0xfffffff00acb1820"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
@@ -1514,45 +1595,45 @@
       "name": "vm_map_entry_flags",
       "value": 56,
       "value_type": "hex",
-      "provenance": "vm_map_protect_entry_flags_ubfx",
+      "provenance": "type_encoding:vm_map_entry.flags",
       "confidence": "static",
-      "evidence": "0xfffffff00acb18e0"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_links_next",
       "value": 8,
       "value_type": "hex",
-      "provenance": "layout:vm_map_entry.links.next@0x8",
+      "provenance": "type_encoding:vm_map_entry.links_next",
       "confidence": "static",
-      "evidence": "vm_map_entry_start"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_lock",
       "value": 0,
       "value_type": "hex",
-      "provenance": "layout:vm_map_entry.lock@0x0",
+      "provenance": "vm_map_entry_lock_movz_30000",
       "confidence": "static",
-      "evidence": "vm_map_entry_start"
+      "evidence": "0xfffffff00aca5bb4"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_next",
       "value": 8,
       "value_type": "hex",
-      "provenance": "layout:vm_map_entry.links.next@0x8",
+      "provenance": "type_encoding:vm_map_entry.next",
       "confidence": "static",
-      "evidence": "vm_map_entry_start"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_object_or_delta",
       "value": 40,
       "value_type": "hex",
-      "provenance": "vm_map_enter_impl_entry_tag_check",
+      "provenance": "type_encoding:vm_map_entry.object",
       "confidence": "static",
-      "evidence": "0xfffffff00acadc84"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
@@ -1561,16 +1642,16 @@
       "value_type": "hex",
       "provenance": "alias:vm_map_entry_object_or_delta",
       "confidence": "static",
-      "evidence": "0xfffffff00acadc84"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
       "name": "vm_map_entry_size",
       "value": 64,
       "value_type": "hex",
-      "provenance": "vm_map_init_zone_size_VM_map_entries",
+      "provenance": "type_encoding:vm_map_entry.size",
       "confidence": "static",
-      "evidence": "0xfffffff00b42b4b0"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
@@ -1595,36 +1676,36 @@
       "name": "vm_map_entry_wired_count",
       "value": 60,
       "value_type": "hex",
-      "provenance": "vm_map_protect_entry_ldrh",
+      "provenance": "type_encoding:vm_map_entry.wired",
       "confidence": "static",
-      "evidence": "0xfffffff00acb1bcc"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
       "name": "vm_map_hdr",
       "value": 0,
       "value_type": "hex",
-      "provenance": "layout:vm_map.header@0x0",
+      "provenance": "vm_map_store_header_at_map0",
       "confidence": "static",
-      "evidence": "vm_map_header_nentries"
+      "evidence": "0xfffffff00acc68cc"
     },
     {
       "category": "vm",
       "name": "vm_map_header_links_next",
       "value": 0,
       "value_type": "hex",
-      "provenance": "layout:vm_map.header.links.next@0x0",
+      "provenance": "vm_map_store_insert_first_entry",
       "confidence": "static",
-      "evidence": "vm_map_header_nentries"
+      "evidence": "0xfffffff00acc68cc"
     },
     {
       "category": "vm",
       "name": "vm_map_header_nentries",
       "value": 40,
       "value_type": "hex",
-      "provenance": "vm_map_copyout_internal_nentries_inc",
+      "provenance": "vm_map_store_insert_nentries_inc",
       "confidence": "static",
-      "evidence": "0xfffffff00acb1338"
+      "evidence": "0xfffffff00acc68cc"
     },
     {
       "category": "vm",
@@ -1658,18 +1739,18 @@
       "name": "vm_named_entry_backing_copy",
       "value": 16,
       "value_type": "hex",
-      "provenance": "mach_memory_entry_describe_backing_copy",
+      "provenance": "named_entry_loads_10_18_20",
       "confidence": "static",
-      "evidence": "0xfffffff00accb6e4"
+      "evidence": "0xfffffff00ac91a10"
     },
     {
       "category": "vm",
       "name": "vm_named_entry_size",
       "value": 32,
       "value_type": "hex",
-      "provenance": "layout:vm_named_entry.size@0x20",
+      "provenance": "named_entry_loads_10_18_20",
       "confidence": "static",
-      "evidence": "vm_named_entry_backing_copy"
+      "evidence": "0xfffffff00ac91a10"
     },
     {
       "category": "vm",
