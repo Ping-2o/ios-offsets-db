@@ -104,7 +104,7 @@ int main(int argc, char **argv) {{
         (out_dir / "test_dispatch.c").write_text(test_c)
         exe = out_dir / "test_dispatch"
         cmd = [args.cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-I", str(out_dir),
-               str(out_dir / "offsets_generated.m"), str(out_dir / "test_dispatch.c"), "-o", str(exe)]
+               "-x", "c", str(out_dir / "offsets_generated.m"), str(out_dir / "test_dispatch.c"), "-o", str(exe)]
         p = subprocess.run(cmd, capture_output=True, text=True)
         check_log.append("$ " + " ".join(cmd))
         check_log.append(p.stdout + p.stderr)
