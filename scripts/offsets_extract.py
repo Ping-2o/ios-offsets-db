@@ -2143,19 +2143,23 @@ def scan_ipc(k: Kernel) -> tuple[dict[str, Any], list[str]]:
             break
     if is_table is None:
         notes.append("ipc_space.is_table probe not found near ipc_entry_lookup")
-    # ie_bits is loaded at entry+8 right after the stride computation; ie_object is +0
+    # ie_bits is loaded at entry+8 right after the stride computation; ie_object is +0.
+    # Newer kernels may use an instruction capstone cannot decode between the stride
+    # add and the load, so identify the load by its following ie_bits mask.
     ie_bits = None
-    seen_stride = False
-    for ins in insns:
-        if "lsl #3" in ins.op_str and ins.mnemonic == "add":
-            seen_stride = True
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"ldr (w\d+), \[x0, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
             continue
-        if seen_stride:
-            m = re.fullmatch(r"ldr (w\d+), \[x0, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
-            if m:
-                ie_bits = int(m.group(2), 0)
-                out["ipc_entry_ie_bits"] = {"value": ie_bits, "evidence": hex(ins.address), "probe": "ipc_entry_lookup_ie_bits"}
-                break
+        imm = int(m.group(2), 0)
+        if not (0 < imm <= 0x40):
+            continue
+        r = m.group(1)
+        win = insns[idx + 1:idx + 8]
+        if any(x.mnemonic == "and" and re.fullmatch(rf"w\d+, {r}, #0x[0-9a-f]+", x.op_str) for x in win):
+            ie_bits = imm
+            out["ipc_entry_ie_bits"] = {"value": ie_bits, "evidence": hex(ins.address), "probe": "ipc_entry_lookup_ie_bits"}
+            break
     if ie_bits == 8:
         out["ipc_entry_ie_object"] = {"value": 0, "evidence": hex(addr), "probe": "ipc_entry_layout:ie_bits@8_implies_object@0"}
     else:
