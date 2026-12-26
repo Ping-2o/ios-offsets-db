@@ -287,10 +287,10 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
                 continue
             r = m.group(1)
             page = int(m.group(2), 16)
-            m2 = re.fullmatch(rf"ldr {r}, \[{r}, #0x([0-9a-f]+)\]", f"{b.mnemonic} {b.op_str}")
+            m2 = re.fullmatch(rf"ldr {r}, \[{r}(?:, #0x([0-9a-f]+))?\]", f"{b.mnemonic} {b.op_str}")
             if not m2:
                 continue
-            target = page + int(m2.group(1), 16)
+            target = page + (int(m2.group(1), 16) if m2.group(1) else 0)
             if not k.in_data(target):
                 continue
             for j in range(idx + 2, min(len(insns) - 1, idx + 8)):

@@ -471,12 +471,18 @@ jobs:
             echo "### Batch $BATCH_ID"
             echo "- targets: ${{ matrix.batch_size }}"
             echo "- records: $(ls "$DIST/records" | wc -l)"
+            if [ "$fail" -ne 0 ]; then
+              echo "- **partial batch**: failed targets are listed in logs below; successful records will still be merged/signed"
+            fi
             echo "- logs:"
             echo '```'
             cat "$DIST"/logs/*.log | tail -n 80
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          exit "$fail"
+          if [ "$fail" -ne 0 ]; then
+            echo "::warning::batch $BATCH_ID had failed target(s); continuing so other targets and the merge job still complete"
+          fi
+          exit 0
 
       - name: Upload batch records + logs
         if: always()
@@ -488,7 +494,10 @@ jobs:
 
   merge:
     needs: [prepare, extract]
-    if: needs.prepare.result == 'success' && needs.prepare.outputs.has_targets == 'true' && needs.extract.result == 'success'
+    # Run even when one or more extract batches reported partial failures:
+    # successful records are merged/validated/signed and failed targets are
+    # summarized separately (see "Summarize failed targets" below).
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_targets == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -506,6 +515,25 @@ jobs:
           pattern: offsets-*-${{ github.run_id }}
           path: artifacts
           merge-multiple: true
+
+      - name: Summarize failed targets
+        id: failures
+        run: |
+          set -euo pipefail
+          : > failed_targets.txt
+          if [ -d artifacts ]; then
+            find artifacts -path '*/logs/*.log' -type f -print0 2>/dev/null | sort -z | \
+              while IFS= read -r -d '' f; do grep '^FAIL ' "$f" || true; done >> failed_targets.txt
+          fi
+          sort -u failed_targets.txt -o failed_targets.txt || true
+          n="$(wc -l < failed_targets.txt | tr -d ' ')"
+          echo "failed_target_count=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" -gt 0 ]; then
+            echo "::warning::$n target(s) failed extraction; successful targets will still be merged/validated/signed"
+            cat failed_targets.txt
+          else
+            echo "No failed targets reported by extract batches."
+          fi
 
       - name: Ingest records into SQLite + exports
         run: |
@@ -570,6 +598,7 @@ jobs:
         env:
           TARGET_COUNT: ${{ needs.prepare.outputs.target_count }}
           BATCH_COUNT: ${{ needs.prepare.outputs.batch_count }}
+          FAILED_COUNT: ${{ steps.failures.outputs.failed_target_count }}
           RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
@@ -580,7 +609,9 @@ jobs:
             echo "No database/profile changes to commit"
             exit 0
           fi
-          git commit -m "chore(offsets): update offsets DB + generated profiles (${TARGET_COUNT} target(s), ${BATCH_COUNT} batch(es), run ${RUN_ID})"
+          partial=""
+          if [ "${FAILED_COUNT:-0}" != "0" ]; then partial=" (partial: ${FAILED_COUNT} failed target(s))"; fi
+          git commit -m "chore(offsets): update offsets DB + generated profiles (${TARGET_COUNT} target(s), ${BATCH_COUNT} batch(es), run ${RUN_ID})${partial}"
           pushed=0
           for attempt in 1 2 3 4 5; do
             if git push; then pushed=1; break; fi
@@ -594,6 +625,14 @@ jobs:
           done
           [ "$pushed" = "1" ] || { echo "::error::Failed to push DB changes"; exit 1; }
           git log -1 --oneline
+
+      - name: Upload failed-target summary
+        if: steps.failures.outputs.failed_target_count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-targets-${{ github.run_id }}
+          path: failed_targets.txt
+          retention-days: 30
 
       - name: Upload final DB bundle
         uses: actions/upload-artifact@v4
@@ -618,6 +657,13 @@ jobs:
           {
             echo "### Offsets DB merged"
             echo "- targets: ${{ needs.prepare.outputs.target_count }}, batches: ${{ needs.prepare.outputs.batch_count }}"
+            echo "- failed targets: ${{ steps.failures.outputs.failed_target_count }}"
+            if [ "${{ steps.failures.outputs.failed_target_count }}" != "0" ]; then
+              echo "- **partial success**: failed targets were skipped; successful targets were validated/signed/committed"
+              echo '```'
+              cat failed_targets.txt
+              echo '```'
+            fi
             echo "- commit_db: ${{ env.IN_COMMIT_DB }}"
             echo "- validation: PASS (DB + profiles)"
             echo ""
