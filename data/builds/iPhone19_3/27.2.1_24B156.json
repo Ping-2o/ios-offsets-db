@@ -3,7 +3,7 @@
   "device": "iPhone19,3",
   "build": "24B156",
   "version": "27.2.1",
-  "generated_at": "2026-12-26T16:22:27Z",
+  "generated_at": "2026-12-26T16:35:44Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/72981b11-802f-4be1-8345-01eecd9908fe/iPhone19,2,iPhone19,3,iPhone19,7_27.2.1_24B156_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone19,3",
@@ -5274,6 +5274,88 @@
         "pattern": "ane_sel0_lr3"
       }
     ]
+  },
+  "ane_template": {
+    "schema": 1,
+    "kind": "ane_f2_slot_map",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+      "text_exec_vmaddr": 18446741874834291728,
+      "text_exec_size": 1401020,
+      "do_program_create": 18446741874834792280,
+      "complete_program_create": 18446741874834794252,
+      "program_load": 18446741874835346256
+    },
+    "store": {
+      "pc1": 18446741874834793776,
+      "pc2": 18446741874834793780,
+      "offset": 8024
+    },
+    "regs": {
+      "value": "x21",
+      "base1": "x20",
+      "base2": "x28"
+    },
+    "slots": {
+      "x20_lo": 369,
+      "x20_hi": 370,
+      "x21_lo": 367,
+      "x21_hi": 368,
+      "x28_lo": 297,
+      "x28_hi": 298,
+      "x20_add": 373,
+      "x28_add": 301
+    },
+    "read": {
+      "resource_offset": 160,
+      "pointer_offset": 112,
+      "final_offset": 8032,
+      "v_sub": 112,
+      "delta20": 8,
+      "delta28": 4294959432
+    },
+    "benign": {
+      "v64_low": 1,
+      "v64_high": 1,
+      "delta20": 176,
+      "delta28": 8
+    },
+    "write": {
+      "delta28": 24,
+      "delta20": 0
+    },
+    "patch_offsets": {
+      "read": {
+        "p_x21_lo": 16772,
+        "p_x21_hi": 17080,
+        "p_x20_add": 17388,
+        "p_x28_add": 17696,
+        "v64_lo": 16828,
+        "v64_hi": 17136,
+        "delta20": 17472,
+        "delta28": 17780
+      },
+      "write": {
+        "p_x20_lo": 16772,
+        "p_x20_hi": 17080,
+        "p_x21_lo": 17388,
+        "p_x21_hi": 17696,
+        "p_x28_add": 18004,
+        "p_x20_add": 18312,
+        "x20_lo_value": 16828,
+        "x20_lo_zero": 16856,
+        "x20_hi_value": 17136,
+        "x20_hi_zero": 17164,
+        "x21_lo_value": 17444,
+        "x21_lo_zero": 17472,
+        "x21_hi_value": 17752,
+        "x21_hi_zero": 17780,
+        "x28_add_zero": 18060,
+        "x28_add_value": 18088,
+        "x20_add_zero": 18368,
+        "x20_add_zero2": 18396
+      }
+    }
   },
   "validation_errors": []
 }
