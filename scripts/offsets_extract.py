@@ -212,180 +212,211 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
     """Derive allproc and kernproc from the pinsertchild function.
 
     allproc: ADRP+ADD page+imm followed by ADRP same page + LDR [reg,#imm]
-    kernproc: ADRP+LDR page+imm compared against the parent proc (cmp x20,reg)
+    kernproc: ADRP+LDR page+imm compared against the parent proc
     """
     notes: list[str] = []
-    out: dict[str, Any] = {}
-    start = syms.get("pinsertchild")
-    if start is None:
-        notes.append("symbol pinsertchild missing; allproc/kernproc not derived")
-        return out, notes
-    insns = k.disasm(start, 0x500)
-    allproc = None
-    # allproc insertion materializes the list-head address with ADRP+ADD and
-    # loads it with ADRP+LDR of the same page+imm. Newer compilers emit the LDR
-    # before the ADD; require the list-insertion tail (str xR,[xD]; str xD,[xR,#8])
-    # so unrelated same-page globals are ignored.
-    for idx, ins in enumerate(insns):
-        m = re.fullmatch(r"add (x\d+), (x\d+), #0x([0-9a-f]+)", f"{ins.mnemonic} {ins.op_str}")
-        if not m or m.group(1) != m.group(2):
-            continue
-        r = int(m.group(1)[1:])
-        imm = int(m.group(3), 16)
-        if not (0 < imm < 0x1000):
-            continue
-        page = None
-        for q in range(idx - 1, max(-1, idx - 9), -1):
-            ma = re.fullmatch(rf"adrp x{r}, #0x([0-9a-f]+)", f"{insns[q].mnemonic} {insns[q].op_str}")
-            if ma:
-                page = int(ma.group(1), 16)
-                break
-        if page is None:
-            continue
-        target = page + imm
-        if not k.in_data(target):
-            continue
-        has_ldr = False
-        for j in range(max(0, idx - 10), min(len(insns), idx + 12)):
-            if j == idx:
-                continue
-            ml = re.fullmatch(r"ldr (x\d+), \[(x\d+), #0x([0-9a-f]+)\]", f"{insns[j].mnemonic} {insns[j].op_str}")
-            if not ml or int(ml.group(3), 16) != imm:
-                continue
-            base = int(ml.group(2)[1:])
-            for q in range(j - 1, max(-1, j - 9), -1):
-                ma = re.fullmatch(rf"adrp x{base}, #0x([0-9a-f]+)", f"{insns[q].mnemonic} {insns[q].op_str}")
-                if ma:
-                    if int(ma.group(1), 16) == page:
-                        has_ldr = True
-                    break
-            if has_ldr:
-                break
-        if not has_ldr:
-            continue
-        reg = f"x{r}"
-        tail = insns[idx:idx + 36]
-        has_tail = False
-        for a, b in zip(tail, tail[1:]):
-            ms = re.fullmatch(rf"str (x\d+), \[{reg}(?:, #(?:0x)?0)?\]", f"{a.mnemonic} {a.op_str}")
-            if not ms:
-                continue
-            ms2 = re.fullmatch(rf"str {reg}, \[{ms.group(1)}, #(?:0x)?8\]", f"{b.mnemonic} {b.op_str}")
-            if ms2:
-                has_tail = True
-                break
-        if has_tail:
-            allproc = target
-            break
-    if allproc is None:
-        notes.append("allproc pattern not found in pinsertchild")
-    else:
-        out["allproc"] = allproc
 
-    # kernproc: look for adrp xR,page; ldr xR,[xR,#imm]; cmp x20,xR; b.eq
-    kernproc = None
-    for idx in range(len(insns) - 3):
-        a, b, c, d = insns[idx:idx + 4]
-        m = re.fullmatch(r"adrp (x\d+), #0x([0-9a-f]+)", f"{a.mnemonic} {a.op_str}")
-        if not m:
-            continue
-        r = m.group(1)
-        page = int(m.group(2), 16)
-        m2 = re.fullmatch(rf"ldr {r}, \[{r}, #0x([0-9a-f]+)\]", f"{b.mnemonic} {b.op_str}")
-        if not m2:
-            continue
-        target = page + int(m2.group(1), 16)
-        if not k.in_data(target):
-            continue
-        if c.mnemonic == "cmp" and c.op_str.startswith("x20, ") and c.op_str.endswith(r):
-            if d.mnemonic == "b.eq":
-                kernproc = target
+    def analyze(start: int) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        insns = k.disasm(start, 0x500)
+        allproc = None
+        # allproc insertion materializes the list-head address with ADRP+ADD and
+        # loads it with ADRP+LDR of the same page+imm. Newer compilers emit the LDR
+        # before the ADD; require the list-insertion tail (str xR,[xD]; str xD,[xR,#8])
+        # so unrelated same-page globals are ignored.
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"add (x\d+), (x\d+), #0x([0-9a-f]+)", f"{ins.mnemonic} {ins.op_str}")
+            if not m or m.group(1) != m.group(2):
+                continue
+            r = int(m.group(1)[1:])
+            imm = int(m.group(3), 16)
+            if not (0 < imm < 0x1000):
+                continue
+            page = None
+            for q in range(idx - 1, max(-1, idx - 9), -1):
+                ma = re.fullmatch(rf"adrp x{r}, #0x([0-9a-f]+)", f"{insns[q].mnemonic} {insns[q].op_str}")
+                if ma:
+                    page = int(ma.group(1), 16)
+                    break
+            if page is None:
+                continue
+            target = page + imm
+            if not k.in_data(target):
+                continue
+            has_ldr = False
+            for j in range(max(0, idx - 10), min(len(insns), idx + 12)):
+                if j == idx:
+                    continue
+                ml = re.fullmatch(r"ldr (x\d+), \[(x\d+), #0x([0-9a-f]+)\]", f"{insns[j].mnemonic} {insns[j].op_str}")
+                if not ml or int(ml.group(3), 16) != imm:
+                    continue
+                base = int(ml.group(2)[1:])
+                for q in range(j - 1, max(-1, j - 9), -1):
+                    ma = re.fullmatch(rf"adrp x{base}, #0x([0-9a-f]+)", f"{insns[q].mnemonic} {insns[q].op_str}")
+                    if ma:
+                        if int(ma.group(1), 16) == page:
+                            has_ldr = True
+                        break
+                if has_ldr:
+                    break
+            if not has_ldr:
+                continue
+            reg = f"x{r}"
+            tail = insns[idx:idx + 36]
+            has_tail = False
+            for a, b in zip(tail, tail[1:]):
+                ms = re.fullmatch(rf"str (x\d+), \[{reg}(?:, #(?:0x)?0)?\]", f"{a.mnemonic} {a.op_str}")
+                if not ms:
+                    continue
+                ms2 = re.fullmatch(rf"str {reg}, \[{ms.group(1)}, #(?:0x)?8\]", f"{b.mnemonic} {b.op_str}")
+                if ms2:
+                    has_tail = True
+                    break
+            if has_tail:
+                allproc = target
                 break
-    if kernproc is None:
-        # looser fallback: first adrp+ldr into data followed by cmp/b.eq
-        for idx in range(len(insns) - 4):
-            a, b, c, d = insns[idx:idx + 4]
+        if allproc is not None:
+            out["allproc"] = allproc
+
+        # kernproc: adrp xR,page; ldr xR,[xR,#imm]; (optional adrp); cmp x19/x20,xR; b.eq
+        kernproc = None
+        for idx in range(len(insns) - 3):
+            a, b = insns[idx], insns[idx + 1]
             m = re.fullmatch(r"adrp (x\d+), #0x([0-9a-f]+)", f"{a.mnemonic} {a.op_str}")
             if not m:
                 continue
             r = m.group(1)
+            page = int(m.group(2), 16)
             m2 = re.fullmatch(rf"ldr {r}, \[{r}, #0x([0-9a-f]+)\]", f"{b.mnemonic} {b.op_str}")
             if not m2:
                 continue
-            target = int(m.group(2), 16) + int(m2.group(1), 16)
-            if k.in_data(target) and c.mnemonic == "cmp" and d.mnemonic == "b.eq":
-                kernproc = target
+            target = page + int(m2.group(1), 16)
+            if not k.in_data(target):
+                continue
+            for j in range(idx + 2, min(len(insns) - 1, idx + 8)):
+                c = insns[j]
+                if c.mnemonic != "cmp":
+                    continue
+                ops = [x.strip() for x in c.op_str.split(",")]
+                if r in ops and any(op in ("x19", "x20") for op in ops):
+                    if any(insns[q].mnemonic == "b.eq" for q in range(j + 1, min(len(insns), j + 3))):
+                        kernproc = target
+                        break
+            if kernproc is not None:
                 break
-    if kernproc is None:
-        notes.append("kernproc pattern not found in pinsertchild")
-    else:
-        out["kernproc"] = kernproc
+        if kernproc is not None:
+            out["kernproc"] = kernproc
 
-    # proc fields visible in pinsertchild
-    def add(name, val, addr, probe):
-        out[name] = {"value": val, "evidence": hex(addr), "probe": probe}
+        def add(name, val, addr, probe):
+            out[name] = {"value": val, "evidence": hex(addr), "probe": probe}
 
-    # p_pid: ldr wR, [x20, #imm]; str wR, [x21, #0x20]
-    for idx in range(len(insns) - 1):
-        a, b = insns[idx:idx + 2]
-        m = re.fullmatch(r"ldr (w\d+), \[x20, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
-        if not m:
-            continue
-        r = m.group(1)
-        m2 = re.fullmatch(rf"str {r}, \[x21, #(0x[0-9a-f]+|\d+)\]", f"{b.mnemonic} {b.op_str}")
-        if m2 and int(m2.group(1), 0) == 0x20:
-            add("proc_p_pid", int(m.group(2), 0), a.address, "pinsertchild_parent_pid_copy")
-            break
-    # p_proc_ro: ldr x1, [x20, #imm] followed by a proc_ro range/compare using x1
-    # (newer kernels may first tag the pointer with orr xD, x1, #... then cmp xD)
-    for idx, ins in enumerate(insns):
-        m = re.fullmatch(r"ldr (x\d+), \[x20, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
-        if not m:
-            continue
-        r = m.group(1)
-        imm = int(m.group(2), 0)
-        if not (0x10 <= imm <= 0x40):
-            continue
-        window = insns[idx + 1:idx + 9]
-        regs = {r}
-        for x in window:
-            mo = re.fullmatch(r"orr (x\d+), (x\d+), #0x[0-9a-f]+", f"{x.mnemonic} {x.op_str}")
-            if mo and mo.group(2) in regs:
-                regs.add(mo.group(1))
-        if any(
-            x.mnemonic in ("cmp", "ccmp")
-            and any(op.strip() in regs for op in x.op_str.split(","))
-            for x in window
-        ):
-            add("proc_p_proc_ro", imm, ins.address, "pinsertchild_proc_ro_compare")
-            break
-    # p_flag: add xD, x21, #imm ; ... ldclr w?, xD, [xD]
-    for idx, ins in enumerate(insns):
-        m = re.fullmatch(r"add (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
-        if not m:
-            continue
-        rd = m.group(1)
-        imm = int(m.group(2), 0)
-        if any(x.mnemonic.startswith("ldclr") and f"[{rd}]" in x.op_str for x in insns[idx + 1:idx + 5]):
-            add("proc_p_flag", imm, ins.address, "pinsertchild_flag_ldclr")
-            break
-    # proc_task_alloc: adds xD, x21, #imm (>0x800)
-    for idx, ins in enumerate(insns):
-        m = re.fullmatch(r"adds? (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
-        if m:
+        # p_pid: ldr wR, [x19/x20, #imm]; str wR, [x21, #0x20]
+        for idx in range(len(insns) - 1):
+            a, b = insns[idx:idx + 2]
+            m = re.fullmatch(r"ldr (w\d+), \[(x19|x20), #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+            if not m:
+                continue
+            r = m.group(1)
+            m2 = re.fullmatch(rf"str {r}, \[x21, #(0x[0-9a-f]+|\d+)\]", f"{b.mnemonic} {b.op_str}")
+            if m2 and int(m2.group(1), 0) == 0x20:
+                add("proc_p_pid", int(m.group(3), 0), a.address, "pinsertchild_parent_pid_copy")
+                break
+        # p_proc_ro: ldr xR,[x19/x20,#imm] followed by a proc_ro range/compare
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"ldr (x\d+), \[(x19|x20), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            r = m.group(1)
+            imm = int(m.group(3), 0)
+            if not (0x10 <= imm <= 0x40):
+                continue
+            window = insns[idx + 1:idx + 9]
+            regs = {r}
+            for x in window:
+                mo = re.fullmatch(r"orr (x\d+), (x\d+), #0x[0-9a-f]+", f"{x.mnemonic} {x.op_str}")
+                if mo and mo.group(2) in regs:
+                    regs.add(mo.group(1))
+            if any(
+                x.mnemonic in ("cmp", "ccmp")
+                and any(op.strip() in regs for op in x.op_str.split(","))
+                for x in window
+            ):
+                add("proc_p_proc_ro", imm, ins.address, "pinsertchild_proc_ro_compare")
+                break
+        # p_flag: add xD, x21, #imm ; ... ldclr w?, xD, [xD]
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"add (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            rd = m.group(1)
             imm = int(m.group(2), 0)
-            if imm >= 0x800:
-                add("proc_task_alloc", imm, ins.address, "pinsertchild_proc_task_alloc")
+            if any(x.mnemonic.startswith("ldclr") and f"[{rd}]" in x.op_str for x in insns[idx + 1:idx + 5]):
+                add("proc_p_flag", imm, ins.address, "pinsertchild_flag_ldclr")
                 break
-    # p_list layout: str x21,[x8]; str x8,[x21,#8] around allproc insertion
-    for idx in range(len(insns) - 1):
-        a, b = insns[idx:idx + 2]
-        if a.mnemonic == "str" and a.op_str.startswith("x21, [x") and b.mnemonic == "str" and re.fullmatch(r"x\d+, \[x21, #8\]", b.op_str):
-            add("proc_p_list_le_next", 0, a.address, "pinsertchild_allproc_list_insert")
-            add("proc_p_list_le_prev", 8, b.address, "pinsertchild_allproc_list_insert")
-            break
-    return out, notes
+        # proc_task_alloc: adds xD, x21, #imm (>0x800)
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"adds? (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+            if m:
+                imm = int(m.group(2), 0)
+                if imm >= 0x800:
+                    add("proc_task_alloc", imm, ins.address, "pinsertchild_proc_task_alloc")
+                    break
+        # p_list layout: str x21,[x8]; str x8,[x21,#8] around allproc insertion
+        for idx in range(len(insns) - 1):
+            a, b = insns[idx:idx + 2]
+            if a.mnemonic == "str" and a.op_str.startswith("x21, [x") and b.mnemonic == "str" and re.fullmatch(r"x\d+, \[x21, #8\]", b.op_str):
+                add("proc_p_list_le_next", 0, a.address, "pinsertchild_allproc_list_insert")
+                add("proc_p_list_le_prev", 8, b.address, "pinsertchild_allproc_list_insert")
+                break
+        return out
 
+    start = syms.get("pinsertchild")
+    if start is not None:
+        out = analyze(start)
+    else:
+        # Beta-1 symbolicator lacks pinsertchild; locate the function by its
+        # allproc list-insertion tail (str xR,[xD]; str xD,[xR,#8]) and keep the
+        # first candidate that also yields kernproc.
+        out = {}
+        te = k.kernel.segment("__TEXT_EXEC")
+        code = k.blob[te.fileoff:te.fileoff + te.filesize]
+        words = [struct.unpack_from("<I", code, i)[0] for i in range(0, len(code) - 3, 4)]
+        starts: list[int] = []
+        seen: set[int] = set()
+        for i in range(len(words) - 1):
+            a, b = words[i], words[i + 1]
+            if (a & 0xFFC00000) != 0xF9000000 or (b & 0xFFC00000) != 0xF9000000:
+                continue
+            imm_a, imm_b = ((a >> 10) & 0xFFF) * 8, ((b >> 10) & 0xFFF) * 8
+            rt_a, rn_a = a & 0x1F, (a >> 5) & 0x1F
+            rt_b, rn_b = b & 0x1F, (b >> 5) & 0x1F
+            if not (imm_a == 0 and imm_b == 8 and rt_b == rn_a and rn_b == rt_a):
+                continue
+            if rt_a == 31 or rn_a == 31:
+                continue
+            fs = None
+            for j in range(i - 1, max(0, i - 0x3000 // 4), -1):
+                w = words[j]
+                if w in (0xD503237F, 0xDAC1A7FE):
+                    fs = te.vmaddr + ((j - 1) if j > 0 and words[j - 1] == 0xD503245F else j) * 4
+                    break
+                if w == 0xD503245F and j + 1 < len(words) and words[j + 1] in (0xD503237F, 0xDAC1A7FE):
+                    fs = te.vmaddr + j * 4
+                    break
+            if fs is not None and fs not in seen:
+                seen.add(fs)
+                starts.append(fs)
+        for fs in starts:
+            cand = analyze(fs)
+            if "allproc" in cand and "kernproc" in cand:
+                out = cand
+                notes.append(f"pinsertchild located by pattern scan at {hex(fs)}")
+                break
+    if "allproc" not in out:
+        notes.append("symbol pinsertchild missing; allproc/kernproc not derived")
+    elif "kernproc" not in out:
+        notes.append("kernproc pattern not found in pinsertchild")
+    return out, notes
 
 def probe_thread_ro(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
     """Derive thread->thread_ro, thread_ro->proc/task from panic_get_thread_proc_task."""
