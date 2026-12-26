@@ -94,6 +94,20 @@ def get_kext_meta(kernelcache: Path, ipsw_bin: str, timeout: int = 120) -> list[
         return []
 
 
+# Canonical kernel virtual-address windows. iOS 27.0.1 on newer devices uses the
+# wider 0xfffffe00... VA space; older builds use the classic 0xfffffff0... space.
+KERNEL_VA_RANGES = (
+    (0xFFFFFE0000000000, 0xFFFFFE8000000000),
+    (0xFFFFFFF000000000, 0xFFFFFFFF00000000),
+)
+
+
+def is_kernel_va(v: object) -> bool:
+    if not isinstance(v, int) or isinstance(v, bool):
+        return False
+    return any(lo <= v <= hi for lo, hi in KERNEL_VA_RANGES)
+
+
 def validate_record(rec: dict, min_struct_offsets: int = 20) -> list[str]:
     errs = []
     offs = {(o["category"], o["name"]): o["value"] for o in rec["offsets"]}
@@ -113,7 +127,7 @@ def validate_record(rec: dict, min_struct_offsets: int = 20) -> list[str]:
                 ("kernel", "host_vm_info64_control_base"), ("kernel", "host_vm_info64_data_base"),
                 ("symbol", "allproc"), ("symbol", "kernproc"), ("symbol", "rootvnode")):
         v = offs.get(key)
-        if isinstance(v, int) and not (0xfffffff000000000 <= v <= 0xffffffffffffffff):
+        if isinstance(v, int) and not is_kernel_va(v):
             errs.append(f"{key[0]}.{key[1]} not a kernel VA: {hex(v)}")
     struct_count = sum(1 for o in rec["offsets"] if o["category"] in ("thread", "task", "proc", "ipc", "vm", "kernel", "ane") and o["value_type"] in ("hex", "int") and isinstance(o["value"], int) and o["value"] < 0x10000)
     if struct_count < min_struct_offsets:
