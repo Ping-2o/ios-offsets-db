@@ -78,22 +78,24 @@ def appledb_url(device: str, build: str, ipsw_bin: str = "ipsw", retries: int = 
     """Resolve via AppleDB. Prefer a local checkout (no rate limit); fall back to --api."""
     has_local = (Path.home() / ".config/ipsw/appledb/.git").is_dir()
     modes = ["--no-update", "--api"] if has_local else ["--api", "--no-update"]
+    oses = ("iPadOS", "iOS") if device.startswith("iPad") else ("iOS",)
     for attempt in range(retries):
-        for mode in modes:
-            try:
-                proc = subprocess.run(
-                    [ipsw_bin, "dl", "appledb", "--os", "iOS", "--device", device,
-                     "--build", build, "--urls", mode, "--no-color"],
-                    capture_output=True, text=True, timeout=90,
-                )
-                if proc.returncode == 0:
-                    urls = IPSW_URL_RE.findall(proc.stdout + "\n" + proc.stderr)
-                    if urls:
-                        return urls[0]
-                    if "rate limit" in (proc.stdout + proc.stderr).lower():
-                        log(f"warning: appledb {mode} rate limited for {device}/{build}")
-            except Exception as exc:
-                log(f"warning: appledb lookup {device}/{build} {mode} attempt {attempt + 1} failed: {exc}")
+        for os_name in oses:
+            for mode in modes:
+                try:
+                    proc = subprocess.run(
+                        [ipsw_bin, "dl", "appledb", "--os", os_name, "--device", device,
+                         "--build", build, "--urls", mode, "--no-color"],
+                        capture_output=True, text=True, timeout=90,
+                    )
+                    if proc.returncode == 0:
+                        urls = IPSW_URL_RE.findall(proc.stdout + "\n" + proc.stderr)
+                        if urls:
+                            return urls[0]
+                        if "rate limit" in (proc.stdout + proc.stderr).lower():
+                            log(f"warning: appledb {os_name} {mode} rate limited for {device}/{build}")
+                except Exception as exc:
+                    log(f"warning: appledb {os_name} lookup {device}/{build} {mode} attempt {attempt + 1} failed: {exc}")
     return None
 
 

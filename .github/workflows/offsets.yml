@@ -386,6 +386,9 @@ jobs:
           test -f "$dir/terminus_profile.py"
           test -d "$dir/terminus/resources"
 
+      - name: Apply OffsetFinder2 compatibility patches
+        run: python3 scripts/of2_compat_patch.py "$HOME/.cache/offsets-db/OffsetFinder2"
+
       - name: Cache fetched kernelcaches
         uses: actions/cache@v4
         with:

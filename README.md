@@ -60,7 +60,10 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
    batches (`batch_size` targets per leg, `max_parallel` legs).
 2. **extract** (matrix, one job per batch) — caches `ipsw`, symbolicator 27.x
    signatures (sparse `kernel/27.0..27.4`), OffsetFinder2, and fetched
-   kernelcaches keyed by batch target hash. For each target:
+   kernelcaches keyed by batch target hash. After restoring OffsetFinder2 it
+   runs `scripts/of2_compat_patch.py` (idempotent patches for iOS 27.0 beta 1
+   `24A5355q`: beta host-statistics signature, `pacibsp`-only function starts,
+   and +0x40 read-handler status field). For each target:
    - `scripts/fetch_extract.py`: retry/backoff/timeout download + extraction,
      Mach-O magic verification, kernelcache cache hit by device/build/url hash;
    - `scripts/extract_build.py`: `ipsw kernel kexts --json` +
@@ -301,6 +304,12 @@ is empty; legacy entries are kept only as historical fallback notes.
   `of2_args="--read-sink 237,238"` (workflow input / `--of2-args`) to emit a
   candidate profile (readPostObjectLinkOffset may be 0). Without it the build
   fails closed in OffsetFinder2.
+- iOS 27.0 beta 1 (`24A5355q`) changed the HOST_VM_INFO64 signature, ANE
+  function prologues (`pacibsp` without `bti c`), and the read-handler status
+  field (+0x40); `of2_compat_patch.py` handles those generically and the
+  extractor's read-path fallback derives beta-1 `resource_offset=0xe0` /
+  `final_offset=store+8`. `batch.py` resolves iPad builds through AppleDB's
+  iPadOS database (then iOS / ipsw.me).
 - Optional nightly cron (`03:17 UTC`) is gated on repo variable
   `OFFSETS_NIGHTLY=true`; configure `OFFSETS_DEVICES`, `OFFSETS_BUILDS` or
   `OFFSETS_VERSION_RANGE`, `OFFSETS_LATEST`, `OFFSETS_BATCH_SIZE`,

@@ -2523,7 +2523,14 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
     def find_func_start(te: Segment, words: list[int], addr: int) -> int | None:
         i = (addr - te.vmaddr) // 4
         for j in range(i - 1, max(0, i - 0x3000 // 4), -1):
-            if words[j] != 0xD503245F or j + 1 >= len(words):
+            w = words[j]
+            # 27.0 beta 1 ANE functions start directly with pacibsp (no bti c);
+            # older builds have `bti c; pacibsp` - keep returning the bti c.
+            if w in (0xD503237F, 0xDAC1A7FE):
+                if j > 0 and words[j - 1] == 0xD503245F:
+                    return te.vmaddr + (j - 1) * 4
+                return te.vmaddr + j * 4
+            if w != 0xD503245F or j + 1 >= len(words):
                 continue
             nxt = words[j + 1]
             if nxt in (0xD503237F, 0xDAC1A7FE):
@@ -2608,8 +2615,9 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
                 m = re.fullmatch(r"ldr x8, \[x8, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
                 if m:
                     final_off = int(m.group(1), 0)
-        if res_off is None or ptr_off is None:
-            continue
+        # Beta-1 style read helper has no `add x0,x8,x9; ret`; its final load is
+        # ldr x8,[x8,#store_offset+8] preceded by ldr x9,[x8,#res]; cbz; ldr x9,[x9,#0x70].
+        # The fallback is resolved per candidate store offset below.
 
         # Bind-descriptor stack bases: helper receives x2 = allbinds.sp + off.
         x2_offs = []
@@ -2655,6 +2663,27 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
             continue
 
         for store_pc, store_offset, vreg, b1reg, b2reg in candidates:
+            res_c, ptr_c, final_c = res_off, ptr_off, final_off
+            if res_c is None or ptr_c is None:
+                want_final = store_offset + 8
+                for wi, w in enumerate(words):
+                    if (w & 0xFFC003FF) != 0xF9400108 or ((w >> 10) & 0xFFF) * 8 != want_final:
+                        continue
+                    win = dis(te, te.vmaddr + wi * 4 - 0x40, 0x50)
+                    found = None
+                    for idx, ins in enumerate(win):
+                        m = re.fullmatch(r"ldr x9, \[x8, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+                        if not m or idx + 2 >= len(win):
+                            continue
+                        m2 = re.fullmatch(r"ldr x9, \[x9, #(0x[0-9a-f]+|\d+)\]",
+                                          f"{win[idx + 2].mnemonic} {win[idx + 2].op_str}")
+                        if m2:
+                            found = (int(m.group(1), 0), int(m2.group(1), 0), want_final)
+                    if found:
+                        res_c, ptr_c, final_c = found
+                        break
+            if res_c is None or ptr_c is None:
+                continue
             do_fs = find_func_start(te, words, store_pc)
             if do_fs is None:
                 continue
@@ -2688,7 +2717,7 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
                 "x20_add": (rel_b1 - a_base) // 4,
                 "x28_add": (rel_b2 - a_base) // 4,
             }
-            delta28 = (res_off - store_offset) & 0xFFFFFFFF
+            delta28 = (res_c - store_offset) & 0xFFFFFFFF
             return {
                 "schema": ANE_TEMPLATE_SCHEMA,
                 "kind": ANE_TEMPLATE_KIND,
@@ -2712,10 +2741,10 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
                 },
                 "slots": slots,
                 "read": {
-                    "resource_offset": res_off,
-                    "pointer_offset": ptr_off,
-                    "final_offset": final_off,
-                    "v_sub": ptr_off,
+                    "resource_offset": res_c,
+                    "pointer_offset": ptr_c,
+                    "final_offset": final_c,
+                    "v_sub": ptr_c,
                     "delta20": 0x08,
                     "delta28": delta28,
                     "out_offset": 0x80,
