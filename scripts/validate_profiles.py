@@ -153,6 +153,8 @@ def validate_ane_template(ident: str, at: dict, lman: dict, errs: list[str]) -> 
     for key in ("resource_offset", "pointer_offset", "final_offset", "v_sub", "delta20", "delta28"):
         if not isinstance(read.get(key), int) or read[key] < 0:
             errs.append(f"{ident}: ane_template read.{key} invalid: {read.get(key)!r}")
+    if "out_offset" in read and (not isinstance(read["out_offset"], int) or not (0 < read["out_offset"] < 0x1000)):
+        errs.append(f"{ident}: ane_template read.out_offset invalid: {read['out_offset']!r}")
     if isinstance(read.get("resource_offset"), int) and isinstance(read.get("pointer_offset"), int):
         if read.get("v_sub") != read["pointer_offset"]:
             errs.append(f"{ident}: ane_template read.v_sub != read.pointer_offset")

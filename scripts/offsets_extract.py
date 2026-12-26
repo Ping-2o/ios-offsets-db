@@ -2715,6 +2715,7 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
                     "v_sub": ptr_off,
                     "delta20": 0x08,
                     "delta28": delta28,
+                    "out_offset": 0x80,
                 },
                 "benign": {
                     "v64_low": 1,

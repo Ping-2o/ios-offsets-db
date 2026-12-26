@@ -88,7 +88,8 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
   capabilities decoded from the DB mask/names). Includes `iphone17,5-24A435`.
 - `profiles/lara/<id>.json` + `offsets_<id>.m` + `offsets_generated.m`/`.h` +
   `offsets_all.json` — lara `off_*` values for all 68 mapped vars (fd/vnode/
-  namecache included), plus `carrier_offsets` and extra DB offsets;
+  namecache included), plus `carrier_offsets`, extra DB offsets,
+  `ane_hwx_cpu_subtype`, `slide_pin`, and `ane_template`;
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
   (all 5 current builds) and fails closed otherwise. Replaces the hardcoded
   27.0 block: call the generated function instead of editing offsets by hand.
@@ -180,8 +181,20 @@ offsets(device, build, version, category, name, value_int, value_text,
 kexts(device, build, bundle_id, version, short_version, vmaddr, size,
       sha256, is_ane, hash_method, PRIMARY KEY(device, build, bundle_id));
 
+slide_pin(device, build, data, PRIMARY KEY(device, build));
+ane_template(device, build, data, PRIMARY KEY(device, build));
+
 meta(key, value);
 ```
+
+- `slide_pin.data` is the per-build KASLR slide-leak candidate JSON (schema 1,
+  kind `kaslr_leak_lr_vote`).
+- `ane_template.data` is the per-build ANE F2 template parameter JSON (schema 1,
+  kind `ane_f2_slot_map`: `source`, `store`, `regs`, `slots`, `read`, `benign`,
+  `write`, `patch_offsets`), derived from the ANE kext's
+  `str xV,[xB1]; str xV,[xB2,#off]` success-path store pair and read path.
+  Exported into signed lara profiles as `profile.ane_template` and summarized in
+  `profiles/index.json`.
 
 - `value_text` is canonical (`0x...` hex for integers, string otherwise).
   `value_int` is populated only for values <= 2^63-1 (SQLite INTEGER is signed
