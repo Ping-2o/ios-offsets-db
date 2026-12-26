@@ -65,7 +65,68 @@
     "vm.vm_map_entry_flags": "0x38",
     "vm.vm_map_entry_wired_count": "0x3c",
     "vm.vm_object_vo_un1_vou_size": "0x18",
-    "vm.vm_object_ref_count": "0x28"
+    "vm.vm_object_ref_count": "0x28",
+    "vm.vm_map_entry_size": "0x40",
+    "vm.vm_map_entry_lock": "0x0",
+    "vm.vm_map_entry_next": "0x8",
+    "vm.vm_map_entry_links_next": "0x8",
+    "vm.vm_map_entry_bitfields": "0x20",
+    "vm.vm_map_entry_submap_flag": "0x24",
+    "vm.vm_map_entry_object_pointer": "0x28",
+    "vm.vm_map_entry_alias_offset": "0x30",
+    "vm.vm_map_hdr": "0x0",
+    "vm.vm_map_header_links_next": "0x0",
+    "vm.vm_map_header_nentries": "0x28",
+    "vm.vm_object_size": "0x18",
+    "vm.vm_object_refcount": "0x28",
+    "proc.filedesc_fd_ofiles": "0x28",
+    "proc.filedesc_fd_cdir": "0x48",
+    "proc.fd_ofiles": "0x28",
+    "proc.fileproc_fp_glob": "0x10",
+    "proc.fileglob_fg_data": "0x38",
+    "proc.fileglob_fg_flag": "0x10",
+    "proc.fileglob_socket": "0x38",
+    "proc.proc_p_fd_ofiles": "0xf8",
+    "carrier.socket_so_rcv": "0x70",
+    "carrier.socket_rcv_queue": "0x70",
+    "carrier.socket_sb_cc": "0x70",
+    "carrier.socket_sb_hiwat": "0x74",
+    "carrier.socket_sb_mbcnt": "0x78",
+    "carrier.socket_sb_mbmax": "0x7c",
+    "carrier.socket_sb_ctl": "0x80",
+    "carrier.socket_sb_lowat": "0x84",
+    "carrier.socket_sb_mb": "0x88",
+    "carrier.socket_sb_mbtail": "0x90",
+    "carrier.socket_rcv_tail": "0x90",
+    "carrier.socket_sb_lastrecord": "0x98",
+    "carrier.socket_sb_so": "0xa0",
+    "carrier.socket_sb_flags": "0xf0",
+    "carrier.socket_rcv_flags": "0xf0",
+    "carrier.socket_sb_idealsize": "0xf4",
+    "carrier.mbuf_m_next": "0x0",
+    "carrier.mbuf_m_nextpkt": "0x8",
+    "carrier.mbuf_m_data": "0x10",
+    "carrier.mbuf_m_len": "0x18",
+    "carrier.mbuf_m_type": "0x1c",
+    "carrier.mbuf_m_flags": "0x1e",
+    "carrier.mbuf_m_ext_buf": "0x20",
+    "carrier.mbuf_m_ext_free": "0x28",
+    "carrier.mbuf_m_ext_size": "0x30",
+    "carrier.mbuf_m_ext_arg": "0x38",
+    "carrier.mbuf_m_ext_refflags": "0x40",
+    "carrier.socket_pid_hash_descriptor": "0xfffffff00b840308",
+    "carrier.socket_aperture_count_pointer": "0xfffffff007e83bf8",
+    "carrier.socket_aperture_table_pointer": "0xfffffff007e83c00",
+    "carrier.socket_debug": "0xfffffff00b79c0b8",
+    "carrier.ptov_enabled": "0xfffffff007e83bf0",
+    "carrier.ptov_count_pointer": "0xfffffff007e83bf8",
+    "carrier.ptov_table_pointer": "0xfffffff007e83c00",
+    "pmap.pmap_root_tte": "0x0",
+    "pmap.pmap_root_ttep": "0x8",
+    "thread.thread_jop_flags": "0x100",
+    "thread.cpu_pending_ast": "0x4c",
+    "vnode.vnode_v_parent": "0xc0",
+    "vnode.vnode_v_data": "0xe0"
   },
   "kernel_meta_strict": {
     "kernel_sha256": "81809bdf30bd19ef61fee53345621cb171a34c7dafcc7ab122cd5ff67e1ac672",
@@ -260,6 +321,86 @@
       "category": "vm",
       "value": "0x20",
       "source": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+    },
+    "vm_map_entry_lock": {
+      "category": "vm",
+      "value": "0x0",
+      "source": "slopius/62_lara_static_all.md (+0x00 lock/state)"
+    },
+    "vm_map_entry_next": {
+      "category": "vm",
+      "value": "0x8",
+      "source": "slopius/62_lara_static_all.md (+0x08 vme_next)"
+    },
+    "filedesc_fd_cdir": {
+      "category": "proc",
+      "value": "0x48",
+      "source": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+    },
+    "fileglob_fg_flag": {
+      "category": "proc",
+      "value": "0x10",
+      "source": "slopius/60_lara_blockers_static.md (fileglob fg_flag +0x10)"
+    },
+    "socket_pid_hash_descriptor": {
+      "category": "carrier",
+      "value": "0xfffffff00b840308",
+      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
+    },
+    "socket_aperture_count_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf8",
+      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV count ptr"
+    },
+    "socket_aperture_table_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83c00",
+      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV table"
+    },
+    "socket_debug": {
+      "category": "carrier",
+      "value": "0xfffffff00b79c0b8",
+      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
+    },
+    "ptov_enabled": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf0",
+      "source": "slopius/90_optimization.md \u00a71 (PTOV table enabled)"
+    },
+    "ptov_count_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf8",
+      "source": "slopius/90_optimization.md \u00a71"
+    },
+    "ptov_table_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83c00",
+      "source": "slopius/90_optimization.md \u00a71"
+    },
+    "pmap_root_tte": {
+      "category": "pmap",
+      "value": "0x0",
+      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x00 root tte VA)"
+    },
+    "pmap_root_ttep": {
+      "category": "pmap",
+      "value": "0x8",
+      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x08 root ttep PA)"
+    },
+    "thread_jop_flags": {
+      "category": "thread",
+      "value": "0x100",
+      "source": "slopius/90_optimization.md \u00a73 (thread+0x100 bit0 JOP disable)"
+    },
+    "vnode_v_parent": {
+      "category": "vnode",
+      "value": "0xc0",
+      "source": "slopius/60_lara_blockers_static.md"
+    },
+    "vnode_v_data": {
+      "category": "vnode",
+      "value": "0xe0",
+      "source": "slopius/60_lara_blockers_static.md"
     }
   }
 }

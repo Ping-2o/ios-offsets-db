@@ -131,7 +131,41 @@ LARA_VAR_TO_DB = {
     "off_label_l_perpolicy_amfi": "label_l_perpolicy_amfi",
     "off_label_l_perpolicy_sandbox": "label_l_perpolicy_sandbox",
     "sizeof_ipc_entry": "sizeof_ipc_entry",
+    # 27.0 offsets.m also sets these lower-block vars (fd chain / vnode / namecache)
+    "off_filedesc_fd_ofiles": "filedesc_fd_ofiles",
+    "off_filedesc_fd_cdir": "filedesc_fd_cdir",
+    "off_fileproc_fp_glob": "fileproc_fp_glob",
+    "off_fileglob_fg_data": "fileglob_fg_data",
+    "off_fileglob_fg_flag": "fileglob_fg_flag",
+    "off_vnode_v_name": "vnode_v_name",
+    "off_vnode_v_parent": "vnode_v_parent",
+    "off_vnode_v_data": "vnode_v_data",
+    "off_vnode_v_mount": "vnode_v_mount",
+    "off_vnode_v_ncchildren_tqh_first": "vnode_v_ncchildren_tqh_first",
+    "off_vnode_v_nclinks_lh_first": "vnode_v_nclinks_lh_first",
+    "off_vnode_v_usecount": "vnode_v_usecount",
+    "off_vnode_v_iocount": "vnode_v_iocount",
+    "off_vnode_v_writecount": "vnode_v_writecount",
+    "off_vnode_v_flag": "vnode_v_flag",
+    "off_namecache_nc_vp": "namecache_nc_vp",
+    "off_namecache_nc_dvp": "namecache_nc_dvp",
+    "off_namecache_nc_name": "namecache_nc_name",
+    "off_namecache_nc_child_tqe_next": "namecache_nc_child_tqe_next",
 }
+
+CARRIER_DB_NAMES = [
+    "proc_p_fd", "proc_p_fd_ofiles", "filedesc_fd_ofiles", "filedesc_fd_cdir", "fd_ofiles",
+    "fileproc_fp_glob", "fileglob_fg_data", "fileglob_fg_flag", "fileglob_socket",
+    "socket_so_rcv", "socket_rcv_queue", "socket_sb_cc", "socket_sb_hiwat", "socket_sb_mbcnt",
+    "socket_sb_mbmax", "socket_sb_ctl", "socket_sb_lowat", "socket_sb_mb", "socket_sb_mbtail",
+    "socket_rcv_tail", "socket_sb_lastrecord", "socket_sb_so", "socket_sb_flags", "socket_rcv_flags",
+    "socket_sb_idealsize",
+    "mbuf_m_next", "mbuf_m_nextpkt", "mbuf_m_data", "mbuf_m_len", "mbuf_m_type", "mbuf_m_flags",
+    "mbuf_m_ext_buf", "mbuf_m_ext_free", "mbuf_m_ext_size", "mbuf_m_ext_arg", "mbuf_m_ext_refflags",
+    "socket_pid_hash_descriptor", "socket_aperture_count_pointer", "socket_aperture_table_pointer",
+    "socket_debug", "ptov_enabled", "ptov_count_pointer", "ptov_table_pointer",
+    "pmap_root_tte", "pmap_root_ttep",
+]
 
 
 def now_iso() -> str:
@@ -231,6 +265,11 @@ def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
         ("zero", "zero_template", "zero_template_size", "zero_template_sha256"),
     ):
         templates.append({"name": offs.get(tname), "size": offs.get(tsize), "sha256": offs.get(tsha)})
+    carrier = {}
+    for k in CARRIER_DB_NAMES:
+        if k in offs:
+            v = offs[k]
+            carrier[k] = f"0x{v:016x}" if isinstance(v, int) and v > 0xFFFF else (f"0x{v:x}" if isinstance(v, int) else v)
     evidence = {
         "host_stats_signature": f"0x{offs['host_stats_umull_site']:016x}" if isinstance(offs.get("host_stats_umull_site"), int) else None,
         "host_stats_variant": offs.get("host_stats_variant"),
@@ -247,6 +286,7 @@ def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
         "capabilities": f"0x{offs['capabilities']:x}" if isinstance(offs.get("capabilities"), int) else None,
         "zero_map_count": offs.get("zero_map_count"),
         "templates": templates,
+        "socket_carrier": carrier,
         "source": "data/offsets.db",
     }
     evidence = {k: v for k, v in evidence.items() if v is not None}
@@ -315,6 +355,7 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         "missing": missing,
         "completeness": {"covered": len(lara_offsets), "total": len(LARA_VAR_TO_DB)},
         "extra_db_offsets": extra,
+        "carrier_offsets": {k: offs[k] for k in CARRIER_DB_NAMES if k in offs},
     }
     fn = f"apply_offsets_{c_ident(dev, bld)}"
     lines = [f"// Generated from data/offsets.db for {dev} {bld} (kernel {b['build']['kernel_sha256'][:16]}...)"]

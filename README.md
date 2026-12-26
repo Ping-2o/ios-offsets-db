@@ -93,13 +93,15 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
   27.0 block: call the generated function instead of editing offsets by hand.
 - `profiles/index.json` — manifest with per-build lara completeness/missing.
 
-24A435 has 14 documented baseline-reference fields (`baseline/known_24A435.json`
+24A435 has documented baseline-reference fields (`baseline/known_24A435.json`
 `reference_offsets`, merged by `ingest.py` with provenance
-`baseline:iPhone17,5-24A435`) so its generated lara profile is complete 49/49;
-other builds currently cover 35/49 and report the 14 missing fields fail-closed
-until more probes/baseline evidence are added. `validate_profiles.py` checks
-Terminus JSON/C fields against the DB, lara values against the DB, and 24A435
-against the 27.0 lara reference map.
+`baseline:iPhone17,5-24A435`) for fields not yet auto-probed (vm_map header/
+entry lock/next, machine upcb/contextdata, proc p_name/p_ucred/ucred label,
+vm named entry, vnode parent/data, fd_cdir/fg_flag, socket targets/PTOV/pmap
+roots). Its generated lara profile is complete 68/68; other builds cover 51/68
+and report the 17 missing fields fail-closed until probes/evidence are added.
+`validate_profiles.py` checks Terminus JSON/C fields against the DB, lara values
+against the DB, and 24A435 against the 27.0 lara reference map.
 
 Concurrency group `offsets-db-<ref>` serializes DB commits. Jobs are
 `fail-fast: false`; any failed target fails its batch job and blocks the merge.
@@ -181,6 +183,21 @@ SELECT o.name, a.value_text AS a435, b.value_text AS b115
   baseline-reference header links/nentries/named_entry for 24A435).
 - **Vnode/namecache**: v_name, v_mount, v_usecount/iocount/writecount/flag,
   v_ncchildren/v_nclinks; nc_vp/nc_dvp/nc_name, nc_child next/prev.
+- **RemoteCall / vm_map entry**: vm_map_entry size (0x40), lock (+0x0), next (+0x8),
+  start/end (+0x10/+0x18), bitfields (+0x20), submap flag (+0x24),
+  object_or_delta (+0x28, tagged &3; alias `vm_map_entry_object_pointer`),
+  alias_offset (+0x30), flags (+0x38), wired_count (+0x3c); vm_map header
+  links_next/nentries (0x0/0x28, 24A435 reference); vm_object size/refcount
+  (+ aliases `vm_object_size`, `vm_object_refcount`).
+- **Socket carrier (slopius/90/91)**: proc p_fd (+0xd0), p_fd.fd_ofiles (+0xf8 /
+  filedesc+0x28), fileproc fp_glob (+0x10), fileglob fg_data (+0x38),
+  socket so_rcv (+0x70), sockbuf sb_cc..sb_idealsize (socket +0x70..+0xf4 incl.
+  sb_mb +0x88, sb_mbtail +0x90, sb_lastrecord +0x98, sb_so +0xa0, sb_flags +0xf0),
+  mbuf m_next/m_nextpkt/m_data/m_len/m_type/m_flags/ext_buf/ext_free/ext_size/
+  ext_arg/ext_refflags (+0x00..+0x40); 24A435 reference socket targets/PTOV
+  globals (`socket_pid_hash_descriptor`, `socket_aperture_*`, `socket_debug`,
+  `ptov_*`, `pmap_root_tte/ttep`, `thread_jop_flags`). Terminus JSON `evidence.
+  socket_carrier` and lara `carrier_offsets` expose these in generated profiles.
 - **Kexts**: all fileset kexts (bundle id, version, vmaddr, size, canonical
   `ipsw kernel extract` sha256; ANE kexts flagged).
 

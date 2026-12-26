@@ -32,7 +32,10 @@ CATEGORY_PREFIX = [
     ("thread_", "thread"), ("arm_kernel_saved_state_", "thread"),
     ("task_", "task"),
     ("proc_", "proc"), ("ucred_", "proc"), ("label_", "proc"),
+    ("filedesc_", "proc"), ("fileproc_", "proc"), ("fileglob_", "proc"), ("fd_ofiles", "proc"),
     ("vnode_", "vnode"), ("namecache_", "namecache"),
+    ("socket_", "carrier"), ("sockbuf_", "carrier"), ("mbuf_", "carrier"),
+    ("pmap_", "pmap"), ("ptov_", "carrier"), ("cpu_", "thread"),
 ]
 
 

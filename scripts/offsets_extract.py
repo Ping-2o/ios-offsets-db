@@ -663,6 +663,335 @@ def probe_namecache(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], li
     return out, notes
 
 
+def _fileoff_to_va(k: Kernel, off: int) -> int | None:
+    for s in k.kernel.segments:
+        if s.fileoff <= off < s.fileoff + s.filesize:
+            return s.vmaddr + (off - s.fileoff)
+    return None
+
+
+def _imm_from_op(op: str) -> int | None:
+    m = re.search(r"#(0x[0-9a-f]+|\d+)", op)
+    if m:
+        try:
+            return int(m.group(1), 0)
+        except Exception:
+            return None
+    return None
+
+
+def probe_vm_map_entry_extra(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    """vm_map_entry zone size + bitfield/object field offsets from vm_map_init/vm_map_enter_impl."""
+    notes = []
+    out: dict[str, Any] = {}
+    # vm_map_entry size: vm_map_init zinit("VM map entries", size) -> mov w1, #0x40
+    off = k.blob.find(b"VM map entries\0")
+    if off >= 0:
+        sva = _fileoff_to_va(k, off)
+        start = syms.get("vm_map_init")
+        if sva is not None and start is not None:
+            insns = k.disasm(start, 0x400)
+            adrp_page = {}
+            for idx, ins in enumerate(insns):
+                t = f"{ins.mnemonic} {ins.op_str}"
+                m = re.fullmatch(r"adrp (x\d+), #0x([0-9a-f]+)", t)
+                if m:
+                    adrp_page[int(m.group(1)[1:])] = int(m.group(2), 16)
+                    continue
+                m = re.fullmatch(r"add (x\d+), (x\d+), #(0x[0-9a-f]+|\d+)", t)
+                if m and m.group(1) == m.group(2):
+                    r = int(m.group(1)[1:])
+                    if r in adrp_page and adrp_page[r] + int(m.group(3), 0) == sva:
+                        for x in insns[idx + 1:idx + 8]:
+                            m2 = re.fullmatch(r"mov (w1), #(0x[0-9a-f]+|\d+)", f"{x.mnemonic} {x.op_str}")
+                            if m2:
+                                out["vm_map_entry_size"] = {"value": int(m2.group(2), 0), "evidence": hex(x.address), "probe": "vm_map_init_zone_size_VM_map_entries"}
+                                break
+                        break
+    if "vm_map_entry_size" not in out:
+        notes.append("vm_map_entry_size probe not found")
+    # bitfields (+0x20) and tagged object_or_delta (+0x28): vm_map_enter_impl
+    # compares qword [entry,#0x20] then checks [entry,#0x28] & 3.
+    start = syms.get("vm_map_enter_impl")
+    if start is not None:
+        insns = k.disasm(start, 0x2000)
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"ldr (x\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            imm1 = int(m.group(3), 0)
+            if not (0x10 <= imm1 <= 0x30):
+                continue
+            base = m.group(2)
+            win = insns[idx + 1:idx + 7]
+            m2 = None
+            for x in win:
+                m2 = re.fullmatch(rf"ldr (w\d+), \[{base}, #(0x[0-9a-f]+|\d+)\]", f"{x.mnemonic} {x.op_str}")
+                if m2:
+                    break
+            if not m2:
+                continue
+            imm2 = int(m2.group(2), 0)
+            if imm2 == imm1 + 8 and any(x.mnemonic in ("eor", "tst") for x in win):
+                ev2 = next((x.address for x in win if f"[{base}, #{hex(imm2)}]" in x.op_str), ins.address)
+                out.setdefault("vm_map_entry_bitfields", {"value": imm1, "evidence": hex(ins.address), "probe": "vm_map_enter_impl_entry_qword_bitfields"})
+                out.setdefault("vm_map_entry_object_or_delta", {"value": imm2, "evidence": hex(ev2), "probe": "vm_map_enter_impl_entry_tag_check"})
+                break
+        if "vm_map_entry_bitfields" not in out:
+            notes.append("vm_map_entry_bitfields probe not found")
+    else:
+        notes.append("symbol vm_map_enter_impl missing; entry bitfields skipped")
+    return out, notes
+
+
+def probe_socket_carrier(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    """Derive socket/sockbuf/mbuf offsets from sbappendstream + sbcompress anchors."""
+    notes = []
+    out: dict[str, Any] = {}
+    sas = syms.get("sbappendstream")
+    if sas is None:
+        notes.append("symbol sbappendstream missing; socket/sockbuf/mbuf skipped")
+        return out, notes
+    insns = k.disasm(sas, 0x260)
+    sbcompress = None
+    mbtail_rel = None
+    for idx, ins in enumerate(insns[:-1]):
+        m = re.fullmatch(r"ldr x2, \[x19, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        for nxt in insns[idx + 1:idx + 5]:
+            if nxt.mnemonic == "bl":
+                tgt = _imm_from_op(nxt.op_str)
+                if tgt:
+                    mbtail_rel = int(m.group(1), 0)
+                    sbcompress = tgt
+                    break
+        if sbcompress is not None:
+            break
+    if sbcompress is None:
+        notes.append("sbcompress call not found in sbappendstream")
+    # sockbuf relative fields visible in sbappendstream
+    mb_rel = lastrec_rel = so_rel = None
+    for idx in range(len(insns) - 1):
+        a, b = insns[idx], insns[idx + 1]
+        m = re.fullmatch(r"ldr (x\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{a.mnemonic} {a.op_str}")
+        m2 = re.fullmatch(r"str (x\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{b.mnemonic} {b.op_str}")
+        if m and m2 and m.group(1) == m2.group(1) and int(m2.group(2), 0) in (0x20, 0x28, 0x30):
+            mb_rel = int(m.group(2), 0)
+            lastrec_rel = int(m2.group(2), 0)
+            break
+    # so_rel: first ldr x?, [x19, #imm] with imm in 0x28..0x38 other than lastrec
+    for ins in insns:
+        m = re.fullmatch(r"ldr (x\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+        if m:
+            imm = int(m.group(2), 0)
+            if 0x28 <= imm <= 0x38 and imm != lastrec_rel:
+                so_rel = imm
+                break
+    if mb_rel is None or lastrec_rel is None:
+        notes.append("sockbuf sb_mb/sb_lastrecord probe not found")
+    # sb_flags rel from sbcompress: ldr w?, [x19,#imm]; tst w?, #0x1000
+    flags_rel = None
+    mbuf_next = mbuf_len = mbuf_type = mbuf_flags = None
+    ext_ref = ext_size = ext_buf = ext_len = ext_data = None
+    if sbcompress is not None:
+        cins = k.disasm(sbcompress, 0x260)
+        for idx, ins in enumerate(cins[:-1]):
+            m = re.fullmatch(r"ldr (w\d+), \[x19, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            if any(x.mnemonic == "tst" and x.op_str.startswith(m.group(1)) and "#0x1000" in x.op_str for x in cins[idx + 1:idx + 6]):
+                flags_rel = int(m.group(2), 0)
+                break
+        # mbuf base reg from ldrh w?, [x20, #0x1e]
+        mb_base = None
+        for idx, ins in enumerate(cins):
+            m = re.fullmatch(r"ldrh (w\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if m and int(m.group(3), 0) == 0x1e:
+                mbuf_flags = 0x1e
+                mb_base = m.group(2)
+                for prev in cins[max(0, idx - 3):idx]:
+                    mp = re.fullmatch(rf"ldr (w\d+), \[{mb_base}, #(0x[0-9a-f]+|\d+)\]", f"{prev.mnemonic} {prev.op_str}")
+                    if mp:
+                        mbuf_len = int(mp.group(2), 0)
+                        break
+                break
+        if mb_base:
+            # next / type
+            for ins in cins:
+                m = re.fullmatch(rf"ldr (x\d+), \[{mb_base}\]", f"{ins.mnemonic} {ins.op_str}")
+                if m:
+                    mbuf_next = 0
+                m = re.fullmatch(rf"ldrh (w\d+), \[{mb_base}, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+                if m and int(m.group(2), 0) not in (0x1e,) and 0x18 <= int(m.group(2), 0) <= 0x24:
+                    mbuf_type = int(m.group(2), 0)
+        # ext fields: ldr xR, [xB,#imm]; ldrh w?, [xR,#0xe]
+        for idx, ins in enumerate(cins):
+            m = re.fullmatch(r"ldr (x\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            r = m.group(1)
+            imm = int(m.group(3), 0)
+            nxt = cins[idx + 1:idx + 3]
+            if any(x.mnemonic == "ldrh" and x.op_str.startswith("w") and f"[{r}, #0xe]" in x.op_str for x in nxt):
+                ext_ref = imm
+                eb = m.group(2)
+                win = cins[max(0, idx - 24):idx + 16]
+                x_imms = set()
+                for x in win:
+                    t = f"{x.mnemonic} {x.op_str}"
+                    mm = re.fullmatch(rf"ldr (w\d+), \[{eb}, #(0x[0-9a-f]+|\d+)\]", t)
+                    if mm:
+                        ext_size = int(mm.group(2), 0)
+                    mm = re.fullmatch(rf"ldrsw (x\d+), \[{eb}, #(0x[0-9a-f]+|\d+)\]", t)
+                    if mm:
+                        ext_len = int(mm.group(2), 0)
+                    mm = re.fullmatch(rf"ldr (x\d+), \[{eb}, #(0x[0-9a-f]+|\d+)\]", t)
+                    if mm:
+                        v = int(mm.group(2), 0)
+                        if v != ext_ref:
+                            x_imms.add(v)
+                if len(x_imms) >= 2:
+                    lo, hi = sorted(x_imms)[:2]
+                    ext_data, ext_buf = lo, hi
+                elif len(x_imms) == 1:
+                    ext_buf = next(iter(x_imms))
+                break
+    # socket so_rcv: find caller of sbappendstream with add x0,xN,#imm
+    so_rcv = None
+    w = k.words
+    n = len(w)
+    for i in range(n):
+        x = w[i]
+        if (x & 0xFC000000) != 0x94000000:
+            continue
+        imm26 = x & 0x03FFFFFF
+        target = (k.code_base + i * 4 + sign_extend(imm26 << 2, 28)) & 0xFFFFFFFFFFFFFFFF
+        if target != sas:
+            continue
+        for j in range(max(0, i - 4), i):
+            if is_addi64(w[j]) and reg(w[j]) == 0 and 0x40 <= add_imm(w[j]) <= 0x100:
+                so_rcv = add_imm(w[j])
+                break
+        if so_rcv:
+            break
+    if so_rcv is None:
+        notes.append("socket_so_rcv caller pattern not found")
+    if flags_rel is None:
+        notes.append("sockbuf sb_flags probe not found")
+    # emit sockbuf fields (relative layout anchored by sb_mb/mbtail/lastrecord/so/flags)
+    if so_rcv is not None:
+        out["socket_so_rcv"] = {"value": so_rcv, "probe": "sbappendstream_caller_so_rcv", "evidence": hex(sas)}
+    rels = {
+        "socket_sb_cc": (0x00, "sockbuf_layout:sb_cc"),
+        "socket_sb_hiwat": (0x04, "sockbuf_layout:sb_hiwat"),
+        "socket_sb_mbcnt": (0x08, "sockbuf_layout:sb_mbcnt"),
+        "socket_sb_mbmax": (0x0c, "sockbuf_layout:sb_mbmax"),
+        "socket_sb_ctl": (0x10, "sockbuf_layout:sb_ctl"),
+        "socket_sb_lowat": (0x14, "sockbuf_layout:sb_lowat"),
+    }
+    if so_rcv is not None:
+        for name, (rel, probe) in rels.items():
+            out[name] = {"value": so_rcv + rel, "probe": probe, "evidence": "sockbuf_layout"}
+        if mb_rel is not None:
+            out["socket_sb_mb"] = {"value": so_rcv + mb_rel, "probe": "sbappendstream_sb_mb", "evidence": "sbappendstream"}
+        if mbtail_rel is not None:
+            out["socket_sb_mbtail"] = {"value": so_rcv + mbtail_rel, "probe": "sbappendstream_sb_mbtail", "evidence": "sbappendstream"}
+        if lastrec_rel is not None:
+            out["socket_sb_lastrecord"] = {"value": so_rcv + lastrec_rel, "probe": "sbappendstream_sb_lastrecord", "evidence": "sbappendstream"}
+        if so_rel is not None:
+            out["socket_sb_so"] = {"value": so_rcv + so_rel, "probe": "sbappendstream_sb_so", "evidence": "sbappendstream"}
+        if flags_rel is not None:
+            out["socket_sb_flags"] = {"value": so_rcv + flags_rel, "probe": "sbcompress_sb_flags", "evidence": "sbcompress"}
+            out["socket_sb_idealsize"] = {"value": so_rcv + flags_rel + 4, "probe": "sockbuf_layout:sb_idealsize", "evidence": "sockbuf_layout"}
+    # mbuf fields
+    mb = {
+        "mbuf_m_next": (mbuf_next, "sbcompress_m_next"),
+        "mbuf_m_data": (ext_data, "sbcompress_m_data"),
+        "mbuf_m_len": (mbuf_len or ext_len, "sbcompress_m_len"),
+        "mbuf_m_type": (mbuf_type, "sbcompress_m_type"),
+        "mbuf_m_flags": (mbuf_flags, "sbcompress_m_flags"),
+        "mbuf_m_ext_buf": (ext_buf, "sbcompress_m_ext_buf"),
+        "mbuf_m_ext_size": (ext_size, "sbcompress_m_ext_size"),
+        "mbuf_m_ext_refflags": (ext_ref, "sbcompress_m_ext_refflags"),
+    }
+    for name, (val, probe) in mb.items():
+        if val is not None:
+            out[name] = {"value": val, "probe": probe, "evidence": "sbcompress"}
+    if mbuf_len is not None and mbuf_flags is not None:
+        out["mbuf_m_nextpkt"] = {"value": 0x08, "probe": "mbuf_layout:m_nextpkt", "evidence": "mbuf_layout_anchored_by_sbcompress"}
+        out["mbuf_m_ext_free"] = {"value": 0x28, "probe": "mbuf_layout:m_ext.ext_free", "evidence": "mbuf_layout_anchored_by_sbcompress"}
+        out["mbuf_m_ext_arg"] = {"value": 0x38, "probe": "mbuf_layout:m_ext.ext_arg", "evidence": "mbuf_layout_anchored_by_sbcompress"}
+    for name in ("mbuf_m_data", "mbuf_m_len", "mbuf_m_type", "mbuf_m_flags", "mbuf_m_ext_buf", "mbuf_m_ext_size", "mbuf_m_ext_refflags"):
+        if name not in out:
+            notes.append(f"{name} probe not found")
+    return out, notes
+
+
+def probe_fd_chain(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    """Derive proc->p_fd->fd_ofiles->fileproc->fileglob offsets from fgetattrlist + helper."""
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("fgetattrlist")
+    if start is None:
+        notes.append("symbol fgetattrlist missing; fd chain skipped")
+        return out, notes
+    insns = k.disasm(start, 0x160)
+    helper = None
+    for idx, ins in enumerate(insns[:-1]):
+        if ins.mnemonic == "mov" and ins.op_str.startswith("w3, #0x16"):
+            nxt = insns[idx + 1]
+            if nxt.mnemonic == "bl":
+                helper = _imm_from_op(nxt.op_str)
+                break
+    fp_glob = None
+    fg_data = None
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"ldr x16, \[x24, #(0x[0-9a-f]+|\d+)\]!", f"{ins.mnemonic} {ins.op_str}")
+        if m:
+            fp_glob = int(m.group(1), 0)
+            for x in insns[idx + 1:idx + 10]:
+                m2 = re.fullmatch(r"ldr x9, \[x16, #(0x[0-9a-f]+|\d+)\]!", f"{x.mnemonic} {x.op_str}")
+                if m2:
+                    fg_data = int(m2.group(1), 0)
+                    break
+            break
+    if fp_glob is not None:
+        out["fileproc_fp_glob"] = {"value": fp_glob, "probe": "fgetattrlist_fp_glob_autda", "evidence": hex(start)}
+    if fg_data is not None:
+        out["fileglob_fg_data"] = {"value": fg_data, "probe": "fgetattrlist_fg_data_autda", "evidence": hex(start)}
+    if helper is not None:
+        hins = k.disasm(helper, 0x200)
+        fd_ofiles_abs = None
+        p_fd = None
+        h_fp_glob = None
+        for ins in hins:
+            t = f"{ins.mnemonic} {ins.op_str}"
+            m = re.fullmatch(r"ldr x16, \[x17, #(0x[0-9a-f]+|\d+)\]!", t)
+            if m and 0xd0 <= int(m.group(1), 0) <= 0x130:
+                fd_ofiles_abs = int(m.group(1), 0)
+            m = re.fullmatch(r"add (x0|x10), x0, #(0x[0-9a-f]+|\d+)", t)
+            if m and 0xc0 <= int(m.group(2), 0) <= 0xe0:
+                p_fd = int(m.group(2), 0)
+            m = re.fullmatch(r"ldr x16, \[x8, #(0x[0-9a-f]+|\d+)\]!", t)
+            if m and 0x8 <= int(m.group(1), 0) <= 0x30:
+                h_fp_glob = int(m.group(1), 0)
+        if p_fd is not None:
+            out["proc_p_fd"] = {"value": p_fd, "probe": "fd_lookup_helper_p_fd", "evidence": hex(helper)}
+        if fd_ofiles_abs is not None:
+            out["proc_p_fd_ofiles"] = {"value": fd_ofiles_abs, "probe": "fd_lookup_helper_fd_ofiles", "evidence": hex(helper)}
+            if p_fd is not None:
+                out["filedesc_fd_ofiles"] = {"value": fd_ofiles_abs - p_fd, "probe": "fd_lookup_helper_fd_ofiles-p_fd", "evidence": hex(helper)}
+        if h_fp_glob is not None and "fileproc_fp_glob" not in out:
+            out["fileproc_fp_glob"] = {"value": h_fp_glob, "probe": "fd_lookup_helper_fp_glob", "evidence": hex(helper)}
+    else:
+        notes.append("fd lookup helper call not found in fgetattrlist")
+    for name in ("proc_p_fd", "filedesc_fd_ofiles", "fileproc_fp_glob", "fileglob_fg_data"):
+        if name not in out:
+            notes.append(f"{name} probe not found")
+    return out, notes
+
+
 def probe_thread_task_threads(k: Kernel) -> tuple[dict[str, Any], list[str]]:
     """Raw scan for the thread->task_threads {next,prev} pair."""
     w = k.words
@@ -808,6 +1137,19 @@ def scan_mach_exc_info(k: Kernel) -> tuple[dict[str, Any], list[str]]:
             break
     if "thread_ast" not in out:
         notes.append("thread_ast probe not found near mach_exc_info stores")
+    # CPU pending AST: ldr xR,[xR,#0x1b8] ; ldr w?,[xR,#imm] ; ... str w?,[xR,#imm]
+    for idx, ins in enumerate(insns[:-2]):
+        m = re.fullmatch(r"ldr (x\d+), \[(x\d+), #0x1b8\]", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        r = m.group(1)
+        for x in insns[idx + 1:idx + 4]:
+            m2 = re.fullmatch(rf"ldr (w\d+), \[{r}, #(0x[0-9a-f]+|\d+)\]", f"{x.mnemonic} {x.op_str}")
+            if m2:
+                out["cpu_pending_ast"] = {"value": int(m2.group(2), 0), "evidence": hex(x.address), "probe": "mach_exc_ast_cpu_pending_ast"}
+                break
+        if "cpu_pending_ast" in out:
+            break
     return out, notes
 
 
@@ -1114,6 +1456,12 @@ def scan_vm_map_protect(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any]
                         obj = int(m.group(2), 16)
                         out["vm_map_entry_object_or_delta"] = {"value": obj, "evidence": hex(ins.address), "probe": "vm_map_protect_entry_obj_tag"}
                         break
+        # submap/flag bitfield u32 at entry+0x24 (vm_map_protect loads it before the flags test)
+        for ins in insns:
+            m = re.fullmatch(rf"ldr w\d+, \[{ereg}, #(0x[0-9a-f]+|\d+)\]", ins_text(ins))
+            if m and int(m.group(1), 0) in (0x20, 0x24):
+                out["vm_map_entry_submap_flag"] = {"value": int(m.group(1), 0), "evidence": hex(ins.address), "probe": "vm_map_protect_entry_submap_flag"}
+                break
         if flags is None:
             notes.append("vm_map_entry_flags probe not found")
         if obj is None:
@@ -1207,7 +1555,8 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
     for name in ("pinsertchild", "imageboot_mount_image", "vm_map_protect", "vm_object_deallocate",
                  "vm_object_compressor_pager_create", "panic_get_thread_proc_task", "proc_pidpathinfo_internal",
                  "proc_ro_ref_task", "task_create_internal", "task_init", "mach_port_kobject_description_from_user",
-                 "vnode_getname_printable", "vnode_rele_internal", "vnode_ref_ext", "cache_enter_locked"):
+                 "vnode_getname_printable", "vnode_rele_internal", "vnode_ref_ext", "cache_enter_locked",
+                 "vm_map_init", "vm_map_enter_impl", "sbappendstream", "fgetattrlist"):
         if name in symbols:
             sym_out[name] = symbols[name]
 
@@ -1229,6 +1578,9 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
         (probe_vnode_fields, (k, symbols)),
         (probe_namecache, (k, symbols)),
         (probe_thread_task_threads, (k,)),
+        (probe_vm_map_entry_extra, (k, symbols)),
+        (probe_socket_carrier, (k, symbols)),
+        (probe_fd_chain, (k, symbols)),
     ):
         try:
             d, nts = fn(*args)
@@ -1236,6 +1588,27 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
             notes.extend(nts)
         except Exception as exc:  # fail-closed per probe, keep going
             notes.append(f"{fn.__name__} failed: {exc}")
+
+    # Convenience aliases used by Terminus/RemoteCall/socket-carrier consumers.
+    alias_map = {
+        "vm_map_entry_object_pointer": "vm_map_entry_object_or_delta",
+        "vm_map_entry_alias_offset": "vm_map_entry_alias",
+        "vm_object_size": "vm_object_vo_un1_vou_size",
+        "vm_object_refcount": "vm_object_ref_count",
+        "socket_rcv_queue": "socket_so_rcv",
+        "socket_rcv_tail": "socket_sb_mbtail",
+        "socket_rcv_flags": "socket_sb_flags",
+        "socket_rcv_mb": "socket_sb_mb",
+        "socket_rcv_lastrecord": "socket_sb_lastrecord",
+        "socket_rcv_so": "socket_sb_so",
+        "fd_ofiles": "filedesc_fd_ofiles",
+        "fileglob_socket": "fileglob_fg_data",
+    }
+    for alias, src in alias_map.items():
+        if alias not in offsets and src in offsets:
+            info = dict(offsets[src])
+            info["probe"] = f"alias:{src}"
+            offsets[alias] = info
 
     # kext inventory from fileset entries
     kexts = []
