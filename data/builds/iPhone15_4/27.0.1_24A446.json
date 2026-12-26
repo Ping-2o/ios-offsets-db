@@ -3,7 +3,7 @@
   "device": "iPhone15,4",
   "build": "24A446",
   "version": "27.0.1",
-  "generated_at": "2026-12-26T13:57:33Z",
+  "generated_at": "2026-12-26T15:31:33Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/8797a573-d5d1-47eb-9231-d3af255806bf/iPhone15,4_27.0.1_24A446_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone15,4",
@@ -4726,5 +4726,58 @@
     "type encoding ^{thread=...} not found",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone15_4_24A446/kexts (259 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446744005134402464,
+      "vmsize": 1356072
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446744005134971548,
+        "low36": 144896668,
+        "offset": 569084,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446744005135723040,
+        "low36": 145648160,
+        "offset": 1320576,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446744005135032736,
+        "low36": 144957856,
+        "offset": 630272,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446744005135194896,
+        "low36": 145120016,
+        "offset": 792432,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }

@@ -107,8 +107,8 @@
       "ptov_enabled": 18446744005122784488,
       "ptov_table_pointer": 18446744005122784504,
       "read_post_object_link_offset": 0,
-      "read_sink_high_plane": 238,
-      "read_sink_low_plane": 237,
+      "read_sink_high_plane": 236,
+      "read_sink_low_plane": 235,
       "read_template": "read_s9_template",
       "read_template_sha256": "87ded250e2962d0ca0831c8c9eb0a189481e6522b9f509feba7fcc4625a0ad91",
       "read_template_size": 65536,
@@ -180,7 +180,7 @@
       "zero_template_sha256": "9c04e4cff00cd8635cbf1cb25544193eb613a52d53461d7d3206fe166ff65cfe",
       "zero_template_size": 65536
     },
-    "generated_at": "2026-12-26T14:55:00Z",
+    "generated_at": "2026-12-26T15:35:09Z",
     "generated_from": "data/offsets.db",
     "kernel_sha256": "de8b6ffd267ba1a1fee706ff553a86ad8f914e180851362dd28687983bf7d8b9",
     "kernel_uuid": "4C2069A5-E22A-33C3-864A-57944A54B394",
@@ -326,11 +326,64 @@
     },
     "machine": "iPhone17,5",
     "missing": [],
-    "schema": 1
+    "schema": 1,
+    "slide_pin": {
+      "candidates": [
+        {
+          "low36": 147593252,
+          "name": "ane_sel0_lr0",
+          "offset": 508692,
+          "pattern": "ane_sel0_lr0",
+          "va": 18446744005137668132
+        },
+        {
+          "low36": 148372544,
+          "name": "ane_sel0_lr1",
+          "offset": 1287984,
+          "pattern": "ane_sel0_lr1",
+          "va": 18446744005138447424
+        },
+        {
+          "low36": 147655144,
+          "name": "ane_sel0_lr2",
+          "offset": 570584,
+          "pattern": "ane_sel0_lr2",
+          "va": 18446744005137730024
+        },
+        {
+          "low36": 147489636,
+          "name": "ane_sel0_lr3",
+          "offset": 405076,
+          "pattern": "ane_sel0_lr3",
+          "va": 18446744005137564516
+        }
+      ],
+      "kind": "kaslr_leak_lr_vote",
+      "schema": 1,
+      "slide": {
+        "low_bits": 36,
+        "low_mask": 68719476735,
+        "max": 1879048192,
+        "min": 268435456,
+        "step": 16384
+      },
+      "source": {
+        "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+        "segment": "__TEXT_EXEC",
+        "vmaddr": 18446744005137159440,
+        "vmsize": 1428980
+      },
+      "vote": {
+        "min_distinct": 4,
+        "min_hits": 12,
+        "min_ratio": 2,
+        "require_all": true
+      }
+    }
   },
   "schema": 1,
-  "sha256": "315d03479fa6336184fdd45c276749dda6780f441af897fc90f9b0aee6dacb7d",
-  "signature_ed25519": "6e4c7b4792af285512453544515a91cc56e88958d71422e037b5381998d1497e169540aca4b99bf810095a1fb1d7d92e89910aae2382937d9e88936331641a0b",
+  "sha256": "96645c12f827cd7e9a52bdb7f08a4f1c651c72ac07fff6fa8d47013f3b132cb4",
+  "signature_ed25519": "a04131a296441541202acc531807e0262ed1ce41a2a61a3595a3ef8047ac28cc90fae4b52931b766b4170746feecca78d8396f25b0a82d3006c941a70520d70e",
   "signature_encoding": "hex",
   "signed_payload": "canonical-json(profile)"
 }

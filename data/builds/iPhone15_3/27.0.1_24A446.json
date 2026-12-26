@@ -3,13 +3,13 @@
   "device": "iPhone15,3",
   "build": "24A446",
   "version": "27.0.1",
-  "generated_at": "2026-12-26T14:35:19Z",
+  "generated_at": "2026-12-26T15:31:03Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/0e35aad0-e4e6-4d17-b487-2fb8ad09f785/iPhone15,3_27.0.1_24A446_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone15,3",
     "mode": "remote",
     "kernelcache_sha256": "21a5fb87331651900521616a94e0222f4ff8e6ed53af6679bea3a1f440271abb",
-    "cache_hit": true,
+    "cache_hit": false,
     "dyld": []
   },
   "kernel": {
@@ -4627,5 +4627,58 @@
     "type encoding ^{thread=...} not found",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone15_3_24A446/kexts (250 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446744005133730720,
+      "vmsize": 1356072
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446744005134299804,
+        "low36": 144224924,
+        "offset": 569084,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446744005135051296,
+        "low36": 144976416,
+        "offset": 1320576,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446744005134360992,
+        "low36": 144286112,
+        "offset": 630272,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446744005134523152,
+        "low36": 144448272,
+        "offset": 792432,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }

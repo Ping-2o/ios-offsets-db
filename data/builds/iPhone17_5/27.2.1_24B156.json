@@ -3,13 +3,13 @@
   "device": "iPhone17,5",
   "build": "24B156",
   "version": "27.2.1",
-  "generated_at": "2026-12-26T12:03:15Z",
+  "generated_at": "2026-12-26T15:31:30Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/df2c0b32-ff11-47da-82f5-6cfa1f893c92/iPhone17,5_27.2.1_24B156_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
     "mode": "remote",
     "kernelcache_sha256": "de8b6ffd267ba1a1fee706ff553a86ad8f914e180851362dd28687983bf7d8b9",
-    "cache_hit": true,
+    "cache_hit": false,
     "dyld": []
   },
   "kernel": {
@@ -176,8 +176,8 @@
       "bulkReadAckFlavor": "5",
       "bulkReadAckCount": "12",
       "readPostObjectLinkOffset": "0x0",
-      "readSinkLowPlane": "237",
-      "readSinkHighPlane": "238",
+      "readSinkLowPlane": "235",
+      "readSinkHighPlane": "236",
       "hwxCPUSubtype": "9",
       "readTemplate": "\"read_s9_template\"",
       "readTemplateSize": "65536",
@@ -201,10 +201,11 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffff008d65534, immediate caller 0xfffffff008d640b0 (frame 0x2b0), consumer 0xfffffff008d4cf7c",
       "hwxCPUSubtype 9 inferred from iPhone17,5 (A18) (--soc overrides)",
+      "readSink (235, 236) from ANE kext (result x27 -> consumer slot 0x1f8)",
       "writeSink (91, 92) from ANE kext (x25 -> caller slot 0x268)",
       "readPostObjectLinkOffset 0x0 from ANE kext (context link offset 0x2748)",
       "capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 9 (--capabilities overrides)",
-      "ANE facts: subtype 9, readSink (237, 238), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xfef",
+      "ANE facts: subtype 9, readSink (235, 236), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xfef",
       "scratchBase 0xfffffff00b9caa90 (ring-tail; no static references)",
       "template read  read_s9_template.hwx size 65536 subtype 9 sha256 87ded250e2962d0c...",
       "template write write_max_template.hwx size 81920 subtype 7 sha256 e42142a4703dc6f5...",
@@ -215,7 +216,7 @@
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h17 / h17g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)"
     ],
-    "extra_args": "--read-sink 237,238"
+    "extra_args": ""
   },
   "offsets": [
     {
@@ -317,7 +318,7 @@
     {
       "category": "ane",
       "name": "read_sink_high_plane",
-      "value": 238,
+      "value": 236,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkHighPlane",
       "confidence": "static"
@@ -325,7 +326,7 @@
     {
       "category": "ane",
       "name": "read_sink_low_plane",
-      "value": 237,
+      "value": 235,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkLowPlane",
       "confidence": "static"
@@ -5175,5 +5176,58 @@
     "machine_load_context probe matched 2 equivalent sites; using first",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone17_5_24B156/kexts (300 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446744005137159440,
+      "vmsize": 1428980
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446744005137668132,
+        "low36": 147593252,
+        "offset": 508692,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446744005138447424,
+        "low36": 148372544,
+        "offset": 1287984,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446744005137730024,
+        "low36": 147655144,
+        "offset": 570584,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446744005137564516,
+        "low36": 147489636,
+        "offset": 405076,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }

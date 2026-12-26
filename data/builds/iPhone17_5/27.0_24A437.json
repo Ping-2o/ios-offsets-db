@@ -3,13 +3,13 @@
   "device": "iPhone17,5",
   "build": "24A437",
   "version": "27.0",
-  "generated_at": "2026-12-26T12:02:32Z",
+  "generated_at": "2026-12-26T15:31:57Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/d79065c6-1467-4207-b204-4c8f9d080aa1/iPhone17,5_27.0_24A437_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
     "mode": "remote",
     "kernelcache_sha256": "8364f6c6dfdd893e76b0c8d5b1bc955feca5a194f4d44d84af436a729188b809",
-    "cache_hit": true,
+    "cache_hit": false,
     "dyld": []
   },
   "kernel": {
@@ -201,6 +201,7 @@
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffff008c69800, immediate caller 0xfffffff008c6837c (frame 0x2b0), consumer 0xfffffff008c52490",
       "hwxCPUSubtype 9 inferred from iPhone17,5 (A18) (--soc overrides)",
+      "readSink (237, 238) from ANE kext (result x26 -> consumer slot 0x200)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
       "readPostObjectLinkOffset 0x2710 from ANE kext (context link offset 0x2710)",
       "capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 9 (--capabilities overrides)",
@@ -215,7 +216,7 @@
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h17 / h17g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)"
     ],
-    "extra_args": "--read-sink 237,238"
+    "extra_args": ""
   },
   "offsets": [
     {
@@ -5175,5 +5176,58 @@
     "machine_load_context probe matched 2 equivalent sites; using first",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone17_5_24A437/kexts (300 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446744005136955680,
+      "vmsize": 1388656
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446744005136992772,
+        "low36": 146917892,
+        "offset": 37092,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446744005138206928,
+        "low36": 148132048,
+        "offset": 1251248,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446744005137054116,
+        "low36": 146979236,
+        "offset": 98436,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446744005137616760,
+        "low36": 147541880,
+        "offset": 661080,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }

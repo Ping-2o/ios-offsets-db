@@ -179,7 +179,7 @@
       "zero_template_sha256": "28d98dcf58375515988aa6e2bc721af5a4713a29507e1abfa4ad4bdb532ad2fd",
       "zero_template_size": 65536
     },
-    "generated_at": "2026-12-26T14:55:01Z",
+    "generated_at": "2026-12-26T15:35:09Z",
     "generated_from": "data/offsets.db",
     "kernel_sha256": "a6ddbf32251b9b4e1a06587fbbc91c90ec94f64de354479f1dca3606558f96ea",
     "kernel_uuid": "36036AF2-C2EE-37C5-9ADB-E0EB80635D28",
@@ -325,11 +325,64 @@
     },
     "machine": "iPhone18,1",
     "missing": [],
-    "schema": 1
+    "schema": 1,
+    "slide_pin": {
+      "candidates": [
+        {
+          "low36": 147590628,
+          "name": "ane_sel0_lr0",
+          "offset": 508692,
+          "pattern": "ane_sel0_lr0",
+          "va": 18446741874833886692
+        },
+        {
+          "low36": 148369920,
+          "name": "ane_sel0_lr1",
+          "offset": 1287984,
+          "pattern": "ane_sel0_lr1",
+          "va": 18446741874834665984
+        },
+        {
+          "low36": 147652520,
+          "name": "ane_sel0_lr2",
+          "offset": 570584,
+          "pattern": "ane_sel0_lr2",
+          "va": 18446741874833948584
+        },
+        {
+          "low36": 147487012,
+          "name": "ane_sel0_lr3",
+          "offset": 405076,
+          "pattern": "ane_sel0_lr3",
+          "va": 18446741874833783076
+        }
+      ],
+      "kind": "kaslr_leak_lr_vote",
+      "schema": 1,
+      "slide": {
+        "low_bits": 36,
+        "low_mask": 68719476735,
+        "max": 1879048192,
+        "min": 268435456,
+        "step": 16384
+      },
+      "source": {
+        "bundle_id": "com.apple.driver.AppleH16ANEInterface",
+        "segment": "__TEXT_EXEC",
+        "vmaddr": 18446741874833378000,
+        "vmsize": 1428980
+      },
+      "vote": {
+        "min_distinct": 4,
+        "min_hits": 12,
+        "min_ratio": 2,
+        "require_all": true
+      }
+    }
   },
   "schema": 1,
-  "sha256": "fc1ddfbea9766d5406f24ec419381b1c39e4dbece581c8d07c9e36cafa4fd6d8",
-  "signature_ed25519": "c07dc93ab1ac7f91d36c2a320ea2c719c0fe96051f06e506f03fe7f5ace118a217e800d87079bf744d378ac0c44c1db914728d3448e2995b07d348bd60e9290b",
+  "sha256": "faa70718d20ac034601915cb9805984186e1ba2521913d7b20b36c6707b4d45c",
+  "signature_ed25519": "85517aa302f47d0c600fad4dd0a020da66d1d7bd8f58d62c08b74457b1d9e626b40d8c4a554cdf0d784044783644ebcda34d58659a93bc556f5ec4e6db5e8b0e",
   "signature_encoding": "hex",
   "signed_payload": "canonical-json(profile)"
 }

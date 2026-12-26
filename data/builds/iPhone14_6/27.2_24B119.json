@@ -3,13 +3,13 @@
   "device": "iPhone14,6",
   "build": "24B119",
   "version": "27.2",
-  "generated_at": "2026-12-26T14:34:56Z",
+  "generated_at": "2026-12-26T15:32:01Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/57f5b9d2-d7e3-4458-a03e-a2ea5aa40a19/iPhone14,6_27.2_24B119_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone14,6",
     "mode": "remote",
     "kernelcache_sha256": "61b0a7e7511993bed11d591654addd989da1876f95e0c34c9d8b73512a220974",
-    "cache_hit": true,
+    "cache_hit": false,
     "dyld": []
   },
   "kernel": {
@@ -4693,5 +4693,58 @@
     "type encoding ^{thread=...} not found",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone14_6_24B119/kexts (256 entries; not uploaded)"
   ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446744005134154192,
+      "vmsize": 1395860
+    },
+    "slide": {
+      "min": 268435456,
+      "max": 1879048192,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446744005134788776,
+        "low36": 144713896,
+        "offset": 634584,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446744005135517144,
+        "low36": 145442264,
+        "offset": 1362952,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446744005134850592,
+        "low36": 144775712,
+        "offset": 696400,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446744005134733060,
+        "low36": 144658180,
+        "offset": 578868,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
   "validation_errors": []
 }
