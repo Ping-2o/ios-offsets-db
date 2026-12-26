@@ -2330,8 +2330,11 @@ def scan_vm_object(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], lis
 
 SLIDE_PIN_SCHEMA = 1
 SLIDE_PIN_KIND = "kaslr_leak_lr_vote"
-SLIDE_PIN_MIN = 0x10000000
-SLIDE_PIN_MAX = 0x70000000
+# Full Terminus-compatible KASLR window: 0 .. 4 GiB - 16 KiB (NSLIDES = 1<<18).
+# The old 0x10000000..0x70000000 range was empirical from 24A435 boots and can
+# miss a valid wide-VA slide (issue #6); low_bits=36 keeps 32-bit carry.
+SLIDE_PIN_MIN = 0x00000000
+SLIDE_PIN_MAX = 0xFFFFC000
 SLIDE_PIN_STEP = 0x4000
 SLIDE_PIN_LOW_BITS = 36
 SLIDE_PIN_LOW_MASK = (1 << SLIDE_PIN_LOW_BITS) - 1

@@ -16,11 +16,72 @@ import device_hwx
 
 SLIDE_PIN_SCHEMA = 1
 SLIDE_PIN_KIND = "kaslr_leak_lr_vote"
-SLIDE_PIN_MIN = 0x10000000
-SLIDE_PIN_MAX = 0x70000000
+SLIDE_PIN_MIN = 0x00000000
+SLIDE_PIN_MAX = 0xFFFFC000
 SLIDE_PIN_STEP = 0x4000
 SLIDE_PIN_LOW_BITS = 36
 SLIDE_PIN_LOW_MASK = (1 << SLIDE_PIN_LOW_BITS) - 1
+
+
+def validate_va_layout(ident: str, vl: dict, lman: dict, errs: list[str]) -> None:
+    if not isinstance(vl, dict):
+        errs.append(f"{ident}: va_layout is not an object")
+        return
+    ex = lman.get("extra_db_offsets", {})
+    base = ex.get("static_kernel_base") if isinstance(ex, dict) else None
+    try:
+        exp = ep.va_layout_for_base(base)
+    except Exception as exc:
+        errs.append(f"{ident}: va_layout base invalid: {exc}")
+        return
+    if vl != exp:
+        errs.append(f"{ident}: va_layout does not match static_kernel_base-derived layout")
+    if vl.get("schema") != 1 or vl.get("kind") != "kernel_va_layout":
+        errs.append(f"{ident}: va_layout schema/kind invalid")
+    bits = vl.get("bits")
+    if bits not in (39, 42):
+        errs.append(f"{ident}: va_layout bits invalid: {bits!r}")
+    if isinstance(bits, int) and vl.get("va_mask") != (1 << bits) - 1:
+        errs.append(f"{ident}: va_layout va_mask mismatch")
+    if isinstance(bits, int) and vl.get("sign_extend_mask") != (~((1 << bits) - 1)) & ((1 << 64) - 1):
+        errs.append(f"{ident}: va_layout sign_extend_mask mismatch")
+    if vl.get("top_byte_tag") != (bits == 42):
+        errs.append(f"{ident}: va_layout top_byte_tag mismatch for bits={bits}")
+    if vl.get("preserve_tag") != vl.get("top_byte_tag"):
+        errs.append(f"{ident}: va_layout preserve_tag != top_byte_tag")
+    if vl.get("tag_bits") != 8 or vl.get("tag_mask") != 0xFF00000000000000 or vl.get("tag_shift") != 56:
+        errs.append(f"{ident}: va_layout tag metadata invalid")
+    if vl.get("canonical_top_byte") != 0xFF:
+        errs.append(f"{ident}: va_layout canonical_top_byte != 0xff")
+
+
+def validate_slide_leak(ident: str, sl: dict, lman: dict, errs: list[str]) -> None:
+    if not isinstance(sl, dict):
+        errs.append(f"{ident}: slide_leak is not an object")
+        return
+    if sl.get("schema") != 1 or sl.get("kind") != "kaslr_decmpfs_leak":
+        errs.append(f"{ident}: slide_leak schema/kind invalid")
+    version = sl.get("os_version")
+    exp = ep.slide_leak_for_version(version if isinstance(version, str) else "")
+    if sl != exp:
+        errs.append(f"{ident}: slide_leak does not match OS version rule for {version!r}")
+    tr = sl.get("triggers")
+    if not isinstance(tr, dict):
+        errs.append(f"{ident}: slide_leak triggers missing")
+        return
+    for name in ("resourcefork", "lzfse_bvxn"):
+        t = tr.get(name)
+        if not isinstance(t, dict) or not isinstance(t.get("available"), bool) or not isinstance(t.get("params"), dict):
+            errs.append(f"{ident}: slide_leak trigger {name} invalid")
+    preferred = sl.get("preferred")
+    if preferred not in ("lzfse_bvxn", "resourcefork", "none"):
+        errs.append(f"{ident}: slide_leak preferred invalid: {preferred!r}")
+    else:
+        if preferred == "none":
+            if any(isinstance(tr.get(n), dict) and tr[n].get("available") for n in ("resourcefork", "lzfse_bvxn")):
+                errs.append(f"{ident}: slide_leak preferred none but a trigger is available")
+        elif not (isinstance(tr.get(preferred), dict) and tr[preferred].get("available")):
+            errs.append(f"{ident}: slide_leak preferred {preferred} is not available")
 
 
 def validate_slide_pin(ident: str, sp: dict, lman: dict, errs: list[str]) -> None:
@@ -63,6 +124,7 @@ def validate_slide_pin(ident: str, sp: dict, lman: dict, errs: list[str]) -> Non
             errs.append(f"{ident}: slide_pin vote.require_all must be bool")
     ex = lman.get("extra_db_offsets", {})
     base, size = ex.get("static_kernel_base"), ex.get("image_size")
+    band = (lman.get("va_layout") or {}).get("active_band") if isinstance(lman.get("va_layout"), dict) else None
     seen_va, seen_name = set(), set()
     for c in cands:
         if not isinstance(c, dict):
@@ -76,8 +138,14 @@ def validate_slide_pin(ident: str, sp: dict, lman: dict, errs: list[str]) -> Non
             errs.append(f"{ident}: duplicate slide_pin candidate name {name}")
         else:
             seen_name.add(name)
-        if not isinstance(va, int) or not (0xFFFFFE0000000000 <= va <= 0xFFFFFE8000000000 or 0xFFFFFFF000000000 <= va <= 0xFFFFFFFF00000000):
-            errs.append(f"{ident}: slide_pin candidate {name} VA out of range: {va!r}")
+        if band == "wide":
+            va_ok = isinstance(va, int) and 0xFFFFFE0000000000 <= va < 0xFFFFFE8000000000
+        elif band == "classic":
+            va_ok = isinstance(va, int) and 0xFFFFFFF000000000 <= va < 0xFFFFFFFF00000000
+        else:
+            va_ok = isinstance(va, int) and (0xFFFFFE0000000000 <= va < 0xFFFFFE8000000000 or 0xFFFFFFF000000000 <= va < 0xFFFFFFFF00000000)
+        if not va_ok:
+            errs.append(f"{ident}: slide_pin candidate {name} VA out of range for {band or 'kernel'} band: {va!r}")
             continue
         if va in seen_va:
             errs.append(f"{ident}: duplicate slide_pin candidate VA {hex(va)}")
@@ -257,9 +325,14 @@ def main(argv=None):
         lman = envelope.get("profile", {})
         exp_lman, exp_block, fn = ep.build_lara(b)
         for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256",
-                  "slide_pin", "ane_template", "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source"):
+                  "va_layout", "slide_leak", "slide_pin", "ane_template",
+                  "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source"):
             if lman.get(k) != exp_lman.get(k):
                 errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
+        if lman.get("va_layout") is not None:
+            validate_va_layout(ident, lman["va_layout"], lman, errs)
+        if lman.get("slide_leak") is not None:
+            validate_slide_leak(ident, lman["slide_leak"], lman, errs)
         if lman.get("slide_pin") is not None:
             validate_slide_pin(ident, lman["slide_pin"], lman, errs)
         if lman.get("ane_template") is not None:
@@ -297,13 +370,19 @@ def main(argv=None):
                 errs.append(f"{ident}: index.json profile path mismatch")
             if ent.get("slide_pin") != ep.slide_pin_summary(lman.get("slide_pin")):
                 errs.append(f"{ident}: index.json slide_pin summary mismatch")
+            if ent.get("va_layout") != ep.va_layout_summary(lman.get("va_layout")):
+                errs.append(f"{ident}: index.json va_layout summary mismatch")
+            if ent.get("slide_leak") != ep.slide_leak_summary(lman.get("slide_leak")):
+                errs.append(f"{ident}: index.json slide_leak summary mismatch")
             if ent.get("ane_hwx_cpu_subtype") != hwx:
                 errs.append(f"{ident}: index.json ane_hwx_cpu_subtype mismatch")
             if ent.get("ane_template") != ep.ane_template_summary(lman.get("ane_template")):
                 errs.append(f"{ident}: index.json ane_template summary mismatch")
         sp_n = len(lman["slide_pin"]["candidates"]) if isinstance(lman.get("slide_pin"), dict) and isinstance(lman["slide_pin"].get("candidates"), list) else 0
         at_off = (lman.get("ane_template") or {}).get("store", {}).get("offset") if isinstance(lman.get("ane_template"), dict) else None
-        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} hwx_subtype={hwx} slide_pin={sp_n} ane_store={hex(at_off) if isinstance(at_off,int) else 'none'} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
+        vl_bits = (lman.get("va_layout") or {}).get("bits") if isinstance(lman.get("va_layout"), dict) else None
+        leak_pref = (lman.get("slide_leak") or {}).get("preferred") if isinstance(lman.get("slide_leak"), dict) else None
+        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} hwx_subtype={hwx} va_bits={vl_bits} leak={leak_pref} slide_pin={sp_n} ane_store={hex(at_off) if isinstance(at_off,int) else 'none'} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
     for req in ("lara/offsets_generated.m", "lara/offsets_generated.h", "lara/offsets_all.json"):
         if not (pdir / req).is_file():
             errs.append(f"missing generated lara file {req}")

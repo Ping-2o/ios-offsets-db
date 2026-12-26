@@ -89,7 +89,10 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
 - `profiles/lara/<id>.json` + `offsets_<id>.m` + `offsets_generated.m`/`.h` +
   `offsets_all.json` — lara `off_*` values for all 68 mapped vars (fd/vnode/
   namecache included), plus `carrier_offsets`, extra DB offsets,
-  `ane_hwx_cpu_subtype`, `slide_pin`, and `ane_template`;
+  `ane_hwx_cpu_subtype`, `va_layout` (39/42-bit VA mask, sign-extension and
+  wide-VA top-byte tag semantics), `slide_leak` (per-OS decmpfs leak trigger
+  availability/params), `slide_pin` (full 4 GiB KASLR window `0..0xffffc000`,
+  low36 candidate vote), and `ane_template`;
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
   (all 5 current builds) and fails closed otherwise. Replaces the hardcoded
   27.0 block: call the generated function instead of editing offsets by hand.
@@ -188,7 +191,15 @@ meta(key, value);
 ```
 
 - `slide_pin.data` is the per-build KASLR slide-leak candidate JSON (schema 1,
-  kind `kaslr_leak_lr_vote`).
+  kind `kaslr_leak_lr_vote`; slide window `0..0xffffc000` step `0x4000`,
+  `low_bits=36`, `low_mask=0xfffffffff`; 4 ANE sel0 LR candidates, or 2 on
+  24C69; `vote` = 12 hits / min_distinct / ratio 2 / require_all). Exported as
+  `profile.slide_pin`; `profile.slide_leak` records the per-OS decmpfs trigger
+  (ResourceFork CVE-2026-132412 live before 27.2; truncated-LZFSE `bvxn` leak
+  live through 27.2.1 and fixed in 27.3; 27.3 has no leak and needs a
+  cached/seeded slide). `profile.va_layout` records 39-bit classic vs 42-bit
+  wide-VA masks and whether top-byte tags are real (`preserve_tag=true` on
+  wide VA, false on classic).
 - `ane_template.data` is the per-build ANE F2 template parameter JSON (schema 1,
   kind `ane_f2_slot_map`: `source`, `store`, `regs`, `slots`, `read`, `benign`,
   `write`, `patch_offsets`), derived from the ANE kext's
