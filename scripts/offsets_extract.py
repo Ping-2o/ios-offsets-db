@@ -1421,10 +1421,13 @@ def probe_type_encodings(k: Kernel) -> tuple[dict[str, Any], list[str]]:
         alias = next((f[1] for f in flds if f[0] == "bits" and f[2] == 8), None)
         flags = next((f[1] for f in flds if f[0] == "bits" and f[2] == 4), None)
         wired = next((f[1] for f in flds if f[0] == "scalar" and f[2] == 2), None)
+        bitfields = next((f[1] for f in flds if f[1] == 0x20 and f[0] in ("struct", "union") and f[2] == 4), None)
         if nxt is not None:
             put("vm_map_entry_lock", lock, "type_encoding:vm_map_entry.lock", "__cstring {vm_map_entry=}")
             put("vm_map_entry_next", nxt, "type_encoding:vm_map_entry.next", "__cstring {vm_map_entry=}")
             put("vm_map_entry_links_next", nxt, "type_encoding:vm_map_entry.links_next", "__cstring {vm_map_entry=}")
+        if bitfields is not None:
+            put("vm_map_entry_bitfields", bitfields, "type_encoding:vm_map_entry.bitfields", "__cstring {vm_map_entry=}")
         if obj is not None:
             put("vm_map_entry_object_or_delta", obj, "type_encoding:vm_map_entry.object", "__cstring {vm_map_entry=}")
         if alias is not None:
@@ -1436,6 +1439,25 @@ def probe_type_encodings(k: Kernel) -> tuple[dict[str, Any], list[str]]:
         put("vm_map_entry_size", ve[1], "type_encoding:vm_map_entry.size", "__cstring {vm_map_entry=}")
     else:
         notes.append("type encoding {vm_map_entry=...} not found")
+
+    task = _parse_encoding(k.blob, b"^{task=")
+    if task:
+        put("task_size", task[1], "type_encoding:task.size", "__cstring ^{task=...}")
+        tf = task[3][0]
+        tmap = next((f[1] for f in tf if f[0] == "ptr" and len(f) > 3 and f[3][2] == "_vm_map"), None)
+        if tmap is not None:
+            put("task_map", tmap, "type_encoding:task.map", "__cstring ^{task=...}")
+        qes = [f[1] for f in tf if f[0] == "struct" and len(f) > 3 and f[3][2] == "queue_entry" and f[1] > 0x40]
+        if qes:
+            put("task_threads_next", min(qes), "type_encoding:task.threads_next", "__cstring ^{task=...}")
+        itk = next((f[1] for f in tf if f[0] == "ptr" and len(f) > 3 and f[3][2] == "ipc_space"), None)
+        if itk is not None:
+            put("task_itk_space", itk, "type_encoding:task.itk_space", "__cstring ^{task=...}")
+        pro = next((f[1] for f in tf if f[0] == "ptr" and len(f) > 3 and f[3][2] == "proc_ro"), None)
+        if pro is not None:
+            put("task_proc_ro", pro, "type_encoding:task.proc_ro", "__cstring ^{task=...}")
+    else:
+        notes.append("type encoding {task=...} not found")
 
     proc = _parse_encoding(k.blob, b"^{proc=")
     if proc:
