@@ -310,6 +310,7 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
             add("proc_p_pid", int(m.group(2), 0), a.address, "pinsertchild_parent_pid_copy")
             break
     # p_proc_ro: ldr x1, [x20, #imm] followed by a proc_ro range/compare using x1
+    # (newer kernels may first tag the pointer with orr xD, x1, #... then cmp xD)
     for idx, ins in enumerate(insns):
         m = re.fullmatch(r"ldr (x\d+), \[x20, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
         if not m:
@@ -318,7 +319,17 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
         imm = int(m.group(2), 0)
         if not (0x10 <= imm <= 0x40):
             continue
-        if any(x.mnemonic == "cmp" and x.op_str.endswith(f", {r}") for x in insns[idx + 1:idx + 8]):
+        window = insns[idx + 1:idx + 9]
+        regs = {r}
+        for x in window:
+            mo = re.fullmatch(r"orr (x\d+), (x\d+), #0x[0-9a-f]+", f"{x.mnemonic} {x.op_str}")
+            if mo and mo.group(2) in regs:
+                regs.add(mo.group(1))
+        if any(
+            x.mnemonic in ("cmp", "ccmp")
+            and any(op.strip() in regs for op in x.op_str.split(","))
+            for x in window
+        ):
             add("proc_p_proc_ro", imm, ins.address, "pinsertchild_proc_ro_compare")
             break
     # p_flag: add xD, x21, #imm ; ... ldclr w?, xD, [xD]
@@ -2003,17 +2014,24 @@ def scan_machine_load_context(k: Kernel) -> tuple[dict[str, Any], list[str]]:
         if nxt.mnemonic == "mov" and nxt.op_str == f"sp, {m.group(1)}":
             out["arm_kernel_saved_state_sp"] = {"value": int(m.group(2), 16), "evidence": hex(ins.address), "probe": "machine_load_context_saved_sp"}
             break
-    # rop_pid / jop_pid: ldr xN,[x0,#imm] followed by ldr xM,[x3,#0x200/0x208]
-    for j, ins in enumerate(insns):
-        m = re.fullmatch(r"ldr (x\d+), \[x0, #0x([0-9a-f]+)\]", f"{ins.mnemonic} {ins.op_str}")
+    # rop_pid / jop_pid: two consecutive key slots, each loaded as
+    # ldr xN,[x0,#imm] immediately followed by ldr xM,[x3,#saved]. The
+    # absolute saved-slot offsets differ by device (0x200/0x208 on older
+    # layouts, 0x208/0x210 on newer A19 layouts), but both fields advance by 8.
+    key_pairs = []
+    for j in range(len(insns) - 1):
+        m = re.fullmatch(r"ldr (x\d+), \[x0, #0x([0-9a-f]+)\]", f"{insns[j].mnemonic} {insns[j].op_str}")
         if not m:
             continue
-        window = insns[j + 1:j + 4]
-        for x in window:
-            if x.mnemonic == "ldr" and x.op_str.startswith("x") and "[x3, #0x200]" in x.op_str:
-                out["thread_machine_rop_pid"] = {"value": int(m.group(2), 16), "evidence": hex(ins.address), "probe": "machine_load_context_rop_pid"}
-            if x.mnemonic == "ldr" and x.op_str.startswith("x") and "[x3, #0x208]" in x.op_str:
-                out["thread_machine_jop_pid"] = {"value": int(m.group(2), 16), "evidence": hex(ins.address), "probe": "machine_load_context_jop_pid"}
+        nxt = insns[j + 1]
+        m2 = re.fullmatch(r"ldr (x\d+), \[x3, #0x([0-9a-f]+)\]", f"{nxt.mnemonic} {nxt.op_str}")
+        if m2:
+            key_pairs.append((int(m.group(2), 16), int(m2.group(2), 16), insns[j].address))
+    for (imm1, saved1, addr1), (imm2, saved2, addr2) in zip(key_pairs, key_pairs[1:]):
+        if imm2 == imm1 + 8 and saved2 == saved1 + 8:
+            out["thread_machine_rop_pid"] = {"value": imm1, "evidence": hex(addr1), "probe": "machine_load_context_rop_pid"}
+            out["thread_machine_jop_pid"] = {"value": imm2, "evidence": hex(addr2), "probe": "machine_load_context_jop_pid"}
+            break
     for name in ("thread_id", "thread_cthread_self", "thread_machine_kstackptr", "arm_kernel_saved_state_sp", "thread_machine_rop_pid", "thread_machine_jop_pid"):
         if name not in out:
             notes.append(f"{name} probe not found in machine_load_context window")
