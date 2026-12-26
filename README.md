@@ -86,22 +86,34 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
 - `profiles/terminus/target_profile_generated.m` + `entries/<id>.c` —
   `KRWTargetProfile` C initializers for `kProfiles[]` (all 43 struct fields,
   capabilities decoded from the DB mask/names). Includes `iphone17,5-24A435`.
-- `profiles/lara/<id>.json` + `offsets_<id>.m` + `offsets_generated.m` —
-  lara `off_*` values for all 49 fields of the 27.0 `offsets.m` block, plus
-  extra DB offsets; `lara_apply_generated_offsets(machine, build)` dispatches
-  only complete profiles and fails closed otherwise. Replaces the hardcoded
+- `profiles/lara/<id>.json` + `offsets_<id>.m` + `offsets_generated.m`/`.h` +
+  `offsets_all.json` — lara `off_*` values for all 68 mapped vars (fd/vnode/
+  namecache included), plus `carrier_offsets` and extra DB offsets;
+  `lara_apply_generated_offsets(machine, build)` dispatches every complete build
+  (all 5 current builds) and fails closed otherwise. Replaces the hardcoded
   27.0 block: call the generated function instead of editing offsets by hand.
 - `profiles/index.json` — manifest with per-build lara completeness/missing.
 
-24A435 has documented baseline-reference fields (`baseline/known_24A435.json`
-`reference_offsets`, merged by `ingest.py` with provenance
-`baseline:iPhone17,5-24A435`) for fields not yet auto-probed (vm_map header/
-entry lock/next, machine upcb/contextdata, proc p_name/p_ucred/ucred label,
-vm named entry, vnode parent/data, fd_cdir/fg_flag, socket targets/PTOV/pmap
-roots). Its generated lara profile is complete 68/68; other builds cover 51/68
-and report the 17 missing fields fail-closed until probes/evidence are added.
-`validate_profiles.py` checks Terminus JSON/C fields against the DB, lara values
-against the DB, and 24A435 against the 27.0 lara reference map.
+All 68 lara fields are now derived for every build by probes or anchored layout
+derivations (provenance `probe`/`layout:...`); `validate_profiles.py` fails if any
+build's lara profile is incomplete or missing from dispatch. Only 9 kernel data
+globals that are not struct offsets (`socket_pid_hash_descriptor`,
+`socket_aperture_*`, `socket_debug`, `ptov_*`, `pmap_root_tte/ttep`) remain
+24A435 baseline-reference values (`baseline:iPhone17,5-24A435`).
+
+### lara drop-in package (`scripts/package_lara.py`, CI `lara` job)
+
+The `lara` job (after merge) downloads the merged DB bundle and runs
+`scripts/package_lara.py --device D --build B` (inputs `lara_device`/`lara_build`,
+default `iPhone17,5`/`24A435`). It fails closed for unknown or incomplete builds,
+generates `dist/lara/` with `offsets_generated.m`/`.h`, `offsets_all.json`,
+per-target `offsets_<id>.m` + `lara_offsets_<id>.json`, then compiles the drop-in
+with `cc -Wall -Wextra -Werror` against a stub `offsets.h` and runs a dispatch
+test (target applies expected values; unknown machine/build returns -1). The
+directory is uploaded as `lara-dropin-<device>-<build>-<run_id>`.
+
+Local: `python3 scripts/package_lara.py --db data/offsets.db --out-dir dist/lara
+--device iPhone17,5 --build 24A435`.
 
 Concurrency group `offsets-db-<ref>` serializes DB commits. Jobs are
 `fail-fast: false`; any failed target fails its batch job and blocks the merge.

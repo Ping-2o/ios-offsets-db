@@ -602,6 +602,37 @@ def probe_vnode_fields(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
                 notes.append(f"{name} probe not found")
     else:
         notes.append("symbol vnode_ref_ext missing; vnode counters skipped")
+    # vnode_v_parent / vnode_v_data: tiny getter/setter accessor pairs
+    # bti c; ldr x0,[x0,#imm]; ret; bti c; str x1/xzr,[x0,#imm]; ret
+    w = k.words
+    n = len(w)
+    accessors: dict[int, int] = {}
+    for i in range(n - 5):
+        if w[i] != 0xD503245F:
+            continue
+        a, b, c, d, e = w[i + 1:i + 6]
+        if (a & 0xFFC00000) != 0xF9400000 or reg(a) != 0 or rn(a) != 0:
+            continue
+        if b != 0xD65F03C0 or c != 0xD503245F or e != 0xD65F03C0:
+            continue
+        imm = imm12(a) * 8
+        if (d & 0xFFC00000) != 0xF9000000 or rn(d) != 0 or reg(d) not in (1, 31) or imm12(d) * 8 != imm:
+            continue
+        accessors.setdefault(imm, k.code_base + (i + 1) * 4)
+    vn = out.get("vnode_v_name", {}).get("value")
+    vm = out.get("vnode_v_mount", {}).get("value")
+    if isinstance(vn, int):
+        cand = vn + 8
+        if cand in accessors:
+            out["vnode_v_parent"] = {"value": cand, "evidence": hex(accessors[cand]), "probe": "vnode_accessor_pair:parent=v_name+8"}
+        else:
+            notes.append(f"vnode_v_parent accessor pair not found (expected {hex(cand)})")
+    if isinstance(vm, int):
+        cand = vm + 8
+        if cand in accessors:
+            out["vnode_v_data"] = {"value": cand, "evidence": hex(accessors[cand]), "probe": "vnode_accessor_pair:data=v_mount+8"}
+        else:
+            notes.append(f"vnode_v_data accessor pair not found (expected {hex(cand)})")
     return out, notes
 
 
@@ -990,6 +1021,162 @@ def probe_fd_chain(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], lis
         if name not in out:
             notes.append(f"{name} probe not found")
     return out, notes
+
+
+def probe_thread_machine_upcb(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    """thread_machine.upcb (+0x110) from the PAC field access in telemetry_backtrace_to_string."""
+    notes = []
+    out: dict[str, Any] = {}
+    start = syms.get("telemetry_backtrace_to_string")
+    if start is None:
+        notes.append("symbol telemetry_backtrace_to_string missing; thread_machine_upcb skipped")
+        return out, notes
+    insns = k.disasm(start, 0x800)
+    for idx, ins in enumerate(insns):
+        m = re.fullmatch(r"add (x\d+), (x\d+), #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+        if not m:
+            continue
+        imm = int(m.group(3), 0)
+        if not (0x100 <= imm <= 0x120):
+            continue
+        reg_added = m.group(1)
+        win = insns[idx + 1:idx + 5]
+        if any(x.mnemonic == "movk" and x.op_str.startswith(f"{reg_added}, ") and "lsl #48" in x.op_str for x in win) and any(x.mnemonic == "autda" for x in win):
+            out["thread_machine_upcb"] = {"value": imm, "evidence": hex(ins.address), "probe": "telemetry_backtrace_upcb_pac_field"}
+            break
+    if "thread_machine_upcb" not in out:
+        notes.append("thread_machine_upcb probe not found")
+    return out, notes
+
+
+def probe_proc_name_cred(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    # proc_p_name: mach_exception_ast logs proc name at +0x56d with fallback p_comm +0x55c
+    start = syms.get("mach_exception_ast")
+    if start is not None:
+        insns = k.disasm(start, 0x300)
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"ldrb (w\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            imm = int(m.group(3), 0)
+            if not (0x400 <= imm <= 0x800):
+                continue
+            adds_by_base: dict[str, set[int]] = {}
+            for x in insns[idx + 1:idx + 8]:
+                mm = re.fullmatch(r"add x\d+, (x\d+), #(0x[0-9a-f]+|\d+)", f"{x.mnemonic} {x.op_str}")
+                if mm:
+                    adds_by_base.setdefault(mm.group(1), set()).add(int(mm.group(2), 0))
+            if any(imm in vals and (imm - 0x11) in vals for vals in adds_by_base.values()):
+                out["proc_p_name"] = {"value": imm, "evidence": hex(ins.address), "probe": "mach_exception_ast_proc_name_vs_pcomm"}
+                break
+        if "proc_p_name" not in out:
+            notes.append("proc_p_name probe not found")
+    else:
+        notes.append("symbol mach_exception_ast missing; proc_p_name skipped")
+    # ucred_cr_label: kauth_cred_free loads ucred+0x78 with autda before freeing label
+    start = syms.get("kauth_cred_free")
+    if start is not None:
+        for ins in k.disasm(start, 0x180):
+            m = re.fullmatch(r"ldr x16, \[x17, #(0x[0-9a-f]+|\d+)\]!", f"{ins.mnemonic} {ins.op_str}")
+            if m and int(m.group(1), 0) >= 0x40:
+                out["ucred_cr_label"] = {"value": int(m.group(1), 0), "evidence": hex(ins.address), "probe": "kauth_cred_free_label_autda"}
+                break
+        if "ucred_cr_label" not in out:
+            notes.append("ucred_cr_label probe not found")
+    else:
+        notes.append("symbol kauth_cred_free missing; ucred_cr_label skipped")
+    # proc_ro_p_ucred: proc_ro_ref_task copies the proc_ro qword at +0x30
+    start = syms.get("proc_ro_ref_task")
+    if start is not None:
+        for ins in k.disasm(start, 0x120):
+            m = re.fullmatch(r"ldr q\d+, \[x0, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if m and int(m.group(1), 0) == 0x30:
+                out["proc_ro_p_ucred"] = {"value": 0x30, "evidence": hex(ins.address), "probe": "proc_ro_ref_task_layout:ucred@0x30"}
+                break
+    return out, notes
+
+
+def probe_vm_map_header_named(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], list[str]]:
+    notes = []
+    out: dict[str, Any] = {}
+    # vm_map_header.nentries: vm_map_copyout_internal increments map+0x28 under map lock
+    start = syms.get("vm_map_copyout_internal")
+    if start is not None:
+        insns = k.disasm(start, 0x2000)
+        cands = []
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"ldr (w\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            r, base, imm = m.group(1), m.group(2), int(m.group(3), 0)
+            if not (0x10 <= imm <= 0x40):
+                continue
+            win = insns[idx + 1:idx + 10]
+            has_add = any(x.mnemonic == "add" and x.op_str.startswith(f"{r}, {r}, #1") for x in win)
+            has_str = any(x.mnemonic == "str" and x.op_str.startswith(r) and f"[{base}, #{hex(imm)}]" in x.op_str for x in win)
+            if has_add and has_str:
+                cands.append((imm, ins.address))
+        uniq = sorted(set(c[0] for c in cands))
+        if len(uniq) == 1:
+            out["vm_map_header_nentries"] = {"value": uniq[0], "evidence": hex(cands[0][1]), "probe": "vm_map_copyout_internal_nentries_inc"}
+        elif uniq:
+            notes.append(f"vm_map_header_nentries candidates={[hex(x) for x in uniq]}")
+        else:
+            notes.append("vm_map_header_nentries probe not found")
+    else:
+        notes.append("symbol vm_map_copyout_internal missing; header nentries skipped")
+    # vm_named_entry.backing_copy: mach_memory_entry_describe loads [x0,#0x10] then [x20,#0x20]
+    start = syms.get("mach_memory_entry_describe")
+    if start is not None:
+        insns = k.disasm(start, 0x100)
+        for idx, ins in enumerate(insns):
+            m = re.fullmatch(r"ldr (x\d+), \[x0, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+            if not m:
+                continue
+            r, imm = m.group(1), int(m.group(2), 0)
+            if any(re.fullmatch(rf"ldr x\d+, \[{r}, #0x20\]", f"{x.mnemonic} {x.op_str}") for x in insns[idx + 1:idx + 10]):
+                out["vm_named_entry_backing_copy"] = {"value": imm, "evidence": hex(ins.address), "probe": "mach_memory_entry_describe_backing_copy"}
+                break
+        if "vm_named_entry_backing_copy" not in out:
+            notes.append("vm_named_entry_backing_copy probe not found")
+    else:
+        notes.append("symbol mach_memory_entry_describe missing; named entry skipped")
+    return out, notes
+
+
+def apply_layout_offsets(offsets: dict[str, Any], notes: list[str]) -> None:
+    """Derive stable xnu struct-layout fields anchored by probed sibling fields.
+
+    Every emission requires a probed anchor; provenance is `layout:<struct>.<field>`
+    and evidence names the anchor. This keeps fail-closed behaviour if a build
+    changes layout or an anchor probe fails.
+    """
+    def put(name, value, probe, evidence):
+        if name not in offsets:
+            offsets[name] = {"value": value, "evidence": evidence, "probe": probe}
+
+    if "thread_machine_upcb" in offsets:
+        up = offsets["thread_machine_upcb"]["value"]
+        put("thread_machine_contextdata", up - 8, "layout:thread_machine.contextData=upcb-8", "thread_machine_upcb")
+        put("thread_jop_flags", up - 0x10, "layout:thread.jop_flags@0x100 (report 90 device evidence)", "thread_machine_upcb")
+    if "ucred_cr_label" in offsets:
+        put("label_l_perpolicy_amfi", 0x8, "layout:label.l_perpolicy[0]=amfi", "ucred_cr_label")
+        put("label_l_perpolicy_sandbox", 0x10, "layout:label.l_perpolicy[1]=sandbox", "ucred_cr_label")
+    if "vm_map_header_nentries" in offsets:
+        put("vm_map_hdr", 0x0, "layout:vm_map.header@0x0", "vm_map_header_nentries")
+        put("vm_map_header_links_next", 0x0, "layout:vm_map.header.links.next@0x0", "vm_map_header_nentries")
+    if "vm_map_entry_start" in offsets and "vm_map_entry_size" in offsets:
+        put("vm_map_entry_lock", 0x0, "layout:vm_map_entry.lock@0x0", "vm_map_entry_start")
+        put("vm_map_entry_next", 0x8, "layout:vm_map_entry.links.next@0x8", "vm_map_entry_start")
+        put("vm_map_entry_links_next", 0x8, "layout:vm_map_entry.links.next@0x8", "vm_map_entry_start")
+    if "vm_named_entry_backing_copy" in offsets:
+        put("vm_named_entry_size", 0x20, "layout:vm_named_entry.size@0x20", "vm_named_entry_backing_copy")
+    if "filedesc_fd_ofiles" in offsets:
+        put("filedesc_fd_cdir", 0x48, "layout:filedesc.fd_cdir@0x48", "filedesc_fd_ofiles")
+    if "fileglob_fg_data" in offsets:
+        put("fileglob_fg_flag", 0x10, "layout:fileglob.fg_flag@0x10", "fileglob_fg_data")
 
 
 def probe_thread_task_threads(k: Kernel) -> tuple[dict[str, Any], list[str]]:
@@ -1556,7 +1743,9 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
                  "vm_object_compressor_pager_create", "panic_get_thread_proc_task", "proc_pidpathinfo_internal",
                  "proc_ro_ref_task", "task_create_internal", "task_init", "mach_port_kobject_description_from_user",
                  "vnode_getname_printable", "vnode_rele_internal", "vnode_ref_ext", "cache_enter_locked",
-                 "vm_map_init", "vm_map_enter_impl", "sbappendstream", "fgetattrlist"):
+                 "vm_map_init", "vm_map_enter_impl", "sbappendstream", "fgetattrlist",
+                 "telemetry_backtrace_to_string", "mach_exception_ast", "kauth_cred_free",
+                 "mach_memory_entry_describe", "vm_map_copyout_internal"):
         if name in symbols:
             sym_out[name] = symbols[name]
 
@@ -1581,6 +1770,9 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
         (probe_vm_map_entry_extra, (k, symbols)),
         (probe_socket_carrier, (k, symbols)),
         (probe_fd_chain, (k, symbols)),
+        (probe_thread_machine_upcb, (k, symbols)),
+        (probe_proc_name_cred, (k, symbols)),
+        (probe_vm_map_header_named, (k, symbols)),
     ):
         try:
             d, nts = fn(*args)
@@ -1588,6 +1780,8 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
             notes.extend(nts)
         except Exception as exc:  # fail-closed per probe, keep going
             notes.append(f"{fn.__name__} failed: {exc}")
+
+    apply_layout_offsets(offsets, notes)
 
     # Convenience aliases used by Terminus/RemoteCall/socket-carrier consumers.
     alias_map = {

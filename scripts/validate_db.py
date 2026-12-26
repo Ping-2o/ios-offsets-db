@@ -15,6 +15,20 @@ REQUIRED_OFFSETS = [
     ("kernel", "host_vm_info64_data_base"),
     ("ane", "read_post_object_link_offset"), ("ane", "read_sink_low_plane"),
     ("ane", "write_low_plane"),
+    # RemoteCall / socket-carrier / lara-completeness critical fields
+    ("vm", "vm_map_entry_size"), ("vm", "vm_map_entry_start"), ("vm", "vm_map_entry_end"),
+    ("vm", "vm_map_entry_object_or_delta"), ("vm", "vm_map_entry_alias"),
+    ("vm", "vm_map_entry_flags"), ("vm", "vm_map_entry_bitfields"),
+    ("vm", "vm_map_header_nentries"), ("vm", "vm_map_hdr"),
+    ("vm", "vm_object_vo_un1_vou_size"), ("vm", "vm_object_ref_count"),
+    ("proc", "proc_p_name"), ("proc", "proc_p_fd"), ("proc", "filedesc_fd_ofiles"),
+    ("proc", "fileproc_fp_glob"), ("proc", "fileglob_fg_data"),
+    ("proc", "ucred_cr_label"), ("proc", "proc_ro_p_ucred"),
+    ("thread", "thread_machine_upcb"), ("thread", "thread_machine_contextdata"),
+    ("vnode", "vnode_v_parent"), ("vnode", "vnode_v_data"),
+    ("carrier", "socket_so_rcv"), ("carrier", "socket_sb_mbtail"),
+    ("carrier", "socket_sb_flags"), ("carrier", "mbuf_m_len"),
+    ("carrier", "mbuf_m_ext_refflags"),
 ]
 
 

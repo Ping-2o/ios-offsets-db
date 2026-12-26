@@ -252,6 +252,54 @@
     "sizeof_ipc_entry": "0x18"
   },
   "reference_offsets": {
+    "socket_pid_hash_descriptor": {
+      "category": "carrier",
+      "value": "0xfffffff00b840308",
+      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
+    },
+    "socket_aperture_count_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf8",
+      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV count ptr"
+    },
+    "socket_aperture_table_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83c00",
+      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV table"
+    },
+    "socket_debug": {
+      "category": "carrier",
+      "value": "0xfffffff00b79c0b8",
+      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
+    },
+    "ptov_enabled": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf0",
+      "source": "slopius/90_optimization.md \u00a71 (PTOV table enabled)"
+    },
+    "ptov_count_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf8",
+      "source": "slopius/90_optimization.md \u00a71"
+    },
+    "ptov_table_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83c00",
+      "source": "slopius/90_optimization.md \u00a71"
+    },
+    "pmap_root_tte": {
+      "category": "pmap",
+      "value": "0x0",
+      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x00 root tte VA)"
+    },
+    "pmap_root_ttep": {
+      "category": "pmap",
+      "value": "0x8",
+      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x08 root ttep PA)"
+    }
+  },
+  "reference_offsets_policy": "Only kernel data globals that are not struct offsets remain baseline-reference values for 24A435 (socket targets/PTOV/pmap roots). All 68 lara fields are now derived by probes or anchored layout derivations (provenance probe/layout:...).",
+  "reference_offsets_legacy_fallback": {
     "thread_machine_contextdata": {
       "category": "thread",
       "value": "0x108",
@@ -341,51 +389,6 @@
       "category": "proc",
       "value": "0x10",
       "source": "slopius/60_lara_blockers_static.md (fileglob fg_flag +0x10)"
-    },
-    "socket_pid_hash_descriptor": {
-      "category": "carrier",
-      "value": "0xfffffff00b840308",
-      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
-    },
-    "socket_aperture_count_pointer": {
-      "category": "carrier",
-      "value": "0xfffffff007e83bf8",
-      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV count ptr"
-    },
-    "socket_aperture_table_pointer": {
-      "category": "carrier",
-      "value": "0xfffffff007e83c00",
-      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV table"
-    },
-    "socket_debug": {
-      "category": "carrier",
-      "value": "0xfffffff00b79c0b8",
-      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
-    },
-    "ptov_enabled": {
-      "category": "carrier",
-      "value": "0xfffffff007e83bf0",
-      "source": "slopius/90_optimization.md \u00a71 (PTOV table enabled)"
-    },
-    "ptov_count_pointer": {
-      "category": "carrier",
-      "value": "0xfffffff007e83bf8",
-      "source": "slopius/90_optimization.md \u00a71"
-    },
-    "ptov_table_pointer": {
-      "category": "carrier",
-      "value": "0xfffffff007e83c00",
-      "source": "slopius/90_optimization.md \u00a71"
-    },
-    "pmap_root_tte": {
-      "category": "pmap",
-      "value": "0x0",
-      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x00 root tte VA)"
-    },
-    "pmap_root_ttep": {
-      "category": "pmap",
-      "value": "0x8",
-      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x08 root ttep PA)"
     },
     "thread_jop_flags": {
       "category": "thread",

@@ -75,10 +75,17 @@ def main(argv=None):
         cpath = pdir / "lara" / f"offsets_{ident.replace(',', '_')}.m"
         if not cpath.is_file() or exp_block not in cpath.read_text():
             errs.append(f"{ident}: lara C block mismatch")
+        if lman["missing"]:
+            errs.append(f"{ident}: lara profile incomplete, missing {lman['missing']}")
         if fn:
             if f"apply_offsets_{ep.c_ident(dev, bld)}" not in (pdir / "lara" / "offsets_generated.m").read_text():
                 errs.append(f"{ident}: lara dispatch missing complete build")
+        else:
+            errs.append(f"{ident}: lara profile incomplete (no dispatch function)")
         checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])}")
+    for req in ("lara/offsets_generated.m", "lara/offsets_generated.h", "lara/offsets_all.json"):
+        if not (pdir / req).is_file():
+            errs.append(f"missing generated lara file {req}")
 
     # Baseline cross-check for 24A435 lara profile
     base_path = Path(args.baseline)

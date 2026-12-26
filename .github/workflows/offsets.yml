@@ -91,6 +91,16 @@ on:
         required: false
         default: ''
         type: string
+      lara_device:
+        description: 'Target device for lara drop-in package/artifact'
+        required: false
+        default: 'iPhone17,5'
+        type: string
+      lara_build:
+        description: 'Target build for lara drop-in package/artifact'
+        required: false
+        default: '24A435'
+        type: string
   # Optional nightly sweep. Disabled unless repository variable OFFSETS_NIGHTLY=true.
   # Configure with repo variables OFFSETS_DEVICES / OFFSETS_BUILDS / OFFSETS_VERSION_RANGE /
   # OFFSETS_LATEST / OFFSETS_BATCH_SIZE / OFFSETS_MAX_PARALLEL / OFFSETS_OF2_ARGS.
@@ -118,6 +128,8 @@ env:
   IN_SYMBOLICATOR_REF: ${{ github.event.inputs.symbolicator_ref || '72fb30ae623e1c5bdbbd882accb8a58fa12ff66f' }}
   IN_IPSW_TAG: ${{ github.event.inputs.ipsw_tag || '' }}
   IN_OF2_ARGS: ${{ github.event.inputs.of2_args || vars.OFFSETS_OF2_ARGS || '' }}
+  IN_LARA_DEVICE: ${{ github.event.inputs.lara_device || vars.OFFSETS_LARA_DEVICE || 'iPhone17,5' }}
+  IN_LARA_BUILD: ${{ github.event.inputs.lara_build || vars.OFFSETS_LARA_BUILD || '24A435' }}
 
 jobs:
   prepare:
@@ -588,3 +600,50 @@ jobs:
             echo ""
             echo "Generated profiles: $(jq -r '.builds|length' profiles/index.json) build(s), lara dispatch entries: $(jq -r '.lara_dispatch_entries|length' profiles/index.json)"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  lara:
+    needs: [prepare, merge]
+    if: needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download merged DB/profile bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: offsets-db-${{ github.run_id }}
+          path: artifact_db
+
+      - name: Build lara drop-in + compile/dispatch check (fail-closed)
+        env:
+          LARA_DEVICE: ${{ env.IN_LARA_DEVICE }}
+          LARA_BUILD: ${{ env.IN_LARA_BUILD }}
+        run: |
+          set -euo pipefail
+          python3 scripts/package_lara.py \
+            --db artifact_db/data/offsets.db \
+            --out-dir dist/lara \
+            --device "$LARA_DEVICE" \
+            --build "$LARA_BUILD" | tee dist_lara_summary.json
+          cat dist/lara/build_check.log
+          {
+            echo "### lara drop-in package"
+            echo "- target: \`$LARA_DEVICE\` \`$LARA_BUILD\`"
+            echo "- compile/dispatch check: PASS (unknown build returns -1)"
+            echo '```json'
+            cat dist_lara_summary.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload lara drop-in artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lara-dropin-${{ env.IN_LARA_DEVICE }}-${{ env.IN_LARA_BUILD }}-${{ github.run_id }}
+          path: dist/lara
+          retention-days: 30
