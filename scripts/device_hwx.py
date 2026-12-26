@@ -20,6 +20,9 @@ HWX_CPU_SUBTYPE_BY_DEVICE = {
     "iPhone12,3": 3,
     "iPhone12,5": 3,
     "iPhone12,8": 3,
+    # iPad 9th generation (A13, AppleH11ANEInterface): subtype 3
+    "iPad12,1": 3,
+    "iPad12,2": 3,
     # A14: subtype 4
     "iPhone13,1": 4,
     "iPhone13,2": 4,
