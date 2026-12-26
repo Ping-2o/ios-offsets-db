@@ -380,6 +380,7 @@ def ane_template_summary(at) -> dict | None:
         "schema": at.get("schema"),
         "kind": at.get("kind"),
         "store_offset": (at.get("store") or {}).get("offset"),
+        "regs": at.get("regs"),
         "slots": at.get("slots"),
         "read_delta28": (at.get("read") or {}).get("delta28"),
     }

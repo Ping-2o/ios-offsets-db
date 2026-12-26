@@ -2478,15 +2478,35 @@ def _ane_parse_prologue(insns: list[Any]) -> tuple[int, dict[str, int]]:
     return frame, saved
 
 
+def _ane_disasm(k: Kernel, te: Segment, va: int, n: int) -> list[Any]:
+    """Disassemble up to n bytes, skipping words capstone cannot decode.
+
+    Some 27.x ANE images use a pacibsp encoding capstone's decoder rejects;
+    skipping the 4-byte word keeps the rest of the prologue/body readable.
+    """
+    if not (te.vmaddr <= va < te.vmaddr + te.vmsize):
+        return []
+    out: list[Any] = []
+    end = min(va + n, te.vmaddr + te.vmsize)
+    cur = va
+    while cur < end:
+        off = te.fileoff + (cur - te.vmaddr)
+        ins = list(k.md.disasm(k.blob[off:off + 4], cur))
+        if ins:
+            out.append(ins[0])
+        cur += 4
+    return out
+
+
 def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | None:
     """Derive per-build ANE F2 template slot/delta parameters from the ANE kext.
 
-    Finds the ANE_DoProgramCreate success-path pair
-    `str x21,[x20]; str x21,[x28,#store_offset]`, reconstructs the caller
+    Finds the ANE_DoProgramCreate success-path store pair
+    `str xV,[xB1]; str xV,[xB2,#store_offset]`, reconstructs the caller
     frame chain (populateAllIOBinds -> populateBufferBinds -> programLoad ->
-    ANE_CompleteProgramCreate) to compute the F2-B stack-slot indices for
-    x20/x21/x28 and the A-add slots, and reads the sel0 read-path resource/
-    pointer offsets to compute the kread delta28.
+    ANE_CompleteProgramCreate) to compute the F2-B stack-slot indices for the
+    saved base/value registers and the A-add slots, and reads the sel0
+    read-path resource/pointer offsets to compute the kread delta28.
     """
     helper = offsets.get("ane_helper")
     consumer = offsets.get("ane_consumer")
@@ -2495,15 +2515,17 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
         return None
 
     def dis(te: Segment, va: int, n: int) -> list[Any]:
-        if not (te.vmaddr <= va < te.vmaddr + te.vmsize):
-            return []
-        off = te.fileoff + (va - te.vmaddr)
-        return list(k.md.disasm(k.blob[off:off + n], va))
+        return _ane_disasm(k, te, va, n)
 
     def find_func_start(te: Segment, words: list[int], addr: int) -> int | None:
         i = (addr - te.vmaddr) // 4
         for j in range(i - 1, max(0, i - 0x3000 // 4), -1):
-            if words[j] == 0xD503245F and j + 1 < len(words) and words[j + 1] == 0xD503237F:
+            if words[j] != 0xD503245F or j + 1 >= len(words):
+                continue
+            nxt = words[j + 1]
+            if nxt in (0xD503237F, 0xDAC1A7FE):
+                return te.vmaddr + j * 4
+            if j + 2 < len(words) and (words[j + 2] & 0xFFC003FF) == 0xD10003FF:
                 return te.vmaddr + j * 4
         return None
 
@@ -2541,42 +2563,52 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
             continue
         code = k.blob[te.fileoff:te.fileoff + te.filesize]
         words = [struct.unpack_from("<I", code, i)[0] for i in range(0, len(code) - 3, 4)]
-        pair = None
+
+        # Candidate store pairs: str xV,[xB1] ; str xV,[xB2,#imm]
+        # (24A435/24B156 use x20/x28; 24C69 uses x20/x26.)
+        candidates: list[tuple[int, int, int, int, int]] = []
         for i in range(len(words) - 1):
-            if words[i] == 0xF9000295 and (words[i + 1] & 0xFFC003FF) == 0xF9000395:
-                pair = (te.vmaddr + i * 4, ((words[i + 1] >> 10) & 0xFFF) * 8)
-                break
-        if pair is None:
-            continue
-        store_pc, store_offset = pair
-        do_fs = find_func_start(te, words, store_pc)
-        if do_fs is None:
-            continue
-        comp = None
-        for tgt, count in bl_targets(te, words, do_fs, store_pc + 0x20).items():
-            if count < 2 or not (te.vmaddr <= tgt < te.vmaddr + te.vmsize):
+            a, b = words[i], words[i + 1]
+            if (a & 0xFFC00000) != 0xF9000000 or (b & 0xFFC00000) != 0xF9000000:
                 continue
-            fr, saved = _ane_parse_prologue(dis(te, tgt, 0x40))
-            if "x20" in saved and "x21" in saved and fr == 0xE0:
-                comp = (tgt, fr, saved)
-                break
-        if comp is None:
-            continue
-        comp_sites = callers_of(te, words, consumer)
-        load_fs = None
-        load_fr = load_saved = None
-        for site in comp_sites:
-            fs = find_func_start(te, words, site)
-            if fs is None:
+            rt_a, rt_b = a & 0x1F, b & 0x1F
+            rn_a, rn_b = (a >> 5) & 0x1F, (b >> 5) & 0x1F
+            imm_a, imm_b = ((a >> 10) & 0xFFF) * 8, ((b >> 10) & 0xFFF) * 8
+            if rt_a != rt_b or not (19 <= rt_a <= 28):
                 continue
-            fr, saved = _ane_parse_prologue(dis(te, fs, 0x40))
-            if "x28" in saved:
-                load_fs, load_fr, load_saved = fs, fr, saved
-                break
-        if load_fs is None or load_saved is None:
+            if imm_a != 0 or not (0x800 <= imm_b <= 0x4000):
+                continue
+            if rn_a == 31 or rn_b == 31 or rn_a == rn_b:
+                continue
+            candidates.append((te.vmaddr + i * 4, imm_b, rt_a, rn_a, rn_b))
+        if not candidates:
             continue
-        all_fr, _ = _ane_parse_prologue(dis(te, allbinds, 0x40))
-        buf_fr, _ = _ane_parse_prologue(dis(te, consumer, 0x40))
+
+        # Read-path (sel0) offsets: function ends add x0,x8,x9; ret.
+        read_ins = None
+        for i in range(len(words) - 1):
+            if words[i] == 0x8B090100 and words[i + 1] == 0xD65F03C0:
+                read_ins = dis(te, te.vmaddr + i * 4 - 0x70, 0x80)
+                break
+        res_off = ptr_off = final_off = None
+        if read_ins:
+            for idx, ins in enumerate(read_ins):
+                m = re.fullmatch(r"ldr x9, \[x8, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+                if m and idx + 2 < len(read_ins):
+                    m2 = re.fullmatch(r"ldr x9, \[x9, #(0x[0-9a-f]+|\d+)\]",
+                                      f"{read_ins[idx + 2].mnemonic} {read_ins[idx + 2].op_str}")
+                    if m2:
+                        res_off = int(m.group(1), 0)
+                        ptr_off = int(m2.group(1), 0)
+                        break
+            for ins in read_ins:
+                m = re.fullmatch(r"ldr x8, \[x8, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
+                if m:
+                    final_off = int(m.group(1), 0)
+        if res_off is None or ptr_off is None:
+            continue
+
+        # Bind-descriptor stack bases: helper receives x2 = allbinds.sp + off.
         x2_offs = []
         for site in callers_of(te, words, helper):
             for ins in dis(te, site - 0x30, 0x30):
@@ -2601,88 +2633,102 @@ def probe_ane_template(k: Kernel, offsets: dict[str, int]) -> dict[str, Any] | N
                 break
         if a_e is None or b_e is None:
             continue
-        read_ins = None
-        for i in range(len(words) - 1):
-            if words[i] == 0x8B090100 and words[i + 1] == 0xD65F03C0:
-                read_ins = dis(te, te.vmaddr + i * 4 - 0x70, 0x80)
-                break
-        res_off = ptr_off = final_off = None
-        if read_ins:
-            for idx, ins in enumerate(read_ins):
-                m = re.fullmatch(r"ldr x9, \[x8, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
-                if m and idx + 2 < len(read_ins):
-                    m2 = re.fullmatch(r"ldr x9, \[x9, #(0x[0-9a-f]+|\d+)\]", f"{read_ins[idx + 2].mnemonic} {read_ins[idx + 2].op_str}")
-                    if m2:
-                        res_off = int(m.group(1), 0)
-                        ptr_off = int(m2.group(1), 0)
-                        break
-            for ins in read_ins:
-                m = re.fullmatch(r"ldr x8, \[x8, #(0x[0-9a-f]+|\d+)\]", f"{ins.mnemonic} {ins.op_str}")
-                if m:
-                    final_off = int(m.group(1), 0)
-        if res_off is None or ptr_off is None:
-            continue
-        s_load = all_fr + buf_fr
-        s_comp = s_load + load_fr
         b_base = x2_off + b_e
         a_base = x2_off + a_e
-        rel = {
-            "x28_lo": s_load + load_saved["x28"],
-            "x20_lo": s_comp + comp[2]["x20"],
-            "x21_lo": s_comp + comp[2]["x21"],
-        }
-        if any((v - b_base) % 4 for v in rel.values()):
-            continue
-        slots = {
-            "x20_lo": (rel["x20_lo"] - b_base) // 4,
-            "x20_hi": (rel["x20_lo"] - b_base) // 4 + 1,
-            "x21_lo": (rel["x21_lo"] - b_base) // 4,
-            "x21_hi": (rel["x21_lo"] - b_base) // 4 + 1,
-            "x28_lo": (rel["x28_lo"] - b_base) // 4,
-            "x28_hi": (rel["x28_lo"] - b_base) // 4 + 1,
-            "x20_add": (rel["x20_lo"] - a_base) // 4,
-            "x28_add": (rel["x28_lo"] - a_base) // 4,
-        }
-        delta28 = (res_off - store_offset) & 0xFFFFFFFF
-        return {
-            "schema": ANE_TEMPLATE_SCHEMA,
-            "kind": ANE_TEMPLATE_KIND,
-            "source": {
-                "bundle_id": name,
-                "text_exec_vmaddr": te.vmaddr,
-                "text_exec_size": te.vmsize,
-                "do_program_create": do_fs,
-                "complete_program_create": comp[0],
-                "program_load": load_fs,
-            },
-            "store": {
-                "pc1": store_pc,
-                "pc2": store_pc + 4,
-                "offset": store_offset,
-            },
-            "slots": slots,
-            "read": {
-                "resource_offset": res_off,
-                "pointer_offset": ptr_off,
-                "final_offset": final_off,
-                "v_sub": ptr_off,
-                "delta20": 0x08,
-                "delta28": delta28,
-            },
-            "benign": {
-                "v64_low": 1,
-                "v64_high": 1,
-                "delta20": 0xB0,
-                "delta28": 8,
-            },
-            "write": {
-                "delta28": 0x18,
-                "delta20": 0,
-            },
-            "patch_offsets": ANE_TEMPLATE_PATCH_OFFSETS,
-        }
-    return None
+        all_fr, _ = _ane_parse_prologue(dis(te, allbinds, 0x40))
+        buf_fr, _ = _ane_parse_prologue(dis(te, consumer, 0x40))
+        s_load = all_fr + buf_fr
 
+        # Candidate ancestors that call the buffer-bind consumer.
+        load_cands = []
+        for site in callers_of(te, words, consumer):
+            fs = find_func_start(te, words, site)
+            if fs is None:
+                continue
+            fr, saved = _ane_parse_prologue(dis(te, fs, 0x40))
+            if saved:
+                load_cands.append((fs, fr, saved))
+        if not load_cands:
+            continue
+
+        for store_pc, store_offset, vreg, b1reg, b2reg in candidates:
+            do_fs = find_func_start(te, words, store_pc)
+            if do_fs is None:
+                continue
+            comp = None
+            for tgt, count in bl_targets(te, words, do_fs, store_pc + 0x20).items():
+                if count < 2 or not (te.vmaddr <= tgt < te.vmaddr + te.vmsize):
+                    continue
+                fr, saved = _ane_parse_prologue(dis(te, tgt, 0x40))
+                if f"x{vreg}" in saved and f"x{b1reg}" in saved and fr == 0xE0:
+                    comp = (tgt, fr, saved)
+                    break
+            if comp is None:
+                continue
+            load = next(((fs, fr, saved) for fs, fr, saved in load_cands if f"x{b2reg}" in saved), None)
+            if load is None:
+                continue
+            load_fs, load_fr, load_saved = load
+            s_comp = s_load + load_fr
+            rel_v = s_comp + comp[2][f"x{vreg}"]
+            rel_b1 = s_comp + comp[2][f"x{b1reg}"]
+            rel_b2 = s_load + load_saved[f"x{b2reg}"]
+            if any((v - b_base) % 4 for v in (rel_v, rel_b1, rel_b2)):
+                continue
+            slots = {
+                "x20_lo": (rel_b1 - b_base) // 4,
+                "x20_hi": (rel_b1 - b_base) // 4 + 1,
+                "x21_lo": (rel_v - b_base) // 4,
+                "x21_hi": (rel_v - b_base) // 4 + 1,
+                "x28_lo": (rel_b2 - b_base) // 4,
+                "x28_hi": (rel_b2 - b_base) // 4 + 1,
+                "x20_add": (rel_b1 - a_base) // 4,
+                "x28_add": (rel_b2 - a_base) // 4,
+            }
+            delta28 = (res_off - store_offset) & 0xFFFFFFFF
+            return {
+                "schema": ANE_TEMPLATE_SCHEMA,
+                "kind": ANE_TEMPLATE_KIND,
+                "source": {
+                    "bundle_id": name,
+                    "text_exec_vmaddr": te.vmaddr,
+                    "text_exec_size": te.vmsize,
+                    "do_program_create": do_fs,
+                    "complete_program_create": comp[0],
+                    "program_load": load_fs,
+                },
+                "store": {
+                    "pc1": store_pc,
+                    "pc2": store_pc + 4,
+                    "offset": store_offset,
+                },
+                "regs": {
+                    "value": f"x{vreg}",
+                    "base1": f"x{b1reg}",
+                    "base2": f"x{b2reg}",
+                },
+                "slots": slots,
+                "read": {
+                    "resource_offset": res_off,
+                    "pointer_offset": ptr_off,
+                    "final_offset": final_off,
+                    "v_sub": ptr_off,
+                    "delta20": 0x08,
+                    "delta28": delta28,
+                },
+                "benign": {
+                    "v64_low": 1,
+                    "v64_high": 1,
+                    "delta20": 0xB0,
+                    "delta28": 8,
+                },
+                "write": {
+                    "delta28": 0x18,
+                    "delta20": 0,
+                },
+                "patch_offsets": ANE_TEMPLATE_PATCH_OFFSETS,
+            }
+    return None
 
 def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[dict] | None = None) -> dict[str, Any]:
     k = Kernel(blob)

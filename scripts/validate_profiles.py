@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -135,6 +136,16 @@ def validate_ane_template(ident: str, at: dict, lman: dict, errs: list[str]) -> 
                 errs.append(f"{ident}: ane_template slots.{hi} != {lo}+1")
             if add and slots[add] != slots[lo] + 4:
                 errs.append(f"{ident}: ane_template slots.{add} != {lo}+4")
+    regs = at.get("regs")
+    if regs is not None:
+        if not isinstance(regs, dict):
+            errs.append(f"{ident}: ane_template regs invalid")
+        else:
+            vals = [regs.get(k) for k in ("value", "base1", "base2")]
+            if any(not isinstance(v, str) or not re.fullmatch(r"x(19|2[0-8])", v) for v in vals):
+                errs.append(f"{ident}: ane_template regs fields invalid: {vals!r}")
+            elif len(set(vals)) != 3:
+                errs.append(f"{ident}: ane_template regs not distinct: {vals!r}")
     read = at.get("read")
     if not isinstance(read, dict):
         errs.append(f"{ident}: ane_template read missing")
@@ -147,6 +158,8 @@ def validate_ane_template(ident: str, at: dict, lman: dict, errs: list[str]) -> 
             errs.append(f"{ident}: ane_template read.v_sub != read.pointer_offset")
         if read.get("delta28") != ((read["resource_offset"] - off) & 0xFFFFFFFF):
             errs.append(f"{ident}: ane_template read.delta28 != (resource_offset - store.offset) mod 2^32")
+        if isinstance(read.get("final_offset"), int) and read["final_offset"] != off + 8:
+            errs.append(f"{ident}: ane_template read.final_offset != store.offset+8")
     benign = at.get("benign")
     if not isinstance(benign, dict) or any(not isinstance(benign.get(k), int) for k in ("v64_low", "v64_high", "delta20", "delta28")):
         errs.append(f"{ident}: ane_template benign fields invalid")
