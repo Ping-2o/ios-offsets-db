@@ -12,6 +12,83 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_profiles as ep
 import signing
 
+SLIDE_PIN_SCHEMA = 1
+SLIDE_PIN_KIND = "kaslr_leak_lr_vote"
+SLIDE_PIN_MIN = 0x10000000
+SLIDE_PIN_MAX = 0x70000000
+SLIDE_PIN_STEP = 0x4000
+SLIDE_PIN_LOW_BITS = 36
+SLIDE_PIN_LOW_MASK = (1 << SLIDE_PIN_LOW_BITS) - 1
+
+
+def validate_slide_pin(ident: str, sp: dict, lman: dict, errs: list[str]) -> None:
+    if not isinstance(sp, dict):
+        errs.append(f"{ident}: slide_pin is not an object")
+        return
+    if sp.get("schema") != SLIDE_PIN_SCHEMA:
+        errs.append(f"{ident}: slide_pin schema {sp.get('schema')} != {SLIDE_PIN_SCHEMA}")
+    if sp.get("kind") != SLIDE_PIN_KIND:
+        errs.append(f"{ident}: slide_pin kind {sp.get('kind')!r} != {SLIDE_PIN_KIND!r}")
+    src = sp.get("source")
+    if not isinstance(src, dict) or not isinstance(src.get("bundle_id"), str) or not src["bundle_id"].endswith("ANEInterface"):
+        errs.append(f"{ident}: slide_pin source bundle_id invalid")
+        src = {}
+    if src.get("segment") != "__TEXT_EXEC":
+        errs.append(f"{ident}: slide_pin source segment must be __TEXT_EXEC")
+    te_va, te_size = src.get("vmaddr"), src.get("vmsize")
+    if not isinstance(te_va, int) or not isinstance(te_size, int) or te_va <= 0 or te_size <= 0:
+        errs.append(f"{ident}: slide_pin source vmaddr/vmsize invalid")
+        te_va, te_size = 0, 0
+    slide = sp.get("slide")
+    exp_slide = {"min": SLIDE_PIN_MIN, "max": SLIDE_PIN_MAX, "step": SLIDE_PIN_STEP,
+                 "low_bits": SLIDE_PIN_LOW_BITS, "low_mask": SLIDE_PIN_LOW_MASK}
+    if slide != exp_slide:
+        errs.append(f"{ident}: slide_pin slide range metadata mismatch")
+    cands = sp.get("candidates")
+    if not isinstance(cands, list) or not cands:
+        errs.append(f"{ident}: slide_pin candidates empty/missing")
+        cands = []
+    vote = sp.get("vote")
+    if not isinstance(vote, dict):
+        errs.append(f"{ident}: slide_pin vote metadata missing")
+    else:
+        for k in ("min_hits", "min_distinct", "min_ratio"):
+            if not isinstance(vote.get(k), int) or vote[k] < 1:
+                errs.append(f"{ident}: slide_pin vote.{k} invalid")
+        if isinstance(vote.get("min_distinct"), int) and vote["min_distinct"] > len(cands):
+            errs.append(f"{ident}: slide_pin vote.min_distinct exceeds candidate count")
+        if not isinstance(vote.get("require_all"), bool):
+            errs.append(f"{ident}: slide_pin vote.require_all must be bool")
+    ex = lman.get("extra_db_offsets", {})
+    base, size = ex.get("static_kernel_base"), ex.get("image_size")
+    seen_va, seen_name = set(), set()
+    for c in cands:
+        if not isinstance(c, dict):
+            errs.append(f"{ident}: slide_pin candidate not an object")
+            continue
+        va, low36, off = c.get("va"), c.get("low36"), c.get("offset")
+        name = c.get("name")
+        if not isinstance(name, str) or not name:
+            errs.append(f"{ident}: slide_pin candidate missing name")
+        elif name in seen_name:
+            errs.append(f"{ident}: duplicate slide_pin candidate name {name}")
+        else:
+            seen_name.add(name)
+        if not isinstance(va, int) or not (0xFFFFFE0000000000 <= va <= 0xFFFFFE8000000000 or 0xFFFFFFF000000000 <= va <= 0xFFFFFFFF00000000):
+            errs.append(f"{ident}: slide_pin candidate {name} VA out of range: {va!r}")
+            continue
+        if va in seen_va:
+            errs.append(f"{ident}: duplicate slide_pin candidate VA {hex(va)}")
+        seen_va.add(va)
+        if low36 != (va & SLIDE_PIN_LOW_MASK):
+            errs.append(f"{ident}: slide_pin candidate {name} low36 mismatch")
+        if not isinstance(off, int) or off != va - te_va or not (0 <= off < te_size):
+            errs.append(f"{ident}: slide_pin candidate {name} offset outside {src.get('bundle_id')} __TEXT_EXEC")
+        if isinstance(base, int) and isinstance(size, int) and not (base <= va < base + size):
+            errs.append(f"{ident}: slide_pin candidate {name} outside kernel image")
+        if not isinstance(c.get("pattern"), str) or not c["pattern"]:
+            errs.append(f"{ident}: slide_pin candidate {name} missing pattern provenance")
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -91,9 +168,11 @@ def main(argv=None):
             errs.append(f"{ident}: signed envelope kernel_uuid mismatch")
         lman = envelope.get("profile", {})
         exp_lman, exp_block, fn = ep.build_lara(b)
-        for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256"):
+        for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256", "slide_pin"):
             if lman.get(k) != exp_lman.get(k):
                 errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
+        if lman.get("slide_pin") is not None:
+            validate_slide_pin(ident, lman["slide_pin"], lman, errs)
         cpath = pdir / "lara" / f"offsets_{ident.replace(',', '_')}.m"
         if not cpath.is_file() or exp_block not in cpath.read_text():
             errs.append(f"{ident}: lara C block mismatch")
@@ -113,7 +192,10 @@ def main(argv=None):
                 errs.append(f"{ident}: index.json sha256/signature mismatch with signed profile")
             if ent.get("profile") != f"lara/{ident}.json":
                 errs.append(f"{ident}: index.json profile path mismatch")
-        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
+            if ent.get("slide_pin") != ep.slide_pin_summary(lman.get("slide_pin")):
+                errs.append(f"{ident}: index.json slide_pin summary mismatch")
+        sp_n = len(lman["slide_pin"]["candidates"]) if isinstance(lman.get("slide_pin"), dict) and isinstance(lman["slide_pin"].get("candidates"), list) else 0
+        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} slide_pin={sp_n} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
     for req in ("lara/offsets_generated.m", "lara/offsets_generated.h", "lara/offsets_all.json"):
         if not (pdir / req).is_file():
             errs.append(f"missing generated lara file {req}")

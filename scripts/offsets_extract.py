@@ -2328,6 +2328,91 @@ def scan_vm_object(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any], lis
     return out, notes
 
 
+SLIDE_PIN_SCHEMA = 1
+SLIDE_PIN_KIND = "kaslr_leak_lr_vote"
+SLIDE_PIN_MIN = 0x10000000
+SLIDE_PIN_MAX = 0x70000000
+SLIDE_PIN_STEP = 0x4000
+SLIDE_PIN_LOW_BITS = 36
+SLIDE_PIN_LOW_MASK = (1 << SLIDE_PIN_LOW_BITS) - 1
+
+
+def probe_slide_pin(k: Kernel) -> dict[str, Any] | None:
+    """Derive KASLR slide-pin candidate LRs from the ANE kext sel0 call sites.
+
+    The old 24A435 hardcoded leak LRs were saved return addresses on freed
+    sel0-thread kernel stacks inside AppleH16ANEInterface.__TEXT_EXEC. Match
+    their instruction signatures per build so the signed profile can carry the
+    exact per-build candidate VAs (classic or wide VA) without device hardcodes.
+    """
+    def is_bl(w: int) -> bool:
+        return (w & 0xFC000000) == 0x94000000
+
+    def is_blr_key(w: int) -> bool:
+        return (w & 0xFFFFFC00) in (0xD73F0800, 0xD73F0C00)
+
+    patterns = [
+        ("ane_sel0_lr0", lambda w, i: is_bl(w[i - 1]) and
+         w[i:i + 4] == [0xf9404bf8, 0xf94057e0, 0x3dc02be0, 0x3d801fe0]),
+        ("ane_sel0_lr1", lambda w, i: is_bl(w[i - 1]) and
+         (w[i] & 0x9F00001F) == 0x90000001 and
+         (w[i + 1] & 0xFFC00000) == 0xF9400000 and
+         w[i + 2:i + 6] == [0xf84e8c30, 0xaa1303e0, 0xa9417bfd, 0xa8c24ff4]),
+        ("ane_sel0_lr2", lambda w, i: is_blr_key(w[i - 1]) and
+         w[i:i + 4] == [0x35000140, 0x52800000, 0x71000adf, 0x540000e3]),
+        ("ane_sel0_lr3", lambda w, i: is_bl(w[i - 1]) and
+         w[i:i + 4] == [0x340000c0, 0x910803ff, 0xa9427bfd, 0xa9414ff4]),
+    ]
+    best: dict[str, Any] | None = None
+    for name in sorted(k.images):
+        if not re.fullmatch(r"com\.apple\.driver\.AppleH\d+ANEInterface", name):
+            continue
+        img = k.images[name]
+        te = next((s for s in img.segments if s.name == "__TEXT_EXEC" and s.filesize >= 4), None)
+        if te is None:
+            continue
+        code = k.blob[te.fileoff:te.fileoff + te.filesize]
+        w = [struct.unpack_from("<I", code, off)[0] for off in range(0, len(code) - 3, 4)]
+        cands: list[dict[str, Any]] = []
+        for pname, pred in patterns:
+            hits = [te.vmaddr + i * 4 for i in range(1, len(w) - 5) if pred(w, i)]
+            for idx, va in enumerate(hits):
+                cname = pname if len(hits) == 1 else f"{pname}_{idx}"
+                cands.append({
+                    "name": cname,
+                    "va": va,
+                    "low36": va & SLIDE_PIN_LOW_MASK,
+                    "offset": va - te.vmaddr,
+                    "pattern": pname,
+                })
+        if cands and (best is None or len(cands) > len(best["candidates"])):
+            best = {
+                "schema": SLIDE_PIN_SCHEMA,
+                "kind": SLIDE_PIN_KIND,
+                "source": {
+                    "bundle_id": name,
+                    "segment": "__TEXT_EXEC",
+                    "vmaddr": te.vmaddr,
+                    "vmsize": te.vmsize,
+                },
+                "slide": {
+                    "min": SLIDE_PIN_MIN,
+                    "max": SLIDE_PIN_MAX,
+                    "step": SLIDE_PIN_STEP,
+                    "low_bits": SLIDE_PIN_LOW_BITS,
+                    "low_mask": SLIDE_PIN_LOW_MASK,
+                },
+                "vote": {
+                    "min_hits": 12,
+                    "min_distinct": min(4, len(cands)),
+                    "min_ratio": 2,
+                    "require_all": True,
+                },
+                "candidates": cands,
+            }
+    return best
+
+
 def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[dict] | None = None) -> dict[str, Any]:
     k = Kernel(blob)
     symbols = symbols or {}
@@ -2461,8 +2546,7 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
             "is_ane": bool(re.search(r"ANE", name)),
         })
     kexts.sort(key=lambda x: x["bundle_id"])
-
-    return {
+    result = {
         "schema_version": 1,
         "kernel": {
             "sha256": sha,
@@ -2484,6 +2568,10 @@ def extract(blob: bytes, symbols: dict[str, int] | None = None, kext_meta: list[
         "kexts": kexts,
         "notes": notes,
     }
+    slide_pin = probe_slide_pin(k)
+    if slide_pin:
+        result["slide_pin"] = slide_pin
+    return result
 
 
 if __name__ == "__main__":

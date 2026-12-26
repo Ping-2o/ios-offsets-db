@@ -201,6 +201,9 @@ def load_db(db_path: Path):
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
     builds = [dict(r) for r in conn.execute("SELECT * FROM builds ORDER BY device, build")]
+    has_slide_pin = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='slide_pin'"
+    ).fetchone() is not None
     out = []
     for b in builds:
         offs = {}
@@ -209,7 +212,15 @@ def load_db(db_path: Path):
             offs[r["name"]] = parse_val(r)
             cats[r["name"]] = r["category"]
         kexts = [dict(r) for r in conn.execute("SELECT * FROM kexts WHERE device=? AND build=?", (b["device"], b["build"]))]
-        out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts})
+        slide_pin = None
+        if has_slide_pin:
+            row = conn.execute("SELECT data FROM slide_pin WHERE device=? AND build=?", (b["device"], b["build"])).fetchone()
+            if row is not None:
+                try:
+                    slide_pin = json.loads(row["data"])
+                except Exception:
+                    slide_pin = None
+        out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts, "slide_pin": slide_pin})
     conn.close()
     return out
 
@@ -335,6 +346,20 @@ def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
     return profile, "\n".join(lines) + "\n", []
 
 
+def slide_pin_summary(sp) -> dict | None:
+    if not isinstance(sp, dict):
+        return None
+    cands = sp.get("candidates")
+    if not isinstance(cands, list):
+        return None
+    return {
+        "schema": sp.get("schema"),
+        "kind": sp.get("kind"),
+        "candidate_count": len(cands),
+        "candidates_sha256": signing.sha256_hex(signing.canonical_bytes(cands)),
+    }
+
+
 def build_lara(b: dict) -> tuple[dict, str, str | None]:
     offs = b["offsets"]
     dev = b["build"]["device"]
@@ -362,6 +387,8 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         "extra_db_offsets": extra,
         "carrier_offsets": {k: offs[k] for k in CARRIER_DB_NAMES if k in offs},
     }
+    if b.get("slide_pin"):
+        manifest["slide_pin"] = b["slide_pin"]
     fn = f"apply_offsets_{c_ident(dev, bld)}"
     lines = [f"// Generated from data/offsets.db for {dev} {bld} (kernel {b['build']['kernel_sha256'][:16]}...)"]
     if missing:
@@ -431,7 +458,7 @@ def main(argv=None):
         all_lara_blocks.append(lblock)
         if fn:
             dispatch.append((dev, bld, fn))
-        index.append({
+        entry = {
             "device": dev, "build": bld, "version": b["build"].get("version"),
             "kernel_uuid": b["build"].get("kernel_uuid") or "",
             "kernel_sha256": b["build"].get("kernel_sha256"),
@@ -445,7 +472,11 @@ def main(argv=None):
             "lara_completeness": lman["completeness"],
             "lara_missing": lman["missing"],
             "offset_count": len(b["offsets"]),
-        })
+        }
+        sp_summary = slide_pin_summary(lman.get("slide_pin"))
+        if sp_summary:
+            entry["slide_pin"] = sp_summary
+        index.append(entry)
 
     # Combined Terminus entries file (paste/merge into kProfiles[])
     combined = [

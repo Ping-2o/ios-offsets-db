@@ -227,6 +227,8 @@ def main(argv=None):
         "kexts": ext["kexts"],
         "warnings": ext["notes"],
     }
+    if ext.get("slide_pin"):
+        record["slide_pin"] = ext["slide_pin"]
     errs = validate_record(record)
     if errs and not args.allow_partial:
         record["validation_errors"] = errs

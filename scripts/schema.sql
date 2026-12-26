@@ -59,3 +59,13 @@ CREATE TABLE IF NOT EXISTS meta (
   key TEXT PRIMARY KEY,
   value TEXT
 );
+
+-- Per-build KASLR slide-pin data (JSON object: schema, kind, source, slide,
+-- vote, candidates[]). Kept as a separate table so existing DBs upgrade
+-- without altering builds/offsets columns.
+CREATE TABLE IF NOT EXISTS slide_pin (
+  device TEXT NOT NULL,
+  build TEXT NOT NULL,
+  data TEXT NOT NULL,
+  PRIMARY KEY (device, build)
+);
