@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_profiles as ep
 import signing
+import device_hwx
 
 SLIDE_PIN_SCHEMA = 1
 SLIDE_PIN_KIND = "kaslr_leak_lr_vote"
@@ -168,11 +169,24 @@ def main(argv=None):
             errs.append(f"{ident}: signed envelope kernel_uuid mismatch")
         lman = envelope.get("profile", {})
         exp_lman, exp_block, fn = ep.build_lara(b)
-        for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256", "slide_pin"):
+        for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256",
+                  "slide_pin", "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source"):
             if lman.get(k) != exp_lman.get(k):
                 errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
         if lman.get("slide_pin") is not None:
             validate_slide_pin(ident, lman["slide_pin"], lman, errs)
+        hwx = lman.get("ane_hwx_cpu_subtype")
+        if not isinstance(hwx, int) or isinstance(hwx, bool) or not (1 <= hwx <= 0xFFFF):
+            errs.append(f"{ident}: invalid/missing ane_hwx_cpu_subtype {hwx!r}")
+        else:
+            table_hwx = device_hwx.ane_hwx_cpu_subtype(dev)
+            if table_hwx is not None and hwx != table_hwx:
+                errs.append(f"{ident}: ane_hwx_cpu_subtype {hwx} != device table {table_hwx}")
+            ex = lman.get("extra_db_offsets", {})
+            if isinstance(ex.get("hwx_cpusubtype"), int) and ex["hwx_cpusubtype"] != hwx:
+                errs.append(f"{ident}: extra_db_offsets.hwx_cpusubtype {ex['hwx_cpusubtype']} != ane_hwx_cpu_subtype {hwx}")
+            if ex.get("ane_hwx_cpu_subtype") != hwx:
+                errs.append(f"{ident}: extra_db_offsets.ane_hwx_cpu_subtype mismatch")
         cpath = pdir / "lara" / f"offsets_{ident.replace(',', '_')}.m"
         if not cpath.is_file() or exp_block not in cpath.read_text():
             errs.append(f"{ident}: lara C block mismatch")
@@ -194,8 +208,10 @@ def main(argv=None):
                 errs.append(f"{ident}: index.json profile path mismatch")
             if ent.get("slide_pin") != ep.slide_pin_summary(lman.get("slide_pin")):
                 errs.append(f"{ident}: index.json slide_pin summary mismatch")
+            if ent.get("ane_hwx_cpu_subtype") != hwx:
+                errs.append(f"{ident}: index.json ane_hwx_cpu_subtype mismatch")
         sp_n = len(lman["slide_pin"]["candidates"]) if isinstance(lman.get("slide_pin"), dict) and isinstance(lman["slide_pin"].get("candidates"), list) else 0
-        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} slide_pin={sp_n} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
+        checks.append(f"{ident}: terminus fields={len(ep.TERMINUS_FIELDS)} lara={lman['completeness']['covered']}/{lman['completeness']['total']} missing={len(lman['missing'])} hwx_subtype={hwx} slide_pin={sp_n} signed={'PASS' if ok_sig else 'FAIL'} sha256={envelope.get('sha256','')[:12]}")
     for req in ("lara/offsets_generated.m", "lara/offsets_generated.h", "lara/offsets_all.json"):
         if not (pdir / req).is_file():
             errs.append(f"missing generated lara file {req}")

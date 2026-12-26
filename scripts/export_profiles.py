@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import signing
+import device_hwx
 
 CAPABILITY_NAMES = [
     "BootKCRead", "BootKCWrite", "UnalignedBufferIO", "ExactRelayRestore",
@@ -373,6 +374,15 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         else:
             missing.append(var)
     extra = {k: v for k, v in sorted(offs.items()) if k not in set(LARA_VAR_TO_DB.values()) and isinstance(v, (int, str))}
+    table_sub = device_hwx.ane_hwx_cpu_subtype(dev)
+    offs_sub = offs.get("hwx_cpusubtype") if isinstance(offs.get("hwx_cpusubtype"), int) else None
+    if table_sub is not None and offs_sub is not None and table_sub != offs_sub:
+        raise ValueError(f"{dev} {bld}: extracted hwx_cpusubtype {offs_sub} != device table {table_sub}")
+    hwx_subtype = table_sub if table_sub is not None else offs_sub
+    hwx_source = "device-table+of2" if table_sub is not None and offs_sub is not None else (
+        "device-table" if table_sub is not None else ("of2" if offs_sub is not None else None))
+    if hwx_subtype is not None:
+        extra["ane_hwx_cpu_subtype"] = hwx_subtype
     manifest = {
         "schema": 1,
         "machine": dev,
@@ -387,6 +397,9 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         "extra_db_offsets": extra,
         "carrier_offsets": {k: offs[k] for k in CARRIER_DB_NAMES if k in offs},
     }
+    if hwx_subtype is not None:
+        manifest["ane_hwx_cpu_subtype"] = hwx_subtype
+        manifest["ane_hwx_cpu_subtype_source"] = hwx_source
     if b.get("slide_pin"):
         manifest["slide_pin"] = b["slide_pin"]
     fn = f"apply_offsets_{c_ident(dev, bld)}"
@@ -476,6 +489,8 @@ def main(argv=None):
         sp_summary = slide_pin_summary(lman.get("slide_pin"))
         if sp_summary:
             entry["slide_pin"] = sp_summary
+        if lman.get("ane_hwx_cpu_subtype") is not None:
+            entry["ane_hwx_cpu_subtype"] = lman["ane_hwx_cpu_subtype"]
         index.append(entry)
 
     # Combined Terminus entries file (paste/merge into kProfiles[])
@@ -528,6 +543,7 @@ def main(argv=None):
                 "profile": f"lara/{sanitize_id(b['build']['device'], b['build']['build'])}.json",
                 "lara_offsets": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["lara_offsets"],
                 "carrier_offsets": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("carrier_offsets", {}),
+                "ane_hwx_cpu_subtype": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("ane_hwx_cpu_subtype"),
                 "completeness": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["completeness"],
             }
             for b in builds

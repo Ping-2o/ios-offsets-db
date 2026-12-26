@@ -24,6 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import offsets_extract as oe
 import of2_parse
+import device_hwx
 
 CATEGORY_PREFIX = [
     ("allproc", "symbol"), ("kernproc", "symbol"), ("rootvnode", "symbol"),
@@ -211,6 +212,20 @@ def main(argv=None):
             raise RuntimeError(f"conflicting offset {key}: OF2={offsets_by_key[key]['value']} own={val}")
         offsets_by_key[key] = rec
 
+    expected_hwx = device_hwx.ane_hwx_cpu_subtype(args.device)
+    if expected_hwx is not None:
+        hwx_key = ("ane", "hwx_cpusubtype")
+        cur_hwx = offsets_by_key.get(hwx_key)
+        if cur_hwx is None:
+            offsets_by_key[hwx_key] = {
+                "category": "ane", "name": "hwx_cpusubtype", "value": expected_hwx,
+                "value_type": "hex", "provenance": "device_hwx:model_table",
+                "confidence": "static",
+            }
+        elif cur_hwx.get("value") != expected_hwx:
+            raise RuntimeError(
+                f"hwx_cpusubtype mismatch for {args.device}: extracted {cur_hwx.get('value')} != device table {expected_hwx}"
+            )
     offsets = sorted(offsets_by_key.values(), key=lambda x: (x["category"], x["name"]))
     record = {
         "schema_version": 1,
