@@ -1,0 +1,4691 @@
+{
+  "schema_version": 1,
+  "device": "iPhone12,1",
+  "build": "24B5084k",
+  "version": "27.2",
+  "generated_at": "2026-12-26T19:23:38Z",
+  "source": {
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallSeed/21c37aa5-58dc-42d5-9bbd-459c576aeaa1/iPhone12,1_27.2_24B5084k_Restore.ipsw",
+    "kernelcache_name": "kernelcache.release.iPhone12,1",
+    "mode": "remote",
+    "kernelcache_sha256": "cff26a8a9c3184d38cc3df3b284ff61cc9dd19ab11517e86aaf8019f3a95d76f",
+    "cache_hit": true,
+    "dyld": []
+  },
+  "kernel": {
+    "sha256": "cff26a8a9c3184d38cc3df3b284ff61cc9dd19ab11517e86aaf8019f3a95d76f",
+    "size": 68927488,
+    "uuid": "A2EC6028-B278-3F24-9D79-C9CECB4D5151",
+    "darwin_version": "27.2.0",
+    "xnu_version": "13432.40.144.0.1~55",
+    "fileset_text_base": "0xfffffff007004000",
+    "kernel_text_base": "0xfffffff00700c000",
+    "image_size": "0x40fc000",
+    "segments": [
+      {
+        "name": "__TEXT",
+        "vmaddr": "0xfffffff00700c000",
+        "vmsize": "0xfc000",
+        "fileoff": "0x8000",
+        "filesize": "0xf9040"
+      },
+      {
+        "name": "__DATA_CONST",
+        "vmaddr": "0xfffffff007bf8000",
+        "vmsize": "0xd4000",
+        "fileoff": "0xbf4000",
+        "filesize": "0xd0aa8"
+      },
+      {
+        "name": "__DATA_SPTM",
+        "vmaddr": "0xfffffff00ad78000",
+        "vmsize": "0x4c000",
+        "fileoff": "0x3d74000",
+        "filesize": "0x4c000"
+      },
+      {
+        "name": "__TEXT_EXEC",
+        "vmaddr": "0xfffffff00a290000",
+        "vmsize": "0x8b0000",
+        "fileoff": "0x328c000",
+        "filesize": "0x8ad298"
+      },
+      {
+        "name": "__TEXT_BOOT_EXEC",
+        "vmaddr": "0xfffffff00ab48000",
+        "vmsize": "0x8000",
+        "fileoff": "0x3b44000",
+        "filesize": "0x6988"
+      },
+      {
+        "name": "__KLD",
+        "vmaddr": "0xfffffff00ab40000",
+        "vmsize": "0x4000",
+        "fileoff": "0x3b3c000",
+        "filesize": "0x1480"
+      },
+      {
+        "name": "__LASTDATA_CONST",
+        "vmaddr": "0xfffffff007ccc000",
+        "vmsize": "0x4000",
+        "fileoff": "0xcc8000",
+        "filesize": "0x8"
+      },
+      {
+        "name": "__LAST",
+        "vmaddr": "0xfffffff00ab44000",
+        "vmsize": "0x4000",
+        "fileoff": "0x3b40000",
+        "filesize": "0x8"
+      },
+      {
+        "name": "__KLDDATA",
+        "vmaddr": "0xfffffff00adc4000",
+        "vmsize": "0x8000",
+        "fileoff": "0x3dc0000",
+        "filesize": "0x4271"
+      },
+      {
+        "name": "__DATA",
+        "vmaddr": "0xfffffff00adcc000",
+        "vmsize": "0xd4000",
+        "fileoff": "0x3dc8000",
+        "filesize": "0x28000"
+      },
+      {
+        "name": "__BOOTDATA",
+        "vmaddr": "0xfffffff00aea0000",
+        "vmsize": "0x48000",
+        "fileoff": "0x3e9c000",
+        "filesize": "0x47690"
+      },
+      {
+        "name": "__LINKINFO",
+        "vmaddr": "0xfffffff00b108000",
+        "vmsize": "0x49000",
+        "fileoff": "0x4104000",
+        "filesize": "0x48d7b"
+      },
+      {
+        "name": "__LINKEDIT",
+        "vmaddr": "0xfffffff00b154000",
+        "vmsize": "0x67e09",
+        "fileoff": "0x4150000",
+        "filesize": "0x67e09"
+      }
+    ],
+    "kext_count": 243
+  },
+  "anchor_symbols": {
+    "pinsertchild": "0xfffffff00a7f8ae4",
+    "imageboot_mount_image": "0xfffffff00a8b50a8",
+    "vm_map_protect": "0xfffffff00a3bcd30",
+    "vm_object_deallocate": "0xfffffff00a3d8380",
+    "vm_object_compressor_pager_create": "0xfffffff00a3e0ed4",
+    "panic_get_thread_proc_task": "0xfffffff00a2e37dc",
+    "proc_pidpathinfo_internal": "0xfffffff00a8a1754",
+    "proc_ro_ref_task": "0xfffffff00a7fe0ec",
+    "task_create_internal": "0xfffffff00a332a5c",
+    "task_init": "0xfffffff00a3326cc",
+    "mach_port_kobject_description_from_user": "0xfffffff00a2d13a0",
+    "vnode_getname_printable": "0xfffffff00a497f30",
+    "vnode_rele_internal": "0xfffffff00a4aee5c",
+    "vnode_ref_ext": "0xfffffff00a4b50a0",
+    "cache_enter_locked": "0xfffffff00a499a38",
+    "vm_map_init": "0xfffffff00ab2fbc0",
+    "vm_map_enter_impl": "0xfffffff00a3b7a1c",
+    "sbappendstream": "0xfffffff00a87d4bc",
+    "fgetattrlist": "0xfffffff00a488d20",
+    "telemetry_backtrace_to_string": "0xfffffff00a43dbf8",
+    "mach_exception_ast": "0xfffffff00a347a60",
+    "kauth_cred_free": "0xfffffff00a7b6274",
+    "mach_memory_entry_describe": "0xfffffff00a3d75c0",
+    "vm_map_copyout_internal": "0xfffffff00a3bb6f0"
+  },
+  "symbolicator": {
+    "matched": 5001,
+    "missed": 1569,
+    "percent": 76.1187,
+    "total": 6570,
+    "targets": 357,
+    "symbols_total": 38236
+  },
+  "of2": {
+    "fields": {
+      "identifier": "\"iphone12,1-24B5084k\"",
+      "machine": "\"iPhone12,1\"",
+      "build": "\"24B5084k\"",
+      "capabilities": "KRWCapabilityBootKCRead | KRWCapabilityBootKCWrite | KRWCapabilityUnalignedBufferIO | KRWCapabilityExactRelayRestore | KRWCapabilityTransientZeroWrite | KRWCapabilityArbitraryMappedRead | KRWCapabilityArbitraryMappedWrite | KRWCapabilityCrossQwordIO | KRWCapabilityCrossPageIO | KRWCapabilityNeighborPreserving | KRWCapabilityPersistentLifecycle",
+      "staticKernelBase": "0xfffffff00700c000ULL",
+      "imageSize": "0x40fc000ULL",
+      "traceRingBase": "0xfffffff00b0c67a8ULL",
+      "traceRingCounter": "0xfffffff00b0de7a8ULL",
+      "scratchBase": "0xfffffff00b0db7a8ULL",
+      "scratchSize": "0x3000ULL",
+      "textExecBase": "0xfffffff00a290000ULL",
+      "textExecProbeSize": "0x100000ULL",
+      "hostVMInfo64ControlBase": "0xfffffff00add0130ULL",
+      "hostVMInfo64DataBase": "0xfffffff00ae5f920ULL",
+      "hostVMInfo64Size": "0x1a0",
+      "bulkReadControlBase": "0xfffffff00add0220ULL",
+      "bulkReadDataBase": "0xfffffff00ae5fbbcULL",
+      "bulkReadFlavor": "3",
+      "bulkReadCount": "4",
+      "bulkReadAckControlBase": "0xfffffff00add0158ULL",
+      "bulkReadAckDataBase": "0xfffffff00ae5fac0ULL",
+      "bulkReadAckFlavor": "5",
+      "bulkReadAckCount": "12",
+      "readPostObjectLinkOffset": "0x0",
+      "readSinkLowPlane": "235",
+      "readSinkHighPlane": "236",
+      "hwxCPUSubtype": "3",
+      "readTemplate": "\"read_h12_template\"",
+      "readTemplateSize": "65536",
+      "readTemplateSHA256": "\"d877368e572f5f2fb95f4a4597ad199b2cae84e4f7d574418e3272fc045bd20b\"",
+      "writeTemplate": "\"write_max_template\"",
+      "writeTemplateSize": "81920",
+      "writeTemplateSHA256": "\"e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280\"",
+      "writeLowPlane": "91",
+      "writeHighPlane": "92",
+      "exactBindVectorOffset": "0x160",
+      "exactWriteTemplate": "\"write_exact6_template\"",
+      "exactWriteTemplateSize": "81920",
+      "exactWriteTemplateSHA256": "\"8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636\"",
+      "zeroTemplate": "\"zero_h12_template\"",
+      "zeroTemplateSize": "65536",
+      "zeroTemplateSHA256": "\"f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc\"",
+      "zeroMapCount": "1"
+    },
+    "notes": [
+      "host_stats: umull signature 0xfffffff00a2e78b0 (ANE kext: com.apple.driver.AppleH11ANEInterface)",
+      "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
+      "ANE kext: helper 0xfffffff008a14488, immediate caller 0xfffffff008a13004 (frame 0x2b0), consumer 0xfffffff0089fbe8c",
+      "hwxCPUSubtype 3 inferred from iPhone12,1 (A13) (--soc overrides)",
+      "readSink (235, 236) from ANE kext (result x27 -> consumer slot 0x1f8)",
+      "writeSink (91, 92) from ANE kext (x25 -> caller slot 0x268)",
+      "readPostObjectLinkOffset 0x0 from ANE kext (context link offset 0x2748)",
+      "capabilities 0xbff defaulted to the validated baseline for subtype 3 (--capabilities overrides)",
+      "ANE facts: subtype 3, readSink (235, 236), writeSink (91, 92), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xbff",
+      "scratchBase 0xfffffff00b0db7a8 (ring-tail; no static references)",
+      "template read  read_h12_template.hwx size 65536 subtype 3 sha256 d877368e572f5f2f...",
+      "template write write_max_template.hwx size 81920 subtype 7 sha256 e42142a4703dc6f5...",
+      "template exact write_exact6_template.hwx size 81920 subtype 7 sha256 8c176a4379c7c7ad...",
+      "template zero  zero_h12_template.hwx size 65536 subtype 3 sha256 f2bd0dbb4838a107...",
+      "zeroMapCount 1",
+      "compiler arch h12, clone MLIR token h12g",
+      "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h12 / h12g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)"
+    ],
+    "extra_args": ""
+  },
+  "offsets": [
+    {
+      "category": "ane",
+      "name": "ane_consumer",
+      "value": 18446744005134761612,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:ane_kext note",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "ane_frame_size",
+      "value": 688,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:ane_kext note",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "ane_helper",
+      "value": 18446744005134861448,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:ane_kext note",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "ane_immediate_caller",
+      "value": 18446744005134856196,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:ane_kext note",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "capabilities",
+      "value": 3071,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.capabilities",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "capabilities_names",
+      "value": "BootKCRead|BootKCWrite|UnalignedBufferIO|ExactRelayRestore|TransientZeroWrite|ArbitraryMappedRead|ArbitraryMappedWrite|CrossQwordIO|CrossPageIO|NeighborPreserving|PersistentLifecycle",
+      "value_type": "string",
+      "provenance": "offsetfinder2:capabilities",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "exact_bind_vector_offset",
+      "value": 352,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.exactBindVectorOffset",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "exact_write_template",
+      "value": "write_exact6_template",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.exactWriteTemplate",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "exact_write_template_sha256",
+      "value": "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.exactWriteTemplateSHA256",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "exact_write_template_size",
+      "value": 81920,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.exactWriteTemplateSize",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "hwx_cpusubtype",
+      "value": 3,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.hwxCPUSubtype",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "read_post_object_link_offset",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.readPostObjectLinkOffset",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "read_sink_high_plane",
+      "value": 236,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.readSinkHighPlane",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "read_sink_low_plane",
+      "value": 235,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.readSinkLowPlane",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "read_template",
+      "value": "read_h12_template",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.readTemplate",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "read_template_sha256",
+      "value": "d877368e572f5f2fb95f4a4597ad199b2cae84e4f7d574418e3272fc045bd20b",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.readTemplateSHA256",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "read_template_size",
+      "value": 65536,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.readTemplateSize",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "write_high_plane",
+      "value": 92,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.writeHighPlane",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "write_low_plane",
+      "value": 91,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.writeLowPlane",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "write_template",
+      "value": "write_max_template",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.writeTemplate",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "write_template_sha256",
+      "value": "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.writeTemplateSHA256",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "write_template_size",
+      "value": 81920,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.writeTemplateSize",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "zero_map_count",
+      "value": 1,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.zeroMapCount",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "zero_template",
+      "value": "zero_h12_template",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.zeroTemplate",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "zero_template_sha256",
+      "value": "f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc",
+      "value_type": "string",
+      "provenance": "offsetfinder2:terminus_profile.zeroTemplateSHA256",
+      "confidence": "static"
+    },
+    {
+      "category": "ane",
+      "name": "zero_template_size",
+      "value": 65536,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.zeroTemplateSize",
+      "confidence": "static"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_data",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_data",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_arg",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "mbuf_layout:m_ext.ext_arg",
+      "confidence": "static",
+      "evidence": "mbuf_layout_anchored_by_sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_buf",
+      "value": 32,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_ext_buf",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_free",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "mbuf_layout:m_ext.ext_free",
+      "confidence": "static",
+      "evidence": "mbuf_layout_anchored_by_sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_refflags",
+      "value": 64,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_ext_refflags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_ext_size",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_ext_size",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_flags",
+      "value": 30,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_flags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_len",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_len",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_next",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_next",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_nextpkt",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "mbuf_layout:m_nextpkt",
+      "confidence": "static",
+      "evidence": "mbuf_layout_anchored_by_sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "mbuf_m_type",
+      "value": 28,
+      "value_type": "hex",
+      "provenance": "sbcompress_m_type",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446744005120799312,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00ab1a710"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446744005120799304,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00ab1a710"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446744005120799320,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00ab1a710"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446744005120799312,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00ab1a710"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446744005120799320,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00ab1a710"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_debug",
+      "value": 18446744005172888056,
+      "value_type": "hex",
+      "provenance": "socket_debug_string_xref_bootarg",
+      "confidence": "static",
+      "evidence": "0xfffffff00a86d280"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_pid_hash_descriptor",
+      "value": 18446744005173154376,
+      "value_type": "hex",
+      "provenance": "pidhash_movz_movk_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7b6524"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_flags",
+      "value": 240,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_flags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_lastrecord",
+      "value": 152,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_lastrecord",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_mb",
+      "value": 136,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_mb",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_queue",
+      "value": 112,
+      "value_type": "hex",
+      "provenance": "alias:socket_so_rcv",
+      "confidence": "static",
+      "evidence": "0xfffffff00a87d4bc"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_so",
+      "value": 160,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_so",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_rcv_tail",
+      "value": 144,
+      "value_type": "hex",
+      "provenance": "alias:socket_sb_mbtail",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_cc",
+      "value": 112,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_cc",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_ctl",
+      "value": 128,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_ctl",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_flags",
+      "value": 240,
+      "value_type": "hex",
+      "provenance": "sbcompress_sb_flags",
+      "confidence": "static",
+      "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_hiwat",
+      "value": 116,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_hiwat",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_idealsize",
+      "value": 244,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_idealsize",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_lastrecord",
+      "value": 152,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_lastrecord",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_lowat",
+      "value": 132,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_lowat",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mb",
+      "value": 136,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_mb",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mbcnt",
+      "value": 120,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_mbcnt",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mbmax",
+      "value": 124,
+      "value_type": "hex",
+      "provenance": "sockbuf_layout:sb_mbmax",
+      "confidence": "static",
+      "evidence": "sockbuf_layout"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_mbtail",
+      "value": 144,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_mbtail",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_sb_so",
+      "value": 160,
+      "value_type": "hex",
+      "provenance": "sbappendstream_sb_so",
+      "confidence": "static",
+      "evidence": "sbappendstream"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_so_rcv",
+      "value": 112,
+      "value_type": "hex",
+      "provenance": "sbappendstream_caller_so_rcv",
+      "confidence": "static",
+      "evidence": "0xfffffff00a87d4bc"
+    },
+    {
+      "category": "ipc",
+      "name": "ipc_entry_ie_bits",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "ipc_entry_lookup_ie_bits",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2afcb0"
+    },
+    {
+      "category": "ipc",
+      "name": "ipc_entry_ie_object",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "ipc_entry_layout:ie_bits@8_implies_object@0",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2afc90"
+    },
+    {
+      "category": "ipc",
+      "name": "ipc_port_ip_kobject",
+      "value": 80,
+      "value_type": "hex",
+      "provenance": "mach_port_kobject_ipc_port_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2d1468"
+    },
+    {
+      "category": "ipc",
+      "name": "ipc_space_is_table",
+      "value": 72,
+      "value_type": "hex",
+      "provenance": "ipc_entry_lookup_smr_ptr",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2afc30"
+    },
+    {
+      "category": "ipc",
+      "name": "sizeof_ipc_entry",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "ipc_entry_lookup_stride",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2afc90"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_ack_control_base",
+      "value": 18446744005172330840,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadAckControlBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_ack_count",
+      "value": 12,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadAckCount",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_ack_data_base",
+      "value": 18446744005172918976,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadAckDataBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_ack_flavor",
+      "value": 5,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadAckFlavor",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_control_base",
+      "value": 18446744005172331040,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadControlBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_count",
+      "value": 4,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadCount",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_data_base",
+      "value": 18446744005172919228,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadDataBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "bulk_read_flavor",
+      "value": 3,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.bulkReadFlavor",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_stats_umull_site",
+      "value": 18446744005160892592,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:host_stats note",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_stats_variant",
+      "value": "umull",
+      "value_type": "string",
+      "provenance": "offsetfinder2:host_stats note",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_vm_info64_control_base",
+      "value": 18446744005172330800,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.hostVMInfo64ControlBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_vm_info64_data_base",
+      "value": 18446744005172918560,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.hostVMInfo64DataBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_vm_info64_size",
+      "value": 416,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.hostVMInfo64Size",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "image_size",
+      "value": 68141056,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.imageSize",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "scratch_base",
+      "value": 18446744005175523240,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.scratchBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "scratch_size",
+      "value": 12288,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.scratchSize",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "static_kernel_base",
+      "value": 18446744005107564544,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.staticKernelBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "text_exec_base",
+      "value": 18446744005160534016,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.textExecBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "text_exec_probe_size",
+      "value": 1048576,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.textExecProbeSize",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "trace_ring_base",
+      "value": 18446744005175437224,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.traceRingBase",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "trace_ring_counter",
+      "value": 18446744005175535528,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:terminus_profile.traceRingCounter",
+      "confidence": "static"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_child_tqe_next",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_child_tailq_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499dbc"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_child_tqe_prev",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_child_tailq_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499dbc"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_dvp",
+      "value": 72,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_dvp_vp_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499bb4"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_name",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_name_store",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499bb4"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_vp",
+      "value": 80,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_dvp_vp_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499bb4"
+    },
+    {
+      "category": "pmap",
+      "name": "pmap_root_tte",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "source_layout:xnu_struct_pmap.tte@0x0",
+      "confidence": "static",
+      "evidence": "slopius/99 \u00a74; report 91 kernel_pmap+0/+8"
+    },
+    {
+      "category": "pmap",
+      "name": "pmap_root_ttep",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "source_layout:xnu_struct_pmap.ttep@0x8",
+      "confidence": "static",
+      "evidence": "slopius/99 \u00a74; report 91 kernel_pmap+0/+8"
+    },
+    {
+      "category": "proc",
+      "name": "fd_ofiles",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "alias:filedesc_fd_ofiles",
+      "confidence": "static",
+      "evidence": "__cstring ^{proc=...}"
+    },
+    {
+      "category": "proc",
+      "name": "filedesc_fd_cdir",
+      "value": 72,
+      "value_type": "hex",
+      "provenance": "type_encoding:filedesc.fd_cdir",
+      "confidence": "static",
+      "evidence": "__cstring ^{proc=...}"
+    },
+    {
+      "category": "proc",
+      "name": "filedesc_fd_ofiles",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "type_encoding:filedesc.fd_ofiles",
+      "confidence": "static",
+      "evidence": "__cstring ^{proc=...}"
+    },
+    {
+      "category": "proc",
+      "name": "fileglob_fg_data",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "type_encoding:fileglob.fg_data",
+      "confidence": "static",
+      "evidence": "__cstring ^{fileglob=...}"
+    },
+    {
+      "category": "proc",
+      "name": "fileglob_fg_flag",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "type_encoding:fileglob.fg_flag",
+      "confidence": "static",
+      "evidence": "__cstring ^{fileglob=...}"
+    },
+    {
+      "category": "proc",
+      "name": "fileglob_socket",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "alias:fileglob_fg_data",
+      "confidence": "static",
+      "evidence": "__cstring ^{fileglob=...}"
+    },
+    {
+      "category": "proc",
+      "name": "fileproc_fp_glob",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "fgetattrlist_fp_glob_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00a488d20"
+    },
+    {
+      "category": "proc",
+      "name": "label_l_perpolicy_amfi",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "type_encoding:label.l_perpolicy[0]",
+      "confidence": "static",
+      "evidence": "__cstring ^{label=...}"
+    },
+    {
+      "category": "proc",
+      "name": "label_l_perpolicy_sandbox",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "type_encoding:label.l_perpolicy[1]",
+      "confidence": "static",
+      "evidence": "__cstring ^{label=...}"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_fd",
+      "value": 208,
+      "value_type": "hex",
+      "provenance": "type_encoding:proc.p_fd",
+      "confidence": "static",
+      "evidence": "__cstring ^{proc=...}"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_fd_ofiles",
+      "value": 248,
+      "value_type": "hex",
+      "provenance": "fd_lookup_helper_fd_ofiles",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7bdbc8"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_flag",
+      "value": 1108,
+      "value_type": "hex",
+      "provenance": "pinsertchild_flag_ldclr",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7f8e38"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_list_le_next",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "pinsertchild_allproc_list_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7f8e30"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_list_le_prev",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "pinsertchild_allproc_list_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7f8e34"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_name",
+      "value": 1389,
+      "value_type": "hex",
+      "provenance": "mach_exception_ast_proc_name_vs_pcomm",
+      "confidence": "static",
+      "evidence": "0xfffffff00a347ae4"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_pid",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "pinsertchild_parent_pid_copy",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7f8c00"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_proc_ro",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "pinsertchild_proc_ro_compare",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7f8c08"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_textvp",
+      "value": 1336,
+      "value_type": "hex",
+      "provenance": "proc_pidpathinfo_textvp_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00a8a1770"
+    },
+    {
+      "category": "proc",
+      "name": "proc_ro_p_ucred",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "proc_ro_ref_task_layout:ucred@0x30",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7fe130"
+    },
+    {
+      "category": "proc",
+      "name": "proc_ro_pr_task",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "proc_ro_ref_task_task_load",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7fe110"
+    },
+    {
+      "category": "proc",
+      "name": "proc_task_alloc",
+      "value": 3576,
+      "value_type": "hex",
+      "provenance": "pinsertchild_proc_task_alloc",
+      "confidence": "static",
+      "evidence": "0xfffffff00a7f8cd4"
+    },
+    {
+      "category": "proc",
+      "name": "ucred_cr_label",
+      "value": 120,
+      "value_type": "hex",
+      "provenance": "type_encoding:ucred.cr_label",
+      "confidence": "static",
+      "evidence": "__cstring ^{ucred=...}"
+    },
+    {
+      "category": "symbol",
+      "name": "allproc",
+      "value": 18446744005172888512,
+      "value_type": "hex",
+      "provenance": "probe",
+      "confidence": "static"
+    },
+    {
+      "category": "symbol",
+      "name": "kernproc",
+      "value": 18446744005120798248,
+      "value_type": "hex",
+      "provenance": "probe",
+      "confidence": "static"
+    },
+    {
+      "category": "symbol",
+      "name": "rootvnode",
+      "value": 18446744005172904296,
+      "value_type": "hex",
+      "provenance": "probe",
+      "confidence": "static"
+    },
+    {
+      "category": "task",
+      "name": "task_exc_guard",
+      "value": 1516,
+      "value_type": "hex",
+      "provenance": "task_exc_guard_setter_str",
+      "confidence": "static",
+      "evidence": "0xfffffff00a33da98"
+    },
+    {
+      "category": "task",
+      "name": "task_itk_space",
+      "value": 784,
+      "value_type": "hex",
+      "provenance": "type_encoding:task.itk_space",
+      "confidence": "static",
+      "evidence": "__cstring ^{task=...}"
+    },
+    {
+      "category": "task",
+      "name": "task_map",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "type_encoding:task.map",
+      "confidence": "static",
+      "evidence": "__cstring ^{task=...}"
+    },
+    {
+      "category": "task",
+      "name": "task_proc_ro",
+      "value": 936,
+      "value_type": "hex",
+      "provenance": "type_encoding:task.proc_ro",
+      "confidence": "static",
+      "evidence": "__cstring ^{task=...}"
+    },
+    {
+      "category": "task",
+      "name": "task_security_config",
+      "value": 1644,
+      "value_type": "hex",
+      "provenance": "task_exc_guard_setter_ldrh",
+      "confidence": "static",
+      "evidence": "0xfffffff00a33da80"
+    },
+    {
+      "category": "task",
+      "name": "task_size",
+      "value": 1656,
+      "value_type": "hex",
+      "provenance": "type_encoding:task.size",
+      "confidence": "static",
+      "evidence": "__cstring ^{task=...}"
+    },
+    {
+      "category": "task",
+      "name": "task_threads_next",
+      "value": 80,
+      "value_type": "hex",
+      "provenance": "type_encoding:task.threads_next",
+      "confidence": "static",
+      "evidence": "__cstring ^{task=...}"
+    },
+    {
+      "category": "thread",
+      "name": "arm_kernel_saved_state_sp",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "machine_load_context_saved_sp",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293c9c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ast",
+      "value": 1060,
+      "value_type": "hex",
+      "provenance": "mach_exc_ast_ldset",
+      "confidence": "static",
+      "evidence": "0xfffffff00a347858"
+    },
+    {
+      "category": "thread",
+      "name": "thread_cthread_self",
+      "value": 320,
+      "value_type": "hex",
+      "provenance": "machine_load_context_msr_tpidrro",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293c3c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ctid",
+      "value": 1240,
+      "value_type": "hex",
+      "provenance": "thread_set_exception_ports_casa",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2ef378"
+    },
+    {
+      "category": "thread",
+      "name": "thread_id",
+      "value": 1232,
+      "value_type": "hex",
+      "provenance": "machine_load_context_msr_contextidr",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293c44"
+    },
+    {
+      "category": "thread",
+      "name": "thread_jop_flags",
+      "value": 256,
+      "value_type": "hex",
+      "provenance": "layout:thread.jop_flags@0x100 (report 90 device evidence)",
+      "confidence": "static",
+      "evidence": "thread_machine_upcb"
+    },
+    {
+      "category": "thread",
+      "name": "thread_mach_exc_info_code",
+      "value": 944,
+      "value_type": "hex",
+      "provenance": "mach_exc_info_store_quad",
+      "confidence": "static",
+      "evidence": "0xfffffff00a347804"
+    },
+    {
+      "category": "thread",
+      "name": "thread_mach_exc_info_exception_type",
+      "value": 940,
+      "value_type": "hex",
+      "provenance": "mach_exc_info_store_quad",
+      "confidence": "static",
+      "evidence": "0xfffffff00a347800"
+    },
+    {
+      "category": "thread",
+      "name": "thread_mach_exc_info_os_reason",
+      "value": 936,
+      "value_type": "hex",
+      "provenance": "mach_exc_info_store_quad",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3477fc"
+    },
+    {
+      "category": "thread",
+      "name": "thread_mach_exc_info_subcode",
+      "value": 952,
+      "value_type": "hex",
+      "provenance": "mach_exc_info_store_quad",
+      "confidence": "static",
+      "evidence": "0xfffffff00a34780c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_CpuDatap",
+      "value": 432,
+      "value_type": "hex",
+      "provenance": "machine_load_context_cpudatap",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293c24"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_contextdata",
+      "value": 264,
+      "value_type": "hex",
+      "provenance": "thread_ctx_stp_0x108_contextdata",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2d879c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_jop_pid",
+      "value": 456,
+      "value_type": "hex",
+      "provenance": "machine_load_context_jop_pid_adjacent",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293ce4"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_kstackptr",
+      "value": 336,
+      "value_type": "hex",
+      "provenance": "machine_load_context_kstackptr",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293c4c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_rop_pid",
+      "value": 448,
+      "value_type": "hex",
+      "provenance": "machine_load_context_rop_pid",
+      "confidence": "static",
+      "evidence": "0xfffffff00a293ce4"
+    },
+    {
+      "category": "thread",
+      "name": "thread_machine_upcb",
+      "value": 272,
+      "value_type": "hex",
+      "provenance": "thread_ctx_movk_1e91_upcb",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2d879c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_mutex_lck_mtx_s",
+      "value": 1064,
+      "value_type": "hex",
+      "provenance": "derived: lock_word-8",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2ef378"
+    },
+    {
+      "category": "thread",
+      "name": "thread_mutex_lock_word",
+      "value": 1072,
+      "value_type": "hex",
+      "provenance": "thread_set_exception_ports_casa",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2ef378"
+    },
+    {
+      "category": "thread",
+      "name": "thread_options",
+      "value": 200,
+      "value_type": "hex",
+      "provenance": "thread_options_setter",
+      "confidence": "static",
+      "evidence": "0xfffffff00a348dac"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ro_tro_exc_actions",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "thread_set_exception_ports_tro_exc_actions",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2f2328"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ro_tro_proc",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "panic_get_thread_proc_task_tro_proc",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2e3874"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ro_tro_task",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "panic_get_thread_proc_task_tro_task",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2e384c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_t_tro",
+      "value": 1032,
+      "value_type": "hex",
+      "provenance": "panic_get_thread_proc_task_tro_load",
+      "confidence": "static",
+      "evidence": "0xfffffff00a2e3828"
+    },
+    {
+      "category": "thread",
+      "name": "thread_task_threads_next",
+      "value": 1016,
+      "value_type": "hex",
+      "provenance": "thread_task_threads_ldr_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00a34553c"
+    },
+    {
+      "category": "thread",
+      "name": "thread_task_threads_prev",
+      "value": 1024,
+      "value_type": "hex",
+      "provenance": "thread_task_threads_ldr_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00a345540"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_alias",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.alias",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_alias_offset",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "alias:vm_map_entry_alias",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_bitfields",
+      "value": 32,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.bitfields",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_end",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_entry_ldp",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3bd138"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_flags",
+      "value": 56,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.flags",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_links_next",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.links_next",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_lock",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "vm_map_entry_lock_movz_30000",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3b0fc4"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_next",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.next",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_object_or_delta",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.object",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_object_pointer",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "alias:vm_map_entry_object_or_delta",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_size",
+      "value": 64,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.size",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_start",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_entry_ldp",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3bd138"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_submap_flag",
+      "value": 36,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_entry_submap_flag",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3bcfd4"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_entry_wired_count",
+      "value": 60,
+      "value_type": "hex",
+      "provenance": "type_encoding:vm_map_entry.wired",
+      "confidence": "static",
+      "evidence": "__cstring {vm_map_entry=}"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_hdr",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "vm_map_store_header_at_map0",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3d2700"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_header_links_next",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "vm_map_store_insert_first_entry",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3d2700"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_header_nentries",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "vm_map_store_insert_nentries_inc",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3d2700"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_lock",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_lock_call",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3bcec0"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_page_shift",
+      "value": 44,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_page_shift",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3bcd9c"
+    },
+    {
+      "category": "vm",
+      "name": "vm_map_pmap",
+      "value": 88,
+      "value_type": "hex",
+      "provenance": "vm_map_protect_pmap_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3bd108"
+    },
+    {
+      "category": "vm",
+      "name": "vm_named_entry_backing_copy",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "named_entry_loads_10_18_20",
+      "confidence": "static",
+      "evidence": "0xfffffff00a39cd34"
+    },
+    {
+      "category": "vm",
+      "name": "vm_named_entry_size",
+      "value": 32,
+      "value_type": "hex",
+      "provenance": "named_entry_loads_10_18_20",
+      "confidence": "static",
+      "evidence": "0xfffffff00a39cd34"
+    },
+    {
+      "category": "vm",
+      "name": "vm_object_ref_count",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "vm_object_deallocate_ldadd_refcount",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3d844c"
+    },
+    {
+      "category": "vm",
+      "name": "vm_object_refcount",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "alias:vm_object_ref_count",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3d844c"
+    },
+    {
+      "category": "vm",
+      "name": "vm_object_size",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "alias:vm_object_vo_un1_vou_size",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3e0f0c"
+    },
+    {
+      "category": "vm",
+      "name": "vm_object_vo_un1_vou_size",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "vm_object_compressor_pager_create_size",
+      "confidence": "static",
+      "evidence": "0xfffffff00a3e0f0c"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_data",
+      "value": 224,
+      "value_type": "hex",
+      "provenance": "vnode_accessor_pair:data=v_mount+8",
+      "confidence": "static",
+      "evidence": "0xfffffff00a4e8cc8"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_flag",
+      "value": 84,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_flag_rmw",
+      "confidence": "static",
+      "evidence": "0xfffffff00a4b518c"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_iocount",
+      "value": 100,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_iocount_check",
+      "confidence": "static",
+      "evidence": "0xfffffff00a4b50e8"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_mount",
+      "value": 216,
+      "value_type": "hex",
+      "provenance": "vnode_rele_internal_mount_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00a4af08c"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_name",
+      "value": 184,
+      "value_type": "hex",
+      "provenance": "vnode_getname_printable_name_load",
+      "confidence": "static",
+      "evidence": "0xfffffff00a497f64"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_ncchildren_tqh_first",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_vnode_ncchildren",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499da4"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_nclinks_lh_first",
+      "value": 64,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_vnode_nclinks",
+      "confidence": "static",
+      "evidence": "0xfffffff00a499d18"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_parent",
+      "value": 192,
+      "value_type": "hex",
+      "provenance": "vnode_accessor_pair:parent=v_name+8",
+      "confidence": "static",
+      "evidence": "0xfffffff00a48fad4"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_usecount",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_usecount_check",
+      "confidence": "static",
+      "evidence": "0xfffffff00a4b50f4"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_writecount",
+      "value": 176,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_writecount_inc",
+      "confidence": "static",
+      "evidence": "0xfffffff00a4b5168"
+    }
+  ],
+  "kexts": [
+    {
+      "bundle_id": "com.apple.AGXFirmwareKextG12PRTBuddy",
+      "version": "320.72",
+      "short_version": "320.72",
+      "vmaddr": 18446744005108638016,
+      "fileoff": 1106240,
+      "size": 65912,
+      "sha256": "86213756999df37e8d8ad5f71c8ba8ad21ddd6abe9db802c12e38d9cedb736f7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.AGXG12P",
+      "version": "320.72",
+      "short_version": "320.72",
+      "vmaddr": 18446744005108641264,
+      "fileoff": 1109488,
+      "size": 842560,
+      "sha256": "63dcf21f79869d0dcf68a78af03ee2f6ef22eaaf7b3a519d4d23e98e0ecbe574",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.AUC",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108791824,
+      "fileoff": 1260048,
+      "size": 99128,
+      "sha256": "767eb3ebfc0c3d98f80100079079ec4c2183f1a44b62ef6d5dc22e21fba0cf45",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.AppleFSCompression.AppleFSCompressionTypeZlib",
+      "version": "1.0.0",
+      "short_version": "182.40.3",
+      "vmaddr": 18446744005111830368,
+      "fileoff": 4298592,
+      "size": 115032,
+      "sha256": "dd695220f78b3d70aefe0a54cb1479dbeac08f780b20fdacf95c931fecb9bd57",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.EXBrightCalibrationConsumer",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005115575728,
+      "fileoff": 8043952,
+      "size": 65752,
+      "sha256": "40ecf80ae782653ffd113ac1f404342a2883d575101c114d540876934d9996a7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.IOTextEncryptionFamily",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116804320,
+      "fileoff": 9272544,
+      "size": 65856,
+      "sha256": "a5942e64a088fe0a9cb511f0859445a22f277284900c18935edc1a24ee878fc3",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AFKHIDTBDevice",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108629088,
+      "fileoff": 1097312,
+      "size": 115792,
+      "sha256": "236f87d963420da24f83342363a615996a22fbd504aacb3720b03b2f434088a8",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AOPTouchKext",
+      "version": "314",
+      "short_version": "314",
+      "vmaddr": 18446744005108753072,
+      "fileoff": 1221296,
+      "size": 65960,
+      "sha256": "f39123e831dc8c3d3699df93a9ddc35469539ead4c69d9f95e139fff87b0cfa4",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ASIOKit",
+      "version": "27.2.2",
+      "short_version": "27.2.2",
+      "vmaddr": 18446744005108755456,
+      "fileoff": 1223680,
+      "size": 344528,
+      "sha256": "cf5c865cdbb66894d33aac206e74b2925816ff9b4555069ca80afacdc0f4f2da",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleA7IOP",
+      "version": "1.0.2",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108807872,
+      "fileoff": 1276096,
+      "size": 82688,
+      "sha256": "1ebeb65804ebde2171bae54ee59436bad36bba5e77d85d6a3ba3da40c23a3147",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleA7IOP-AKFWrap-v4",
+      "version": "1.0.2",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108803328,
+      "fileoff": 1271552,
+      "size": 65824,
+      "sha256": "2e02ef020a17b17de6ecda49b8fba85da1f1fe3d9562f3744d0807bf2af6b1ec",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleA7IOP-ASCWrap-v2",
+      "version": "1.0.2",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108805888,
+      "fileoff": 1274112,
+      "size": 65736,
+      "sha256": "a6d6121f9cb6f0ff8af3ed758b8071cba5e30bd23479e1a1b18e450819233bef",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleALSColorSensor",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005108813392,
+      "fileoff": 1281616,
+      "size": 231144,
+      "sha256": "20f54700f33ac497a8e3f121dbb98d4addbf7227a51e87c8edcb19b4ce778742",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAOPAD5860",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111540352,
+      "fileoff": 4008576,
+      "size": 82312,
+      "sha256": "c50a6e658cbcafa3f2e7b9fc3e2973b0d42bbad54f1c8ec9440678f90ee6e36e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAOPAudio",
+      "version": "600.1",
+      "short_version": "600.1",
+      "vmaddr": 18446744005108834240,
+      "fileoff": 1302464,
+      "size": 346536,
+      "sha256": "8d6801f16497492bedb13333bab9879f27cc3d6637dc2d1f1294215000b07b18",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAOPHaptics",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111548016,
+      "fileoff": 4016240,
+      "size": 65984,
+      "sha256": "35561a82cf1bdf04d30ae2d8a3074aa9d4ada77d27da273f04c5a1591b927cf2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAOPVoiceTrigger",
+      "version": "600.6",
+      "short_version": "600.6",
+      "vmaddr": 18446744005108886976,
+      "fileoff": 1355200,
+      "size": 82536,
+      "sha256": "03f91e8b3d51187d8fb8706187665d021782ce4b08f31531cfe179b74661a937",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleARMPMU",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108928016,
+      "fileoff": 1396240,
+      "size": 148840,
+      "sha256": "d3cf60f7576af3ee0aaf33aefd401660bcd7b5dfd868a2f996fbba8fc279c0c7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleARMPlatform",
+      "version": "1.0.2",
+      "short_version": "1.0.2",
+      "vmaddr": 18446744005108941424,
+      "fileoff": 1409648,
+      "size": 578240,
+      "sha256": "4db2751f1be9d9d226a71d125eeb9a64bdbba1bba3239913167c6a8696067c7d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleARMWatchdogTimer",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005109009312,
+      "fileoff": 1477536,
+      "size": 82928,
+      "sha256": "879776cb85bd829498151d15b1d7d2651024adcfe32b1be2612294a49d15c6a7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAVD",
+      "version": "993.1",
+      "short_version": "993.1",
+      "vmaddr": 18446744005109016128,
+      "fileoff": 1484352,
+      "size": 1675456,
+      "sha256": "07f27176b251f0f64ee597c01333f4c1e14f1204a7e526f3129c98ddea05b699",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAVE2",
+      "version": "913.48.1",
+      "short_version": "913.48.1",
+      "vmaddr": 18446744005110176336,
+      "fileoff": 2644560,
+      "size": 3020688,
+      "sha256": "62fe4dfc1a2bc8bae1778e185ccaeae30fce6df7360876105e719de3fa4e5446",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleActuatorDriver",
+      "version": "1000.44",
+      "short_version": "1000.44",
+      "vmaddr": 18446744005111161808,
+      "fileoff": 3630032,
+      "size": 99280,
+      "sha256": "f1331568efac01a58734413695c4c4aadb10e4e9d89c4500a743f48b3c22222a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAstrisGpioProbe",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005111169120,
+      "fileoff": 3637344,
+      "size": 82360,
+      "sha256": "c740c3f5cbbdfa71761df2247a96317a09cc30d2a75327c3b43046decefa1923",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAudioClockLibs",
+      "version": "600.6",
+      "short_version": "600.6",
+      "vmaddr": 18446744005111172768,
+      "fileoff": 3640992,
+      "size": 65616,
+      "sha256": "d4a60d14f4ae87cb81d20d895c50fa4c7b97893e048a40806c6db040f4dc69cf",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleAuthCP",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111174880,
+      "fileoff": 3643104,
+      "size": 198160,
+      "sha256": "a38774a1041268f2ede7779f690e69a1073b4cff0118c460450d4060d90f9bbe",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleBSDKextStarter",
+      "version": "3",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111194128,
+      "fileoff": 3662352,
+      "size": 65680,
+      "sha256": "7e84f2d92497d0c57d045ddb6e1e24d04ff333effc24664f3a72e6d94af95b95",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleBasebandI19",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111195808,
+      "fileoff": 3664032,
+      "size": 181464,
+      "sha256": "132917a300d05fcfeb2863ef93e194cf5d92aec93fde18324c622a4b7cb6f2c1",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleBluetoothDebug",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111220384,
+      "fileoff": 3688608,
+      "size": 99152,
+      "sha256": "cf6c4f427528d5165f3f1c00c19d47fa019ad19a46420ae137c3b7cecca74722",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleBluetoothDebugService",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111228416,
+      "fileoff": 3696640,
+      "size": 65632,
+      "sha256": "1e05b01fe2d5e87092cda37c780c0dfa661b919ef86c5f394ab2c34f75e0b516",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleBluetoothModule",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111229968,
+      "fileoff": 3698192,
+      "size": 99072,
+      "sha256": "182f595fa2f20937bd424b9090c128391016ba8768f6f4e3d53f0ebf15d1304f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleC26Charger",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005111241488,
+      "fileoff": 3709712,
+      "size": 165272,
+      "sha256": "d9bca9e73e7ae8aabc34069df104ee16c008f519cd3fdb0015ade3d84dd4fe96",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleCS35L27Amp",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111552672,
+      "fileoff": 4020896,
+      "size": 180992,
+      "sha256": "aa0e523b7c352ee261e6dc930cb1dfb13d40742a61932bae19baed92937d4c6c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleCS42L77Audio",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111601792,
+      "fileoff": 4070016,
+      "size": 412176,
+      "sha256": "6f3820f7415ed3f05868e77e069004d418528d1fb63016956200f5b5ed012e0b",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleCSEmbeddedAudio",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111253808,
+      "fileoff": 3722032,
+      "size": 99040,
+      "sha256": "e03b926d39d53e417f763c96da5b9df8c13ca7f7570eae930438125dfb0e6b4b",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleCallbackPowerSource",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111257536,
+      "fileoff": 3725760,
+      "size": 82384,
+      "sha256": "2cf9d361d885e14c9d8822a61a85d2793a9106a8e4a83edfcfa961ce9a2d03b3",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleChestnutDisplayPMU",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111263648,
+      "fileoff": 3731872,
+      "size": 65784,
+      "sha256": "3a9fb05457ea9509dadbe0e86c8ce48f67b665c4e5497b662ad825fae7629e79",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleConvergedIPCBBControl",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111265808,
+      "fileoff": 3734032,
+      "size": 1060952,
+      "sha256": "56a0fee62101e8890fccf858d5192be54521d69b00b4c5f632555be3b39ef7d5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleConvergedIPCOLYBTControl",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111395456,
+      "fileoff": 3863680,
+      "size": 412000,
+      "sha256": "1ccd63aa6b83761ff3d4aa365f54605772b6fc882dba00b607310cf529cf375c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleConvergedPCI",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111429312,
+      "fileoff": 3897536,
+      "size": 346592,
+      "sha256": "864adbdfe67424ae00f4e9600d383807d9b0b897e6b43495a33bd2ed5f18816a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleDAPF",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111458112,
+      "fileoff": 3926336,
+      "size": 65704,
+      "sha256": "fc8205757c862ebd833d3bf7f5eaba21fb1e38a543bfd3acbff758a9af9805e5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleDiagnosticDataAccessReadOnly",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111460528,
+      "fileoff": 3928752,
+      "size": 65792,
+      "sha256": "bd25ffae514be75d03b861c66343f0dbf7bae41aa47ff760b6bb0c8bf4da5b2d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleDialogPMU",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005111462816,
+      "fileoff": 3931040,
+      "size": 66008,
+      "sha256": "a60c6675e11b112d54a46257f3c29765139d3ac02ed094d011682e84490213bc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleDiskImages2",
+      "version": "598.40.3",
+      "short_version": "598.40.3",
+      "vmaddr": 18446744005111465920,
+      "fileoff": 3934144,
+      "size": 148864,
+      "sha256": "24a43a125009d7fd86d30db4eb108a7c27d0235cb060dd338bdeb14ba014ee0f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleDockChannel",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111491936,
+      "fileoff": 3960160,
+      "size": 65912,
+      "sha256": "957bc1d082c2d027d4c104e23256bf7dc03e009e05ada8ae3cc16fc98a18c3d8",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEffaceableBlockDevice",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111499008,
+      "fileoff": 3967232,
+      "size": 65816,
+      "sha256": "9b08bf51d5355edf5144a0fdec426a1423651f72bfd10b27ca30ecb2da031c47",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEffaceableStorage",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111500864,
+      "fileoff": 3969088,
+      "size": 82416,
+      "sha256": "5d2aa8cee460062b545494a0ba945c1ff8075e0d882c852fcfae2a0e5440ca8e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedAudio",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111507792,
+      "fileoff": 3976016,
+      "size": 347032,
+      "sha256": "e22c54c696177d2077437d92f3f17205b6d7d4116d52bd9253e6e24d3d0b57f5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedAudioLibs",
+      "version": "600.6",
+      "short_version": "600.6",
+      "vmaddr": 18446744005111686112,
+      "fileoff": 4154336,
+      "size": 132248,
+      "sha256": "c3f5cdb5c9cefa2d9e22596ffec626a415ee18bad8c58523882d2fe26206fadc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedAudioResourceManager",
+      "version": "1000.45",
+      "short_version": "1000.45",
+      "vmaddr": 18446744005111709296,
+      "fileoff": 4177520,
+      "size": 65864,
+      "sha256": "1663f855a5f14c079c64790b43efbdc96ca7d370dc526382ede608a43c81f8ed",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedGPS",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111720864,
+      "fileoff": 4189088,
+      "size": 66088,
+      "sha256": "37f6109d569812c5100772301c06494946d870f658d4835e4a6821eb8cb64e51",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedLightSensor",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111723488,
+      "fileoff": 4191712,
+      "size": 181288,
+      "sha256": "d119b622174b6dbf191468f4052ed68564914b21cf5f8f7b9c3effe9099b5ff2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedMikeyBus",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111747456,
+      "fileoff": 4215680,
+      "size": 165504,
+      "sha256": "31f2b8b6971a60b9c3a7db08f8491e0580d71c122f30cfc530a1d0977710a986",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedPCIE",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111757536,
+      "fileoff": 4225760,
+      "size": 313424,
+      "sha256": "89281c84cadee26bb3452d34e70f304b8a9458961c1f8e4c270381ccfa02493a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedTempSensor",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005111802064,
+      "fileoff": 4270288,
+      "size": 181544,
+      "sha256": "5bccbfc65ff42ff1f5e1ec9dc1673fdc92c385bb74d62177640836989ee8cd0e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedUSB",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111815104,
+      "fileoff": 4283328,
+      "size": 99224,
+      "sha256": "c55bda931ec4253e62861aaa82586bd8aecee8d00fcb31fb720c3c8094517ca2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleEmbeddedUSBHost",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111820992,
+      "fileoff": 4289216,
+      "size": 99064,
+      "sha256": "d61ca8573f9010b13b4210da7aa7a45cfe1a532f4ca56d27bf5fdf88514437f4",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleFAN53740",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111828400,
+      "fileoff": 4296624,
+      "size": 65776,
+      "sha256": "693b797ed91c682639e7eed8a3d6ba396e31dbac60f3fe12c325e91fb9a36f7c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleFirmwareKit",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111846800,
+      "fileoff": 4315024,
+      "size": 496512,
+      "sha256": "60b92d703f99a39649e53cf3bc1f6bca27d6ce0143a25cfa014fd351cb488556",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleFirmwareUpdateKext",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111877712,
+      "fileoff": 4345936,
+      "size": 65968,
+      "sha256": "debf5e404f4192092a674c61cb998e266767ff8f7ce3b4128f7023a4891c6eac",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleGPIOICController",
+      "version": "1.0.2",
+      "short_version": "1.0.2",
+      "vmaddr": 18446744005111881392,
+      "fileoff": 4349616,
+      "size": 115648,
+      "sha256": "769e8128af7879e278322c559a9060ce6c64d4ece16151c08c2642b9c6082302",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleGameControllerPersonality",
+      "version": "14.1.2",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111887744,
+      "fileoff": 4355968,
+      "size": 65872,
+      "sha256": "a8e304dfb03fa8181f2d4089d4fff2db0d77158c28eda9661b00907d34d5b777",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleGenericMultitouch",
+      "version": "30",
+      "short_version": "30",
+      "vmaddr": 18446744005111890528,
+      "fileoff": 4358752,
+      "size": 131976,
+      "sha256": "53770d121408ae585261c3b545a84a3e5120a3c53fa182abef56df5a3e102d4e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleH10CameraInterface",
+      "version": "22.304.0",
+      "short_version": "22.304.0",
+      "vmaddr": 18446744005111931936,
+      "fileoff": 4400160,
+      "size": 773664,
+      "sha256": "5f2ab2c7c140a47ba453739cf1500fb0e390b342e5e331fc421ef0e08579b571",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleH10PearlCameraInterface",
+      "version": "22.304.0",
+      "short_version": "22.304.0",
+      "vmaddr": 18446744005112189440,
+      "fileoff": 4657664,
+      "size": 82496,
+      "sha256": "5cbbbe6ac71e636728867e97772297f268b5770caebf0718ac663316baa44455",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "version": "10.100.80",
+      "short_version": "10.100.80",
+      "vmaddr": 18446744005112192992,
+      "fileoff": 4661216,
+      "size": 1909848,
+      "sha256": "09d983ddae06efd1502ac7bdfc410ff270b9cc145ad0c4c338300aaa1a1071bc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": true
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHIDKeyboard",
+      "version": "9070.3",
+      "short_version": "9070.3",
+      "vmaddr": 18446744005112514768,
+      "fileoff": 4982992,
+      "size": 82512,
+      "sha256": "76d94d6f74d53755ec65b11e4416d507bcbe2ff2d5262ef9f2735219b997e540",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHIDTransport",
+      "version": "1000.41",
+      "short_version": "1000.41",
+      "vmaddr": 18446744005112521168,
+      "fileoff": 4989392,
+      "size": 660128,
+      "sha256": "c857702f6820eca589371271cc27723b6266681f628c80014554861bd5196ab4",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHIDTransportFIFO",
+      "version": "1000.41",
+      "short_version": "1000.41",
+      "vmaddr": 18446744005112575984,
+      "fileoff": 5044208,
+      "size": 132208,
+      "sha256": "adea35432ee2fff512336f9979b746bbda362e6206dcc34146d1516231aa30b2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHIDTransportMailbox",
+      "version": "1000.41",
+      "short_version": "1000.41",
+      "vmaddr": 18446744005112588896,
+      "fileoff": 5057120,
+      "size": 148680,
+      "sha256": "dbfe3ecb4764a6eaabf07696ed447433f3ba28eb83a3c9c174293045389fa9dc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHIDTransportSCMCommon",
+      "version": "1000.41",
+      "short_version": "1000.41",
+      "vmaddr": 18446744005112603360,
+      "fileoff": 5071584,
+      "size": 82440,
+      "sha256": "73eb299961806272962aefa64349f5e2a7224282189cfcf4d8a285ca3af1caeb",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHIDTransportSPI",
+      "version": "1000.41",
+      "short_version": "1000.41",
+      "vmaddr": 18446744005112606640,
+      "fileoff": 5074864,
+      "size": 363032,
+      "sha256": "d6eb4566142cd543a3b6745f0b133e8b1f84f70ea7661797694d4f2a95b8b2bd",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleHapticsSupportLEAP",
+      "version": "11.6",
+      "short_version": "11.6",
+      "vmaddr": 18446744005112641200,
+      "fileoff": 5109424,
+      "size": 379424,
+      "sha256": "1f1db88dbab1c354124d82bb06f8706a0bdf7fa00621854eb2952c101170e15d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleIDAMInterface",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005112677376,
+      "fileoff": 5145600,
+      "size": 65760,
+      "sha256": "8567e7ee68863651a49639dbed7fef6202468bb8957ba9445565ecd92c501db2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleIDV",
+      "version": "9.104",
+      "short_version": "9.104",
+      "vmaddr": 18446744005112680656,
+      "fileoff": 5148880,
+      "size": 82480,
+      "sha256": "4ac21acd3504bf61f2b1f14370f350e54cd958a88daba3d4a1ebed3a645bab60",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleIISController",
+      "version": "600.3",
+      "short_version": "600.3",
+      "vmaddr": 18446744005112687504,
+      "fileoff": 5155728,
+      "size": 99016,
+      "sha256": "f3018f9f16af95373dea8d826871bc4ab8a74ae027bd02e6887c24bff9886299",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleIPAppender",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005112692896,
+      "fileoff": 5161120,
+      "size": 82632,
+      "sha256": "e02aad9e5376fd503787b4ac3bc4ad328d098f5f42dad74281dcb33d6050a9cb",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleInputDeviceSupport",
+      "version": "1000.41",
+      "short_version": "1000.41",
+      "vmaddr": 18446744005112784528,
+      "fileoff": 5252752,
+      "size": 215304,
+      "sha256": "52b610f16db526974572f0d43fa285e37cbd09f6594097edb03eb317a43ff27f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleInterruptController",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005112801680,
+      "fileoff": 5269904,
+      "size": 65944,
+      "sha256": "5a15b1c3d579fe04c49989433f6c1bf35ba4fe343fe18d603c365bb7819c3d0c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleJPEGDriver",
+      "version": "8.1.7",
+      "short_version": "8.1.7",
+      "vmaddr": 18446744005112805168,
+      "fileoff": 5273392,
+      "size": 330720,
+      "sha256": "86334f0cee234979c0d2379d0e7176fa0eca56852d70e2ce0f4249119cfaf41d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleLMBacklight",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005112873712,
+      "fileoff": 5341936,
+      "size": 65856,
+      "sha256": "182e9687d1c03d13e6b513226d2f7ccb0e017f2ede9dbbc529321eeb99d8b4f2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleLightningErrorHandler",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005112876512,
+      "fileoff": 5344736,
+      "size": 65728,
+      "sha256": "006a0ce237fc97d058b374889a9e2c35b352e3245271dd33eaec427321e5bdb6",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleLockdownMode",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005112881216,
+      "fileoff": 5349440,
+      "size": 164504,
+      "sha256": "7e4c02548ed20c4857379eb189ee67eace5d17c451f5ca8a5756f6933de21275",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleM2ScalerCSCDriver",
+      "version": "265.0.0",
+      "short_version": "266.0.0",
+      "vmaddr": 18446744005112902016,
+      "fileoff": 5370240,
+      "size": 2667872,
+      "sha256": "def7dd134f0f5348d2be1a0ec9e6f599f42a5efa0df020d9ed3cb174f5068dbb",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleM68Buttons",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005113855280,
+      "fileoff": 6323504,
+      "size": 197840,
+      "sha256": "c8e940ffd6f35539a7cae684ababfed9ceea6fe417328372252826b2dffc9134",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMCA2-T8030",
+      "version": "1100.2",
+      "short_version": "1100.2",
+      "vmaddr": 18446744005113879488,
+      "fileoff": 6347712,
+      "size": 264360,
+      "sha256": "cba38a620a33350241ed0aee43a633929adb0609931435c847104aae6963d447",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMikeyBusAudio",
+      "version": "600.2",
+      "short_version": "600.2",
+      "vmaddr": 18446744005113904368,
+      "fileoff": 6372592,
+      "size": 165240,
+      "sha256": "7a8c533e093eaead264c183acc91b66dc465402aba3acabf1fd77d88f3633876",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMobileApNonce",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005113921824,
+      "fileoff": 6390048,
+      "size": 82528,
+      "sha256": "a412f8fa491a6e3cac4d6cd9ae092d411c8c009c0230015d1dc513d1347f1234",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMobileDispH12P",
+      "version": "140.0",
+      "short_version": "140.0",
+      "vmaddr": 18446744005113930096,
+      "fileoff": 6398320,
+      "size": 2848848,
+      "sha256": "c07bdaada8421a2e9fa91112e7d78354e4cfaccb2601f9150b7d6496f70ee8b2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMobileFileIntegrity",
+      "version": "1.0.5",
+      "short_version": "1.0.5",
+      "vmaddr": 18446744005114217312,
+      "fileoff": 6685536,
+      "size": 298480,
+      "sha256": "a842e35de624e95cf2e644bd5961ed25d8958ad18d00ac36a4003a6016c95b7a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMultiFunctionManager",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114273216,
+      "fileoff": 6741440,
+      "size": 99424,
+      "sha256": "72121c69234ca3030c46aabd877065f5edbd6cacd2a5427077efe630a4db6131",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMultitouchDriver",
+      "version": "1000.44",
+      "short_version": "1000.44",
+      "vmaddr": 18446744005114284624,
+      "fileoff": 6752848,
+      "size": 214744,
+      "sha256": "5e3767428e54cfa3a1094cb42b1beb1c614d041b6d9b2652a4bf246e05bb8959",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleMultitouchSPI",
+      "version": "1000.44",
+      "short_version": "1000.44",
+      "vmaddr": 18446744005114310752,
+      "fileoff": 6778976,
+      "size": 65688,
+      "sha256": "0b728022cde1f02af1e07c6690b75b1e6ee5ffc0e03baebe7e9d2ba1cc592d12",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleNANDConfigAccess",
+      "version": "1.0.0",
+      "short_version": null,
+      "vmaddr": 18446744005114312752,
+      "fileoff": 6780976,
+      "size": 65640,
+      "sha256": "9a13b2ec90fed58365a54ea57d3f14dd57cf3176ae51dee11a75e8c7143fc7c4",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleOLYHAL",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114314320,
+      "fileoff": 6782544,
+      "size": 198480,
+      "sha256": "d25d27155b8d65167cffb78b421932b7be54a0b67dd08064b5a7a53beaaa64bc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleOnboardSerial",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114344320,
+      "fileoff": 6812544,
+      "size": 132832,
+      "sha256": "4131b7ccff567359803e9edba017f60f368e57c1837dc9c73889e191ae6fca8b",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleOrion",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005114352736,
+      "fileoff": 6820960,
+      "size": 148656,
+      "sha256": "2975a2ad32871868d7c5557665339c2d3b39257fa845f3c6469761b62eceafe5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePIODMA",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114363296,
+      "fileoff": 6831520,
+      "size": 82392,
+      "sha256": "0fdf82ee0094ebdc2aea4be0eea21bc3b5d4ec0ec67895e1679515ff1d00e077",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePMGR",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114367440,
+      "fileoff": 6835664,
+      "size": 594400,
+      "sha256": "10556b18e8040a5f1302590f664b7dd81b2d207177bd59fd939f161a34455c77",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePMP",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114435776,
+      "fileoff": 6904000,
+      "size": 115880,
+      "sha256": "6fbc3b8d34ba40e76a70ba517e213b1fe6e19b021bc1ef3e1f9aa806ac9ceebf",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePMPFirmware",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114442816,
+      "fileoff": 6911040,
+      "size": 65752,
+      "sha256": "1dd7e492100960ffa627f8dac3f4f2f02102fa4b241fb3305e417ebb0d53b5df",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePearlSEPDriver",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114445392,
+      "fileoff": 6913616,
+      "size": 395984,
+      "sha256": "68110a930566895cad020da2ca9fe84107cab7ca8a14f9a430a4c9b8b4995888",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePhoneBTM",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005114513984,
+      "fileoff": 6982208,
+      "size": 198488,
+      "sha256": "401416361dbb3377da7d3fb78a7646c54aa71428a01e1d3fdd4ebb282b5e052b",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ApplePinotLCD",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005114536016,
+      "fileoff": 7004240,
+      "size": 65776,
+      "sha256": "b661ca3cfa74dcad2ef823dfebfca66aad4436eb920ffdf487ef5bec85053eab",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleProxDriver",
+      "version": "59",
+      "short_version": "59",
+      "vmaddr": 18446744005114537872,
+      "fileoff": 7006096,
+      "size": 99040,
+      "sha256": "ab554493e5650da934e822fa1b52f5e871ce6e32ffb5d2a712ab3067405149d5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleS5L8920XPWM",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005114543872,
+      "fileoff": 7012096,
+      "size": 65936,
+      "sha256": "4846dcba9689aa61c436831c031773edfae9cc872d68ec1908f777d1bed52488",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleS5L8940XI2C",
+      "version": "1.0.0d2",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005114546768,
+      "fileoff": 7014992,
+      "size": 65944,
+      "sha256": "ee4cfb69dae55b29e6ae6688fa8c58d0dcf36cd56fea66b3185cdbef87018a35",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleS5L8960XNCO",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114550704,
+      "fileoff": 7018928,
+      "size": 65752,
+      "sha256": "148086a8e8908847435a69929f21407b318535882d168747809acf5095b6dbb7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleS5L8960XUSB",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114552464,
+      "fileoff": 7020688,
+      "size": 65784,
+      "sha256": "a921a64555abbd29bb0c6ef8ec81822f2db0a8931fa876bce272385ca9efec41",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleS8000AES",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114555184,
+      "fileoff": 7023408,
+      "size": 82360,
+      "sha256": "f14a42e7d37dd5e8e99130cbc74a161c1054c87c7fb4689565ac7df664859d58",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleS8000DWI",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005114561888,
+      "fileoff": 7030112,
+      "size": 65872,
+      "sha256": "d945ee5c5b4623701940eb2e7e3a8f678d9d85e635d520486c1350f7b3c7fe28",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSART",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114564000,
+      "fileoff": 7032224,
+      "size": 65920,
+      "sha256": "2acd05258a8664b307c5e103cb5c18bc34b6ed02b07fd2acbd9334b84f122ac1",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSEPCredentialManager",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114568944,
+      "fileoff": 7037168,
+      "size": 477680,
+      "sha256": "ee7867b887ac5e3ae019dfaf1cafba71c42ed5598cf5681b0440e50cc21ba432",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSEPKeyStore",
+      "version": "2",
+      "short_version": "2",
+      "vmaddr": 18446744005114656832,
+      "fileoff": 7125056,
+      "size": 363440,
+      "sha256": "d06a8040276f58a91da54bc0628ea45c2914a80bb1c42c2e7919d7c7e6e395db",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSEPManager",
+      "version": "1.0.1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114681568,
+      "fileoff": 7149792,
+      "size": 496224,
+      "sha256": "22c411a6dece9a06bc22f22b8277d513e3c7a4667ba831cda3b90745270acb88",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSMC",
+      "version": "3.1.9",
+      "short_version": "3.1.9",
+      "vmaddr": 18446744005114812032,
+      "fileoff": 7280256,
+      "size": 314216,
+      "sha256": "ea9020cd6d5d1db5a4a03b4fa05364ff0914087d0cd5b2564225ae9886b602d7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSMCWirelessCharger",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005114856384,
+      "fileoff": 7324608,
+      "size": 148648,
+      "sha256": "417cb94dcf4754288dfc777e2555a9321913c03ee899801707ec9eed78cf8ae0",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSPMI",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005114874368,
+      "fileoff": 7342592,
+      "size": 99096,
+      "sha256": "7bd17108e9cfa43b1d3f0dfb148ca1f62ffb4d0eed9070f8ffcc1bc392a0e3a7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSPMIPMU",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005114887408,
+      "fileoff": 7355632,
+      "size": 115752,
+      "sha256": "b07a0741404f648088a9b4eaf93c3941ee688f674e87a156f41c21d4ae4fb75d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSPU",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114900432,
+      "fileoff": 7368656,
+      "size": 479840,
+      "sha256": "0eeef4ceb77e6156992cc8a1299b88518efc5f81f8ca760f5bcf13c978440ae1",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSPURose",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114930240,
+      "fileoff": 7398464,
+      "size": 181848,
+      "sha256": "74c43ba041330103e22b420584f8028e19b7690e18be4421121152ffada465de",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSPUSphere",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114948736,
+      "fileoff": 7416960,
+      "size": 65928,
+      "sha256": "8a0d06e50b1bd6b7e022f81d62324ae88b8b65900cd9c274b0735cb9dd4ad16f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSSE",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114951584,
+      "fileoff": 7419808,
+      "size": 98864,
+      "sha256": "362dd996a95af938af433fd143fb3960cd806c4f5bb148ac08e3bb9695db447c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSamsungSPI",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114959328,
+      "fileoff": 7427552,
+      "size": 82416,
+      "sha256": "d8d02ba82083d17a9a684fe8da42fe54752894bdae53b3072c6d37aabd4de2ab",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSamsungSerial",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005114964288,
+      "fileoff": 7432512,
+      "size": 65848,
+      "sha256": "69e42d904714a296a5af8382e15a06f6bb72b09da9d035082c8a4d944ba1a9a5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSerialShim",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114966256,
+      "fileoff": 7434480,
+      "size": 65704,
+      "sha256": "2451db4d24434e9114bf1094bff3aa1e67db5a1006c4ba9d5108afdb53f3a1b8",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSmartBatteryManagerEmbedded",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114968256,
+      "fileoff": 7436480,
+      "size": 329792,
+      "sha256": "b13d0ad8d05853abdc4f24b99ed7c3560b81537f48be53cf7e14e6f5815245f0",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSmartIO2",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115024672,
+      "fileoff": 7492896,
+      "size": 115856,
+      "sha256": "4f5e37652955241e6d50fa933c1dc7e14f2e8e41b9ba58d3e8d1e6826a579281",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleStockholmControl",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005115044640,
+      "fileoff": 7512864,
+      "size": 164896,
+      "sha256": "07f400e7ea493dd2d58d101e42e7b7f92888337b80b07186ae66d618191f464b",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSynopsysMIPIDSI",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005115073408,
+      "fileoff": 7541632,
+      "size": 99056,
+      "sha256": "72f47db5e6fa31daabb2a69e70ee112d782830d1ba773ead29d58da98501c9aa",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleSynopsysOTGDevice",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116886512,
+      "fileoff": 9354736,
+      "size": 164752,
+      "sha256": "e887c4033951668e9dfcfb24a534e183f0a6109b81e6b98b3bb1a3df7a7811a2",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8011USB",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115085056,
+      "fileoff": 7553280,
+      "size": 65808,
+      "sha256": "ab1c4eaa8755061ab24cf84573ccfdad8cd39f2401218a0c6be6acdce4b354e0",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8020DART",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115088032,
+      "fileoff": 7556256,
+      "size": 82448,
+      "sha256": "1a239e913b565bf341a3370b6136d823d59f18587115f81be3e83e8daafd8d6c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8027TypeCPhy",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115368416,
+      "fileoff": 7836640,
+      "size": 147912,
+      "sha256": "ea9a07f2b857af2d478cc80806efb205f8525c4cb7dcb4760dc4dd1f11daf1f9",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8027USB",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115095712,
+      "fileoff": 7563936,
+      "size": 147872,
+      "sha256": "057dee36ecb5ce1b094cd4d775b4809d353673646ec50cc280c53b63446e76c7",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115169184,
+      "fileoff": 7637408,
+      "size": 115728,
+      "sha256": "9fcb8c1d5eba77b5bdb120be7c1eb02963e00f4bd8bbe163e37f70e2e4c6fa31",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030CLPCv3",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115188560,
+      "fileoff": 7656784,
+      "size": 478168,
+      "sha256": "1564c989eda370c741e1bbc3063c0b04fde5f13f87400fe530a06f96f31cfbed",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030PCIe",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115205936,
+      "fileoff": 7674160,
+      "size": 98944,
+      "sha256": "ec5102956a5ab03bc01739b9fcc4fd65c4cd492964ad1ff4a52e878e1ee9b1c6",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030PMGR",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115215712,
+      "fileoff": 7683936,
+      "size": 197656,
+      "sha256": "6ae8d7fd4f88527e56614264e4f85af794865b5a25ecb55ef3f97312c5c06fee",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030PPM",
+      "version": "3.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115231440,
+      "fileoff": 7699664,
+      "size": 544664,
+      "sha256": "4dbdb01211650ecf384b4fa8a6abc5b45907e89da52042f1259241de2df06a4f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030SOCTuner",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115318624,
+      "fileoff": 7786848,
+      "size": 66032,
+      "sha256": "3b1e203150089602c77ac3be9cb9b01fc6a8f54a59b60a1780b24c7a746ad5a8",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleT8030TypeCPhy",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115443200,
+      "fileoff": 7911424,
+      "size": 65664,
+      "sha256": "f803cf205d3c546370e47981e679afc4b1090ddea1d5dc5a3c87c910ef573dda",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleTemperatureSensor",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005115321312,
+      "fileoff": 7789536,
+      "size": 115736,
+      "sha256": "a4770201fab09a32b4eb29dfa5686857ac0b4c2269a351f7c40a92e761bc3c44",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleTopCaseHIDEventDriver",
+      "version": "1000.22",
+      "short_version": "1000.22",
+      "vmaddr": 18446744005115326960,
+      "fileoff": 7795184,
+      "size": 98936,
+      "sha256": "76b5f391688aa9cdd53ae8db2d4ff5bdec261a5d7b034c49d9fa38d8f4c1cdbc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleTriStar",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005115337808,
+      "fileoff": 7806032,
+      "size": 198088,
+      "sha256": "98987c8e4260f4acf4b786788b78ba9663930f9ac6659c4c6f22387b74cafde1",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleTypeCPhy",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115354800,
+      "fileoff": 7823024,
+      "size": 131856,
+      "sha256": "d39d0e31c884f0b41b1d3b9087b8db65a09d4ef122f1f513b832e6e505e83592",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBAudio",
+      "version": "910.2",
+      "short_version": "910.2",
+      "vmaddr": 18446744005115444800,
+      "fileoff": 7913024,
+      "size": 576904,
+      "sha256": "aa7109965acc4f8bfa1b4aeb89d8a5335173931dbaa56862eb717871eda25319",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBCardReader",
+      "version": "564",
+      "short_version": "564",
+      "vmaddr": 18446744005115064640,
+      "fileoff": 7532864,
+      "size": 99288,
+      "sha256": "501f68ed99f95b63de3231ec863da05220a47b3bd572e09c61c9d8338022d2c9",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBDeviceAudioController",
+      "version": "910.2",
+      "short_version": "910.2",
+      "vmaddr": 18446744005115466336,
+      "fileoff": 7934560,
+      "size": 65912,
+      "sha256": "4679d0360bee78b33590b4bd96b176b78000df05ffc1fa8bc6dbf4093528cf9d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBDeviceMux",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005115468976,
+      "fileoff": 7937200,
+      "size": 82720,
+      "sha256": "7ec83ede1478d11f5a04c76676cf73655851edc3d8a82f47f1e92de034803775",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBDeviceNCM",
+      "version": "5.0.0",
+      "short_version": "5.0.0",
+      "vmaddr": 18446744005115475648,
+      "fileoff": 7943872,
+      "size": 99488,
+      "sha256": "93a38bcca3308b1aa2a7471ba6400c99453239d06a608a8b63867647fdb79e01",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBEthernetDevice",
+      "version": "7.0",
+      "short_version": "7.0",
+      "vmaddr": 18446744005115489792,
+      "fileoff": 7958016,
+      "size": 82520,
+      "sha256": "2256035169719906e0085a554af54873ccfa6f66a79ba29037581a99c853fc22",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBEthernetHost",
+      "version": "8.1.1",
+      "short_version": "8.1.1",
+      "vmaddr": 18446744005115494496,
+      "fileoff": 7962720,
+      "size": 82432,
+      "sha256": "abb0c94665d571a5fbec1652757f5fe6d569c9e955099567efbca6c361e55d43",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBHostMergeProperties",
+      "version": "1.2",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117143936,
+      "fileoff": 9612160,
+      "size": 65680,
+      "sha256": "e5b6f8320552cc512c200d5eb38ec4adaed8afcf1bbf0f1fc17051be5dec7c73",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBMassStorageInterfaceNub",
+      "version": "564",
+      "short_version": "564",
+      "vmaddr": 18446744005115071216,
+      "fileoff": 7539440,
+      "size": 65776,
+      "sha256": "a955a0197968ae905e6becd0d8a7c43e756436e08ea52329e95fb11fdf985ddc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBMike",
+      "version": "1.0.0d1",
+      "short_version": "1.0.0d1",
+      "vmaddr": 18446744005115499088,
+      "fileoff": 7967312,
+      "size": 82536,
+      "sha256": "f3e3255af48021156e7c2d505b97e65e54fa95f298e9e61fd7c4a55131dbc725",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBTopCaseDriver",
+      "version": "1000.22",
+      "short_version": "1000.22",
+      "vmaddr": 18446744005115335792,
+      "fileoff": 7804016,
+      "size": 65664,
+      "sha256": "32657e2426b62675b29ec4a8e8db92240dccb88740d0c68f972902803830f697",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBXDCI",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116903360,
+      "fileoff": 9371584,
+      "size": 214144,
+      "sha256": "36f2c9545310d11d0dcbbdfa083606f88dbd6e2fbef04f87165c197fbb9c7e90",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.AppleUSBXDCIARM",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116938112,
+      "fileoff": 9406336,
+      "size": 460288,
+      "sha256": "f3fac4da37643549edb4f51699ee1ffa2751ae163d33c4cadf3c03bcacd882a1",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.DiskImages",
+      "version": "493.0.0",
+      "short_version": "493.0.0",
+      "vmaddr": 18446744005116444560,
+      "fileoff": 8912784,
+      "size": 99296,
+      "sha256": "38e2a33c6fef44ac7f858e889c17ff1d98cb86cf8f95a7fa204faa3eef02ee33",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.DiskImages.FileBackingStore",
+      "version": "493.0.0",
+      "short_version": "493.0.0",
+      "vmaddr": 18446744005116449632,
+      "fileoff": 8917856,
+      "size": 65928,
+      "sha256": "732f6606ee5c5a7d3c38f5519123ac0b86f075bc1af6e85e7e3db099cb883e5f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.DiskImages.KernelBacked",
+      "version": "493.0.0",
+      "short_version": "493.0.0",
+      "vmaddr": 18446744005116451808,
+      "fileoff": 8920032,
+      "size": 82584,
+      "sha256": "c39e4070797088a823e0287bebd636fc6bdc6333f951dd3f46c9761db35c35bc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.DiskImages.RAMBackingStore",
+      "version": "493.0.0",
+      "short_version": "493.0.0",
+      "vmaddr": 18446744005116454288,
+      "fileoff": 8922512,
+      "size": 65736,
+      "sha256": "e9669c4d1412e1096ddc0458f340a96b20864e6159f615541f18a43314aa2188",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.DiskImages.ReadWriteDiskImage",
+      "version": "493.0.0",
+      "short_version": "493.0.0",
+      "vmaddr": 18446744005116455984,
+      "fileoff": 8924208,
+      "size": 65648,
+      "sha256": "795599d470b8d8b7d6d1aebbbbace1ef2c3843c163d7d001d143085db4869897",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.DiskImages.UDIFDiskImage",
+      "version": "493.0.0",
+      "short_version": "493.0.0",
+      "vmaddr": 18446744005116457552,
+      "fileoff": 8925776,
+      "size": 98912,
+      "sha256": "6f4f07c4a27745c992393d8ff1404b7b25d1ba4ad015483dc768843e9d1da17d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.ExclavesAudioKext",
+      "version": "410.1",
+      "short_version": "410.1",
+      "vmaddr": 18446744005115579424,
+      "fileoff": 8047648,
+      "size": 165144,
+      "sha256": "a2daf6689605abef3a8ea54bdb346a3ca0c8580680bf758773a5bd3bcdc1fc4c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.FairPlayIOKit",
+      "version": "72.19.0",
+      "short_version": "72.19.0",
+      "vmaddr": 18446744005115604800,
+      "fileoff": 8073024,
+      "size": 2753976,
+      "sha256": "8b5a5d7464b047acb9526e4b8f2d82da1866e800ae2d2f16d1d9885388c2949c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.IISAudioIsolatedStreamECProxy",
+      "version": "610.1",
+      "short_version": "610.1",
+      "vmaddr": 18446744005115884704,
+      "fileoff": 8352928,
+      "size": 65848,
+      "sha256": "51c8243befedc22c63bb956a850890cd1afe0f8b0516856eec45997bc5ad5e31",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.IOACIPCFamily",
+      "version": "1",
+      "short_version": "0.8",
+      "vmaddr": 18446744005115888448,
+      "fileoff": 8356672,
+      "size": 1191616,
+      "sha256": "b0567b28c10f29614c045349256318ff49bec3e135bd6f27efd725dfb53ae6cd",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.IOAudioCodecs",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116317936,
+      "fileoff": 8786160,
+      "size": 115536,
+      "sha256": "0a7366e8056f0ca4961a93cc91b7bdc4f4141e9fc39e1f6231f5e6d87d48276e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.IODARTFamily",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116346880,
+      "fileoff": 8815104,
+      "size": 148656,
+      "sha256": "96cbfad91065dd5868c49b83e7ebecdcb77f88fc9776df24e9b10c2fe7ac10f8",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.IOHIDPowerSource",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116508864,
+      "fileoff": 8977088,
+      "size": 99152,
+      "sha256": "c7815db6147c78046f7f278b80fcb38387a83845a8508a75158b73a903f53521",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.IOSlaveProcessor",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116759712,
+      "fileoff": 9227936,
+      "size": 65888,
+      "sha256": "dbb9087ce69a673c3e8ae4b3e1c5b4ee0a6b1b200c13f338824b3f43e150f04a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.RTBuddy",
+      "version": "1.0.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005117447792,
+      "fileoff": 9916016,
+      "size": 430712,
+      "sha256": "58f77904753a1087fe075021279f0feeff7fc6af141d13f8b7f5e3bc47568cc3",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.VideoProcessing",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005119571520,
+      "fileoff": 12039744,
+      "size": 65872,
+      "sha256": "f0c8fd5162d0489928e81a3f4f2d12277e451859d0475284a78c983387368759",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.corecapture",
+      "version": "1.0.4",
+      "short_version": "1.0",
+      "vmaddr": 18446744005119905920,
+      "fileoff": 12374144,
+      "size": 280736,
+      "sha256": "f1438cceddd647942c483aba1ebceb0a982ead5f2558d98f9915d31455077a85",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.mDNSOffloadUserClient-Embedded",
+      "version": "1.0.1b8",
+      "short_version": "1.0.1b8",
+      "vmaddr": 18446744005120041792,
+      "fileoff": 12510016,
+      "size": 66000,
+      "sha256": "20fb147843e2da744a85f150b097cde100dc2f16a385907f15e9b0d7033d35fb",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleSynopsysUSBXHCI",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005117083744,
+      "fileoff": 9551968,
+      "size": 476912,
+      "sha256": "aed76633d78958ed4c1118b9fbee639210423167ea88ef4e7708ee03ca3269f1",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBCommon",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115463376,
+      "fileoff": 7931600,
+      "size": 82736,
+      "sha256": "340e6f46376797fbdeb303aa56f88479b25e7c01066de98c0536ecd4b34f7a11",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBHostCompositeDevice",
+      "version": "1.2",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117138864,
+      "fileoff": 9607088,
+      "size": 65896,
+      "sha256": "d25d6b6d354ad4fbc6b15268e2f46216d3fb12d471bb0912192c4b644576aeef",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBHostDeviceSupport",
+      "version": "1.0",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117142048,
+      "fileoff": 9610272,
+      "size": 65704,
+      "sha256": "394bc5620acdd400df16294499c72afda81e78834b1708307da0fc029ec03ca9",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBHostPacketFilter",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005117145664,
+      "fileoff": 9613888,
+      "size": 65952,
+      "sha256": "92912247c28e64780a1c8d974633f38269bd776f7990aec98a44b8b2d0b73a27",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBHostiOSDevice",
+      "version": "1.0",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117150256,
+      "fileoff": 9618480,
+      "size": 65728,
+      "sha256": "f39721fd9b61b7f860c4bce4602bad0b702dd6ff30bc7c9cd80f91ffb5f9b2d3",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBHub",
+      "version": "1.2",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117153840,
+      "fileoff": 9622064,
+      "size": 181184,
+      "sha256": "69bad635186f6034fd230e7e53080e9ea86aaf5e5da9eef0ad42752d964297e3",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.AppleUSBXHCI",
+      "version": "1.2",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117171408,
+      "fileoff": 9639632,
+      "size": 411776,
+      "sha256": "d7ca2824f3fed568c0bff3a8a2775dee3e4500bf1338ed98732f1d2a57df862f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.IOUSBHostHIDDevice",
+      "version": "1.2",
+      "short_version": "1.2",
+      "vmaddr": 18446744005117216368,
+      "fileoff": 9684592,
+      "size": 82376,
+      "sha256": "11b9b4f8d4393f0f0f92060a3008572dfdf06181e7e77077e6a477cd8e07b68a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.cdc",
+      "version": "5.0.0",
+      "short_version": "5.0.0",
+      "vmaddr": 18446744005115461232,
+      "fileoff": 7929456,
+      "size": 65888,
+      "sha256": "ed263ec294a06c3ee626c1064c5efe4732bff799efa6aac02a25c00abc2b3cbe",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.cdc.ecm",
+      "version": "5.0.0",
+      "short_version": "5.0.0",
+      "vmaddr": 18446744005115481440,
+      "fileoff": 7949664,
+      "size": 82544,
+      "sha256": "40a5df56d537196f329523385b48c028fca34deb45a7ac63ef4271168eccd2dc",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.cdc.ncm",
+      "version": "5.0.0",
+      "short_version": "5.0.0",
+      "vmaddr": 18446744005115506352,
+      "fileoff": 7974576,
+      "size": 115984,
+      "sha256": "2e1ed83c7e4bbb3b2f0a3b67b0e6e164f76b3234cc4b8b67235da89e46bd44c5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.ethernet.asix",
+      "version": "5.0.0",
+      "short_version": "5.0.0",
+      "vmaddr": 18446744005115483952,
+      "fileoff": 7952176,
+      "size": 131968,
+      "sha256": "abcd02e002c79ce70e53a189429bfc6b0674feee588bfcf96891fcf97770116f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.driver.usb.networking",
+      "version": "5.0.0",
+      "short_version": "5.0.0",
+      "vmaddr": 18446744005115517456,
+      "fileoff": 7985680,
+      "size": 66064,
+      "sha256": "9d8e905d9b2c77c0d504cb69995cfadc011c970878f491dcbb913ef09ce06828",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.filesystems.apfs",
+      "version": "3288.40.13",
+      "short_version": "3288.40.13",
+      "vmaddr": 18446744005119574208,
+      "fileoff": 12042432,
+      "size": 1843960,
+      "sha256": "a2448eeeb8851d469cd23723309ddbad7c5a15b348476f70e350c53a01192b68",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.filesystems.lifs",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005120020080,
+      "fileoff": 12488304,
+      "size": 215832,
+      "sha256": "4689b2cb2adafa5243b10537b1237f16ec8c552bd291c8569adb0c72ca1100ea",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.filesystems.tmpfs",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005120048064,
+      "fileoff": 12516288,
+      "size": 99352,
+      "sha256": "c541d6ee751444972bc26a3e8f3783ea8d05dd3cd815c778f6be17a0eb2766ea",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.AppleARMIISAudio",
+      "version": "610.1",
+      "short_version": "610.1",
+      "vmaddr": 18446744005108902480,
+      "fileoff": 1370704,
+      "size": 165192,
+      "sha256": "5ce03a336733a8c975b330f8a79c30062c8ae622961a1367838a17ee706ae163",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.AppleSEPGenericTransfer",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005114651888,
+      "fileoff": 7120112,
+      "size": 82416,
+      "sha256": "4b20c4d5b0c532d5f241741bcd5c4530d6b2b822994205bbaed9d97449081373",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.CoreAnalyticsFamily",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115521776,
+      "fileoff": 7990000,
+      "size": 99224,
+      "sha256": "0c482485a1c86c32037e322907b230a78aa5548a011acbb18763d388a9513f30",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOAVFamily",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116014416,
+      "fileoff": 8482640,
+      "size": 808640,
+      "sha256": "42de6430c951e5c87c815d0a40a03b8507b035c3f8351782e1d240e3ed6b373d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOAccessoryManager",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116165760,
+      "fileoff": 8633984,
+      "size": 1335528,
+      "sha256": "8729baf0ffde7030d0088c6f70505f56ccc55d5a444a09d8f2fed4b204da029e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOAccessoryPortUSB",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116312272,
+      "fileoff": 8780496,
+      "size": 66016,
+      "sha256": "b3a48c2769b0cd570b39ca7268dace0ef56a2ce8d474b1e2922f0fe40180751d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOAudio2Family",
+      "version": "1.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116315392,
+      "fileoff": 8783616,
+      "size": 82576,
+      "sha256": "72ac647dedaed93c320c0697bcd33ca00e6669e900317db4f1960057cd7f054c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOBiometricFamily",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116329936,
+      "fileoff": 8798160,
+      "size": 115904,
+      "sha256": "a62676e0ef0d6e43287669a273536f748a6bcaead65508d6c56e33f18990910b",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOCECFamily",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116341248,
+      "fileoff": 8809472,
+      "size": 65848,
+      "sha256": "91802cdd396a44cbcdb30de3b588f387f413e2b1d58184754142976a01e8291e",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOCryptoAcceleratorFamily",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005116343872,
+      "fileoff": 8812096,
+      "size": 66112,
+      "sha256": "30da3a5fad9333b52fe20dfb256fdd35dbd48147d6c735997b25abac7ca9ed6d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOGPUFamily",
+      "version": "162.13",
+      "short_version": "162.13",
+      "vmaddr": 18446744005116356512,
+      "fileoff": 8824736,
+      "size": 414016,
+      "sha256": "d0a59c4bfbd6c675dd37806b8c613ceb69740f3202ec91216382d94d1f68436d",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOGameControllerFamily",
+      "version": "14.1.2",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116405040,
+      "fileoff": 8873264,
+      "size": 181920,
+      "sha256": "ef1496ab983fe5d83e0a86701fa7d39c171ba9184df21c2f7b7ea1b7bbe20c75",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOHDCPFamily",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116419312,
+      "fileoff": 8887536,
+      "size": 132024,
+      "sha256": "bfb77a6cd5531d1ccd36e4bf7cf40c800f32e45a99b31de2a5c76bcf16838855",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOHIDFamily",
+      "version": "2.0.0",
+      "short_version": "2.0.0",
+      "vmaddr": 18446744005116472336,
+      "fileoff": 8940560,
+      "size": 677072,
+      "sha256": "f4155b642a35ff9642556f890779f5fd24d6faf25e5c350f53865f4aeb264a65",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOMikeyBusFamily",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116513728,
+      "fileoff": 8981952,
+      "size": 198288,
+      "sha256": "e6cc2552ad3fa69b32b2fe13fecbdeb128253f33162d97132af79b4edcf5d68c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOMobileGraphicsFamily",
+      "version": "343.0.0",
+      "short_version": "343.0.0",
+      "vmaddr": 18446744005116521248,
+      "fileoff": 8989472,
+      "size": 265184,
+      "sha256": "82f6ba4831e60dcda5c91635aa35fc7f2a1dc06ee5846a7c8fd50b2cb5645049",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IONVMeFamily",
+      "version": "2.1.0",
+      "short_version": "2.1.0",
+      "vmaddr": 18446744005116563200,
+      "fileoff": 9031424,
+      "size": 563256,
+      "sha256": "3bed9ad2cf078d98a4e2ccacbe667c14e7e92ced7ae309f5b40c4547d8242662",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IONetworkFamily",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116633568,
+      "fileoff": 9101792,
+      "size": 65640,
+      "sha256": "7010579bb5b230a7b7ec3afd4a2a109a0a1be6dda7996af61f5b701220a8bac6",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IONetworkingFamily",
+      "version": "3.4",
+      "short_version": "3.4",
+      "vmaddr": 18446744005116635168,
+      "fileoff": 9103392,
+      "size": 199528,
+      "sha256": "b23863deb31859a900407b14f4004153a09004f06093c544b545e69f8c59ccb6",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOPCIFamily",
+      "version": "2.9",
+      "short_version": "2.9",
+      "vmaddr": 18446744005116641456,
+      "fileoff": 9109680,
+      "size": 395592,
+      "sha256": "8210506eff87e3e4f0ad53b8ef85fdb21b48b23db3a13943ac7ee83996f7b982",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOPortFamily",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116698208,
+      "fileoff": 9166432,
+      "size": 49176,
+      "sha256": "dca6f5eb76f20385e876dc369a54f731c6b9ee4697ced792104fdb551644d8de",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOReportFamily",
+      "version": "47",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116714592,
+      "fileoff": 9182816,
+      "size": 65944,
+      "sha256": "c55d36e104a45cdc994bc83703da6729865e2e8cfe581e429413134a33367c05",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOSCSIArchitectureModelFamily",
+      "version": "565.40.2",
+      "short_version": "565.40.2",
+      "vmaddr": 18446744005116718096,
+      "fileoff": 9186320,
+      "size": 182080,
+      "sha256": "972d63102ba62e0970de2e18c139fb317627d92cfb4433a484c60be58d889cd4",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOSCSIBlockCommandsDevice",
+      "version": "565.40.2",
+      "short_version": "565.40.2",
+      "vmaddr": 18446744005116726096,
+      "fileoff": 9194320,
+      "size": 116032,
+      "sha256": "23b85a635ad406efed4820b503d1756e6204ad6c23e9a8e2f90f8fc784da8893",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOSerialFamily",
+      "version": "11",
+      "short_version": "11",
+      "vmaddr": 18446744005116732240,
+      "fileoff": 9200464,
+      "size": 82792,
+      "sha256": "849c30829e57189042c851bca76ed774c45a1cc21b63cb9a3174f94296045ccf",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOSkywalkFamily",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005116735632,
+      "fileoff": 9203856,
+      "size": 399024,
+      "sha256": "d2b131d2c816a7d002edcdefe8be9f549bad34ab52d49d91fe4706bd56fad8cb",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOSlowAdaptiveClockingFamily",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005116761520,
+      "fileoff": 9229744,
+      "size": 65904,
+      "sha256": "d8a4ab52e09fe60a0fa4a76a662c76265a408b462167178a21276a8cfee07b9f",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOStorageFamily",
+      "version": "2.1",
+      "short_version": "2.1",
+      "vmaddr": 18446744005116764816,
+      "fileoff": 9233040,
+      "size": 198576,
+      "sha256": "36da507697a0e420be0330311653cd229942ccf7f0bc37b91b4a0dcb6b85ef37",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOStreamFamily",
+      "version": "1.1.0",
+      "short_version": "1.1.0",
+      "vmaddr": 18446744005116773056,
+      "fileoff": 9241280,
+      "size": 65968,
+      "sha256": "c8a2d912725874ff0323da0af4bd89c8f7d2ed0033398c6616220ea6785649db",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOSurface",
+      "version": "403.1",
+      "short_version": "403.1",
+      "vmaddr": 18446744005116774960,
+      "fileoff": 9243184,
+      "size": 314376,
+      "sha256": "f27079317b9c360c197f8c0fcdb03331a5620e47d5cc013880d522976ff8cfa9",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOTimeSyncFamily",
+      "version": "1510.7",
+      "short_version": "1510.7",
+      "vmaddr": 18446744005116806512,
+      "fileoff": 9274736,
+      "size": 363464,
+      "sha256": "24b8fb5c86217d994995aafa6a203c76e2c31ff97b1cba7cde790ae518b78088",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOUSBDeviceFamily",
+      "version": "2.0.0",
+      "short_version": "2.0.0",
+      "vmaddr": 18446744005116861968,
+      "fileoff": 9330192,
+      "size": 264192,
+      "sha256": "5b7d3e335ef779e7d8032bcac06682d3906a62034bd87691df6f2b65996669c4",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOUSBHostFamily",
+      "version": "1.2",
+      "short_version": "1.2",
+      "vmaddr": 18446744005116997696,
+      "fileoff": 9465920,
+      "size": 807496,
+      "sha256": "b2d006bbcff4d3e479bb9b17128a416167a0957b6890f7543711252552d4c793",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOUSBMassStorageDriver",
+      "version": "283",
+      "short_version": "283",
+      "vmaddr": 18446744005117223184,
+      "fileoff": 9691408,
+      "size": 182208,
+      "sha256": "7cf9b2587ded97101da74f9ed50f23a719c359cd4329955b89943a28d745e8e8",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.iokit.IOUserEthernet",
+      "version": "1.0.1",
+      "short_version": "1.0.1",
+      "vmaddr": 18446744005117235920,
+      "fileoff": 9704144,
+      "size": 82832,
+      "sha256": "70b6504c5255d13284fe1e913e7b04c35065fc05e3cc6720ad74a307a8c44acb",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kec.AppleEncryptedArchive",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005111827088,
+      "fileoff": 4295312,
+      "size": 65768,
+      "sha256": "0171593ff5ce253105fb558ce0759e9e7ce640ff7c198b6d0f8f05ef56095955",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kec.Compression",
+      "version": "1.0",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115520592,
+      "fileoff": 7988816,
+      "size": 65664,
+      "sha256": "161c4e536374cbdda793aced6b9b79da38011de49f49051913b155e3130e235a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kec.Libm",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108596736,
+      "fileoff": 1064960,
+      "size": 65624,
+      "sha256": "5c0d8dfee9b0df5af59bedbc6950a00f26a36fce6ababf56ad4a6dbc839e8d84",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kec.corecrypto",
+      "version": "27.0",
+      "short_version": "27.0",
+      "vmaddr": 18446744005119934720,
+      "fileoff": 12402944,
+      "size": 609536,
+      "sha256": "7eac2af6d35c9ca1b3bda9ed8f8787fbd242ef9706b60ed9abf71ec8078e095a",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kec.pthread",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108625568,
+      "fileoff": 1093792,
+      "size": 82528,
+      "sha256": "45ae8c524b302b3b0a9cf9de83ccd44416a29968e2dab18878b9df7bd72fe085",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kext.AppleMatch",
+      "version": "1.0.0d1",
+      "short_version": "50.40.2",
+      "vmaddr": 18446744005113903008,
+      "fileoff": 6371232,
+      "size": 65696,
+      "sha256": "5da6b1f431891eaa241c3538aa542fcc6c5fa77b3fdbc345f9eef417114dd46c",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.kext.CoreTrust",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005115537760,
+      "fileoff": 8005984,
+      "size": 147992,
+      "sha256": "41a2cabd6a3a1763cbb6c231dbc6b6aededfa0aca8ac10f1bcdd8d2b9028a6b5",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.nke.l2tp",
+      "version": "1.9",
+      "short_version": "1.9",
+      "vmaddr": 18446744005117434976,
+      "fileoff": 9903200,
+      "size": 82752,
+      "sha256": "64ad1fa3f6285ca8751e2665b5f423206ec336cd87f0f3520a6df4088cb30e48",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.nke.ppp",
+      "version": "1.9",
+      "short_version": "1.9",
+      "vmaddr": 18446744005117439232,
+      "fileoff": 9907456,
+      "size": 83032,
+      "sha256": "d52e98e5538a440e09cbe64561872dcce30b014fa2b4f366e720e51e4fed8920",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.plugin.IOgPTPPlugin",
+      "version": "1510.7",
+      "short_version": "1510.7",
+      "vmaddr": 18446744005117240800,
+      "fileoff": 9709024,
+      "size": 708768,
+      "sha256": "173be957f4ea9117a6ea0b4eb3c37e0555f1fa9993437258c6871cce21df2b01",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.security.AKSAnalytics",
+      "version": "1",
+      "short_version": "1.0",
+      "vmaddr": 18446744005108710064,
+      "fileoff": 1178288,
+      "size": 148184,
+      "sha256": "370b011e7f1b73403693b1ce5ef52533431441055a8185b50878eb92c0808c04",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.security.AppleImage4",
+      "version": "7.0.0",
+      "short_version": "7.0.0",
+      "vmaddr": 18446744005112696272,
+      "fileoff": 5164496,
+      "size": 346664,
+      "sha256": "080a1e418715dd1c2f2790c7a07a2f6ed09cfe8f77107b33fb265efde88cf286",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.security.Image4",
+      "version": "1.0.0",
+      "short_version": "1.0.0",
+      "vmaddr": 18446744005117387328,
+      "fileoff": 9855552,
+      "size": 165224,
+      "sha256": "f3f3c2cfb4f2c3fca162472cb922c0cc3d06ebe0a817ff524e660596ea611256",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    },
+    {
+      "bundle_id": "com.apple.security.sandbox",
+      "version": "300.0",
+      "short_version": "300.0",
+      "vmaddr": 18446744005117496576,
+      "fileoff": 9964800,
+      "size": 2379048,
+      "sha256": "4851b824d3a8bad3015bdd3c42a9a434de47ef0b65e8bf36785024994e999524",
+      "hash_method": "sha256(ipsw kernel extract file)",
+      "is_ane": false
+    }
+  ],
+  "warnings": [
+    "thread_mutex probe matched 20 inlined sites with identical offsets; using first",
+    "machine_load_context probe matched 2 equivalent sites; using first",
+    "type encoding ^{thread=...} not found",
+    "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone12_1_24B5084k/kexts (244 entries; not uploaded)"
+  ],
+  "slide_pin": {
+    "schema": 1,
+    "kind": "kaslr_leak_lr_vote",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "segment": "__TEXT_EXEC",
+      "vmaddr": 18446744005134456064,
+      "vmsize": 1386720
+    },
+    "slide": {
+      "min": 0,
+      "max": 4294950912,
+      "step": 16384,
+      "low_bits": 36,
+      "low_mask": 68719476735
+    },
+    "vote": {
+      "min_hits": 12,
+      "min_distinct": 4,
+      "min_ratio": 2,
+      "require_all": true
+    },
+    "candidates": [
+      {
+        "name": "ane_sel0_lr0",
+        "va": 18446744005135043344,
+        "low36": 144968464,
+        "offset": 587280,
+        "pattern": "ane_sel0_lr0"
+      },
+      {
+        "name": "ane_sel0_lr1",
+        "va": 18446744005135806984,
+        "low36": 145732104,
+        "offset": 1350920,
+        "pattern": "ane_sel0_lr1"
+      },
+      {
+        "name": "ane_sel0_lr2",
+        "va": 18446744005135105160,
+        "low36": 145030280,
+        "offset": 649096,
+        "pattern": "ane_sel0_lr2"
+      },
+      {
+        "name": "ane_sel0_lr3",
+        "va": 18446744005135367116,
+        "low36": 145292236,
+        "offset": 911052,
+        "pattern": "ane_sel0_lr3"
+      }
+    ]
+  },
+  "ane_template": {
+    "schema": 1,
+    "kind": "ane_f2_slot_map",
+    "source": {
+      "bundle_id": "com.apple.driver.AppleH11ANEInterface",
+      "text_exec_vmaddr": 18446744005134456064,
+      "text_exec_size": 1386720,
+      "do_program_create": 18446744005135044380,
+      "complete_program_create": 18446744005135046356,
+      "program_load": 18446744005134756756
+    },
+    "store": {
+      "pc1": 18446744005135045876,
+      "pc2": 18446744005135045880,
+      "offset": 8024
+    },
+    "regs": {
+      "value": "x21",
+      "base1": "x20",
+      "base2": "x28"
+    },
+    "slots": {
+      "x20_lo": 369,
+      "x20_hi": 370,
+      "x21_lo": 367,
+      "x21_hi": 368,
+      "x28_lo": 297,
+      "x28_hi": 298,
+      "x20_add": 373,
+      "x28_add": 301
+    },
+    "read": {
+      "resource_offset": 160,
+      "pointer_offset": 112,
+      "final_offset": 8032,
+      "v_sub": 112,
+      "delta20": 8,
+      "delta28": 4294959432,
+      "out_offset": 128
+    },
+    "benign": {
+      "v64_low": 1,
+      "v64_high": 1,
+      "delta20": 176,
+      "delta28": 8
+    },
+    "write": {
+      "delta28": 24,
+      "delta20": 0
+    },
+    "patch_offsets": {
+      "read": {
+        "p_x21_lo": 16772,
+        "p_x21_hi": 17080,
+        "p_x20_add": 17388,
+        "p_x28_add": 17696,
+        "v64_lo": 16828,
+        "v64_hi": 17136,
+        "delta20": 17472,
+        "delta28": 17780
+      },
+      "write": {
+        "p_x20_lo": 16772,
+        "p_x20_hi": 17080,
+        "p_x21_lo": 17388,
+        "p_x21_hi": 17696,
+        "p_x28_add": 18004,
+        "p_x20_add": 18312,
+        "x20_lo_value": 16828,
+        "x20_lo_zero": 16856,
+        "x20_hi_value": 17136,
+        "x20_hi_zero": 17164,
+        "x21_lo_value": 17444,
+        "x21_lo_zero": 17472,
+        "x21_hi_value": 17752,
+        "x21_hi_zero": 17780,
+        "x28_add_zero": 18060,
+        "x28_add_value": 18088,
+        "x20_add_zero": 18368,
+        "x20_add_zero2": 18396
+      }
+    }
+  },
+  "validation_errors": []
+}
