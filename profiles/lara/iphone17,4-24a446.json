@@ -266,7 +266,7 @@
       "zero_template_sha256": "9c04e4cff00cd8635cbf1cb25544193eb613a52d53461d7d3206fe166ff65cfe",
       "zero_template_size": 65536
     },
-    "generated_at": "2026-12-26T16:50:39Z",
+    "generated_at": "2026-12-26T17:15:06Z",
     "generated_from": "data/offsets.db",
     "kernel_sha256": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
     "kernel_uuid": "E575AB61-4149-373F-8E0E-A7AD26E41C12",
@@ -413,6 +413,60 @@
     "machine": "iPhone17,4",
     "missing": [],
     "schema": 1,
+    "slide_leak": {
+      "kind": "kaslr_decmpfs_leak",
+      "os_version": "27.0.1",
+      "preferred": "lzfse_bvxn",
+      "schema": 1,
+      "triggers": {
+        "lzfse_bvxn": {
+          "available": true,
+          "params": {
+            "block_magic": "bvxn",
+            "cut": 22,
+            "decmpfs_magic": 1668116582,
+            "decmpfs_type": 11,
+            "groom": {
+              "park_pool": 1900,
+              "park_threads": 800,
+              "squeeze_chunk": 16777216,
+              "squeeze_margin": 402653184,
+              "stack_collect_tick_s": 5,
+              "stack_size": 16384
+            },
+            "kpage_off": 0,
+            "max_miss": 64,
+            "msync_invalidate": true,
+            "plain_len": 698,
+            "pread_size": 65536,
+            "scan": {
+              "dedupe_distinct_words": true,
+              "frame_chain_min_links": 3,
+              "stack_page_size": 16384
+            },
+            "uncompressed_size": 65536
+          },
+          "reason": "truncated LZFSE bvxn block live (fixed in iOS 27.3; Terminus 27.0-27.2.1)"
+        },
+        "resourcefork": {
+          "available": true,
+          "params": {
+            "chunk_size": 65536,
+            "decmpfs_magic": 1668116582,
+            "decmpfs_type": 10,
+            "file_size": 2097152,
+            "fresh_file_per_loop": true,
+            "hole_off": 16,
+            "nfull": 16,
+            "nshort": 16,
+            "regions": 16,
+            "scan_hole_off": 16,
+            "scan_len": 65520
+          },
+          "reason": "CVE-2026-132412 live (fixed in iOS 27.2)"
+        }
+      }
+    },
     "slide_pin": {
       "candidates": [
         {
@@ -449,8 +503,8 @@
       "slide": {
         "low_bits": 36,
         "low_mask": 68719476735,
-        "max": 1879048192,
-        "min": 268435456,
+        "max": 4294950912,
+        "min": 0,
         "step": 16384
       },
       "source": {
@@ -465,11 +519,36 @@
         "min_ratio": 2,
         "require_all": true
       }
+    },
+    "va_layout": {
+      "active_band": "classic",
+      "bits": 39,
+      "canonical_top_byte": 255,
+      "kernel_va_ranges": [
+        [
+          18446743523953737728,
+          18446744069414584320
+        ],
+        [
+          18446741874686296064,
+          18446742424442109952
+        ]
+      ],
+      "kind": "kernel_va_layout",
+      "preserve_tag": false,
+      "schema": 1,
+      "sign_bit": 274877906944,
+      "sign_extend_mask": 18446743523953737728,
+      "tag_bits": 8,
+      "tag_mask": 18374686479671623680,
+      "tag_shift": 56,
+      "top_byte_tag": false,
+      "va_mask": 549755813887
     }
   },
   "schema": 1,
-  "sha256": "697f82ac2274cdada007d00630bd32050120f92e8360cb1c34a911fdd0f17624",
-  "signature_ed25519": "93d456aa3ea8fb3f03dd7d96b7f93dbe17cdfd957b2bf847d62cd1e2a9a0fda046d45866eb2d1b5596a0e4dd4a20eba0fa91c231f5ce41b5c80983f584a0e00d",
+  "sha256": "d90caa13d383eac0aeedc22225e75a47d8a5e4acfa1ab8b494dd2542d58c7532",
+  "signature_ed25519": "2d3cd823e243496fed389ddf45cc1fc4f35679de7bbf7b24b53ef0e4aaa0fa6e815c847998c1c3d645b6901c5123ef1b7c2c1241dc2e40a906c3ac3da4d3c803",
   "signature_encoding": "hex",
   "signed_payload": "canonical-json(profile)"
 }
