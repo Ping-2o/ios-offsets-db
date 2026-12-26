@@ -1,0 +1,53 @@
+// Generated from data/offsets.db for iPhone17,5 24A437 (kernel 8364f6c6dfdd893e...)
+// INCOMPLETE: 14 lara offset(s) missing: off_thread_machine_upcb, off_thread_machine_contextdata, off_proc_p_fd, off_proc_p_name, off_proc_ro_p_ucred, off_ucred_cr_label, off_vm_map_hdr, off_vm_map_header_nentries, off_vm_map_entry_links_next, off_vm_map_header_links_next, off_vm_named_entry_backing_copy, off_vm_named_entry_size, off_label_l_perpolicy_amfi, off_label_l_perpolicy_sandbox
+static void apply_offsets_iPhone17_5_24A437(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    sizeof_ipc_entry = 0x18;
+    // MISSING: off_thread_machine_upcb = <not extracted for this build>;
+    // MISSING: off_thread_machine_contextdata = <not extracted for this build>;
+    // MISSING: off_proc_p_fd = <not extracted for this build>;
+    // MISSING: off_proc_p_name = <not extracted for this build>;
+    // MISSING: off_proc_ro_p_ucred = <not extracted for this build>;
+    // MISSING: off_ucred_cr_label = <not extracted for this build>;
+    // MISSING: off_vm_map_hdr = <not extracted for this build>;
+    // MISSING: off_vm_map_header_nentries = <not extracted for this build>;
+    // MISSING: off_vm_map_entry_links_next = <not extracted for this build>;
+    // MISSING: off_vm_map_header_links_next = <not extracted for this build>;
+    // MISSING: off_vm_named_entry_backing_copy = <not extracted for this build>;
+    // MISSING: off_vm_named_entry_size = <not extracted for this build>;
+    // MISSING: off_label_l_perpolicy_amfi = <not extracted for this build>;
+    // MISSING: off_label_l_perpolicy_sandbox = <not extracted for this build>;
+}

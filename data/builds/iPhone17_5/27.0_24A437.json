@@ -3,7 +3,7 @@
   "device": "iPhone17,5",
   "build": "24A437",
   "version": "27.0",
-  "generated_at": "2026-12-26T08:45:22Z",
+  "generated_at": "2026-12-26T09:08:08Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/d79065c6-1467-4207-b204-4c8f9d080aa1/iPhone17,5_27.0_24A437_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
@@ -121,7 +121,17 @@
     "imageboot_mount_image": "0xfffffff00b1b1b64",
     "vm_map_protect": "0xfffffff00acb1560",
     "vm_object_deallocate": "0xfffffff00accc414",
-    "vm_object_compressor_pager_create": "0xfffffff00acd5080"
+    "vm_object_compressor_pager_create": "0xfffffff00acd5080",
+    "panic_get_thread_proc_task": "0xfffffff00aba6988",
+    "proc_pidpathinfo_internal": "0xfffffff00b19e674",
+    "proc_ro_ref_task": "0xfffffff00b0fd3f4",
+    "task_create_internal": "0xfffffff00ac27ae8",
+    "task_init": "0xfffffff00ac277c4",
+    "mach_port_kobject_description_from_user": "0xfffffff00ab94fd0",
+    "vnode_getname_printable": "0xfffffff00ad9c7ac",
+    "vnode_rele_internal": "0xfffffff00adb336c",
+    "vnode_ref_ext": "0xfffffff00adb9384",
+    "cache_enter_locked": "0xfffffff00ad9e29c"
   },
   "symbolicator": {
     "matched": 5130,
@@ -196,7 +206,8 @@
       "compiler arch h17, clone MLIR token h17g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h17 / h17g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)"
-    ]
+    ],
+    "extra_args": ""
   },
   "offsets": [
     {
@@ -427,6 +438,15 @@
     },
     {
       "category": "ipc",
+      "name": "ipc_port_ip_kobject",
+      "value": 80,
+      "value_type": "hex",
+      "provenance": "mach_port_kobject_ipc_port_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00ab95098"
+    },
+    {
+      "category": "ipc",
       "name": "ipc_space_is_table",
       "value": 72,
       "value_type": "hex",
@@ -512,6 +532,14 @@
       "name": "host_stats_umull_site",
       "value": 18446744005170280956,
       "value_type": "hex",
+      "provenance": "offsetfinder2:host_stats note",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_stats_variant",
+      "value": "umull",
+      "value_type": "string",
       "provenance": "offsetfinder2:host_stats note",
       "confidence": "static"
     },
@@ -604,6 +632,123 @@
       "confidence": "static"
     },
     {
+      "category": "namecache",
+      "name": "namecache_nc_child_tqe_next",
+      "value": 16,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_child_tailq_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e614"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_child_tqe_prev",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_child_tailq_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e614"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_dvp",
+      "value": 72,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_dvp_vp_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e40c"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_name",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_name_store",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e40c"
+    },
+    {
+      "category": "namecache",
+      "name": "namecache_nc_vp",
+      "value": 80,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_dvp_vp_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e40c"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_flag",
+      "value": 1108,
+      "value_type": "hex",
+      "provenance": "pinsertchild_flag_ldclr",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0f84a8"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_list_le_next",
+      "value": 0,
+      "value_type": "hex",
+      "provenance": "pinsertchild_allproc_list_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0f84a0"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_list_le_prev",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "pinsertchild_allproc_list_insert",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0f84a4"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_pid",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "pinsertchild_parent_pid_copy",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0f8284"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_proc_ro",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "pinsertchild_proc_ro_compare",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0f828c"
+    },
+    {
+      "category": "proc",
+      "name": "proc_p_textvp",
+      "value": 1336,
+      "value_type": "hex",
+      "provenance": "proc_pidpathinfo_textvp_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00b19e690"
+    },
+    {
+      "category": "proc",
+      "name": "proc_ro_pr_task",
+      "value": 8,
+      "value_type": "hex",
+      "provenance": "proc_ro_ref_task_task_load",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0fd418"
+    },
+    {
+      "category": "proc",
+      "name": "proc_task_alloc",
+      "value": 3640,
+      "value_type": "hex",
+      "provenance": "pinsertchild_proc_task_alloc",
+      "confidence": "static",
+      "evidence": "0xfffffff00b0f8344"
+    },
+    {
       "category": "symbol",
       "name": "allproc",
       "value": 18446744005182603904,
@@ -638,12 +783,57 @@
     },
     {
       "category": "task",
+      "name": "task_itk_space",
+      "value": 784,
+      "value_type": "hex",
+      "provenance": "task_init_itk_space_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac279c4"
+    },
+    {
+      "category": "task",
+      "name": "task_map",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "task_create_internal_map_store",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac27d2c"
+    },
+    {
+      "category": "task",
+      "name": "task_proc_ro",
+      "value": 968,
+      "value_type": "hex",
+      "provenance": "task_create_internal_proc_ro_after_ref_task",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac282a4"
+    },
+    {
+      "category": "task",
       "name": "task_security_config",
       "value": 1708,
       "value_type": "hex",
       "provenance": "task_exc_guard_setter_ldrh",
       "confidence": "static",
       "evidence": "0xfffffff00ac325e8"
+    },
+    {
+      "category": "task",
+      "name": "task_size",
+      "value": 1720,
+      "value_type": "hex",
+      "provenance": "task_create_internal_size_add",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac27b48"
+    },
+    {
+      "category": "task",
+      "name": "task_threads_next",
+      "value": 80,
+      "value_type": "hex",
+      "provenance": "task_create_internal_threads_list_init",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac27e6c"
     },
     {
       "category": "thread",
@@ -790,6 +980,60 @@
       "evidence": "0xfffffff00ac3df88"
     },
     {
+      "category": "thread",
+      "name": "thread_ro_tro_exc_actions",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "thread_set_exception_ports_tro_exc_actions",
+      "confidence": "static",
+      "evidence": "0xfffffff00abe5570"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ro_tro_proc",
+      "value": 24,
+      "value_type": "hex",
+      "provenance": "panic_get_thread_proc_task_tro_proc",
+      "confidence": "static",
+      "evidence": "0xfffffff00aba6a20"
+    },
+    {
+      "category": "thread",
+      "name": "thread_ro_tro_task",
+      "value": 40,
+      "value_type": "hex",
+      "provenance": "panic_get_thread_proc_task_tro_task",
+      "confidence": "static",
+      "evidence": "0xfffffff00aba69f8"
+    },
+    {
+      "category": "thread",
+      "name": "thread_t_tro",
+      "value": 1048,
+      "value_type": "hex",
+      "provenance": "panic_get_thread_proc_task_tro_load",
+      "confidence": "static",
+      "evidence": "0xfffffff00aba69d4"
+    },
+    {
+      "category": "thread",
+      "name": "thread_task_threads_next",
+      "value": 1032,
+      "value_type": "hex",
+      "provenance": "thread_task_threads_ldr_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac3a7a0"
+    },
+    {
+      "category": "thread",
+      "name": "thread_task_threads_prev",
+      "value": 1040,
+      "value_type": "hex",
+      "provenance": "thread_task_threads_ldr_pair",
+      "confidence": "static",
+      "evidence": "0xfffffff00ac3a7a4"
+    },
+    {
       "category": "vm",
       "name": "vm_map_entry_alias",
       "value": 48,
@@ -887,6 +1131,78 @@
       "provenance": "vm_object_compressor_pager_create_size",
       "confidence": "static",
       "evidence": "0xfffffff00acd50b8"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_flag",
+      "value": 84,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_flag_rmw",
+      "confidence": "static",
+      "evidence": "0xfffffff00adb945c"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_iocount",
+      "value": 100,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_iocount_check",
+      "confidence": "static",
+      "evidence": "0xfffffff00adb93cc"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_mount",
+      "value": 216,
+      "value_type": "hex",
+      "provenance": "vnode_rele_internal_mount_autda",
+      "confidence": "static",
+      "evidence": "0xfffffff00adb3588"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_name",
+      "value": 184,
+      "value_type": "hex",
+      "provenance": "vnode_getname_printable_name_load",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9c7e0"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_ncchildren_tqh_first",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_vnode_ncchildren",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e5fc"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_nclinks_lh_first",
+      "value": 64,
+      "value_type": "hex",
+      "provenance": "cache_enter_locked_vnode_nclinks",
+      "confidence": "static",
+      "evidence": "0xfffffff00ad9e570"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_usecount",
+      "value": 96,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_usecount_check",
+      "confidence": "static",
+      "evidence": "0xfffffff00adb93d8"
+    },
+    {
+      "category": "vnode",
+      "name": "vnode_v_writecount",
+      "value": 176,
+      "value_type": "hex",
+      "provenance": "vnode_ref_ext_writecount_inc",
+      "confidence": "static",
+      "evidence": "0xfffffff00adb9438"
     }
   ],
   "kexts": [
