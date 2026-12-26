@@ -221,35 +221,62 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
         notes.append("symbol pinsertchild missing; allproc/kernproc not derived")
         return out, notes
     insns = k.disasm(start, 0x500)
-    adrp_page: dict[int, int] = {}
     allproc = None
+    # allproc insertion materializes the list-head address with ADRP+ADD and
+    # loads it with ADRP+LDR of the same page+imm. Newer compilers emit the LDR
+    # before the ADD; require the list-insertion tail (str xR,[xD]; str xD,[xR,#8])
+    # so unrelated same-page globals are ignored.
     for idx, ins in enumerate(insns):
-        m = re.fullmatch(r"adrp (x\d+), #0x([0-9a-f]+)", f"{ins.mnemonic} {ins.op_str}")
-        if m:
-            adrp_page[int(m.group(1)[1:])] = int(m.group(2), 16)
-            continue
         m = re.fullmatch(r"add (x\d+), (x\d+), #0x([0-9a-f]+)", f"{ins.mnemonic} {ins.op_str}")
-        if m and m.group(1) == m.group(2):
-            r = int(m.group(1)[1:])
-            imm = int(m.group(3), 16)
-            if r in adrp_page and 0 < imm < 0x1000:
-                page = adrp_page[r]
-                for j in range(idx + 1, min(idx + 8, len(insns))):
-                    nxt = insns[j]
-                    m2 = re.fullmatch(r"adrp (x\d+), #0x([0-9a-f]+)", f"{nxt.mnemonic} {nxt.op_str}")
-                    if not m2 or int(m2.group(2), 16) != page:
-                        continue
-                    for l in insns[j + 1:j + 4]:
-                        m3 = re.fullmatch(r"ldr (x\d+), \[(x\d+), #0x([0-9a-f]+)\]", f"{l.mnemonic} {l.op_str}")
-                        if m3 and m3.group(2) == m2.group(1) and int(m3.group(3), 16) == imm:
-                            target = page + imm
-                            if k.in_data(target):
-                                allproc = target
-                                break
-                    if allproc:
-                        break
-            if allproc:
+        if not m or m.group(1) != m.group(2):
+            continue
+        r = int(m.group(1)[1:])
+        imm = int(m.group(3), 16)
+        if not (0 < imm < 0x1000):
+            continue
+        page = None
+        for q in range(idx - 1, max(-1, idx - 9), -1):
+            ma = re.fullmatch(rf"adrp x{r}, #0x([0-9a-f]+)", f"{insns[q].mnemonic} {insns[q].op_str}")
+            if ma:
+                page = int(ma.group(1), 16)
                 break
+        if page is None:
+            continue
+        target = page + imm
+        if not k.in_data(target):
+            continue
+        has_ldr = False
+        for j in range(max(0, idx - 10), min(len(insns), idx + 12)):
+            if j == idx:
+                continue
+            ml = re.fullmatch(r"ldr (x\d+), \[(x\d+), #0x([0-9a-f]+)\]", f"{insns[j].mnemonic} {insns[j].op_str}")
+            if not ml or int(ml.group(3), 16) != imm:
+                continue
+            base = int(ml.group(2)[1:])
+            for q in range(j - 1, max(-1, j - 9), -1):
+                ma = re.fullmatch(rf"adrp x{base}, #0x([0-9a-f]+)", f"{insns[q].mnemonic} {insns[q].op_str}")
+                if ma:
+                    if int(ma.group(1), 16) == page:
+                        has_ldr = True
+                    break
+            if has_ldr:
+                break
+        if not has_ldr:
+            continue
+        reg = f"x{r}"
+        tail = insns[idx:idx + 36]
+        has_tail = False
+        for a, b in zip(tail, tail[1:]):
+            ms = re.fullmatch(rf"str (x\d+), \[{reg}(?:, #(?:0x)?0)?\]", f"{a.mnemonic} {a.op_str}")
+            if not ms:
+                continue
+            ms2 = re.fullmatch(rf"str {reg}, \[{ms.group(1)}, #(?:0x)?8\]", f"{b.mnemonic} {b.op_str}")
+            if ms2:
+                has_tail = True
+                break
+        if has_tail:
+            allproc = target
+            break
     if allproc is None:
         notes.append("allproc pattern not found in pinsertchild")
     else:
@@ -614,22 +641,32 @@ def probe_vnode_fields(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
     else:
         notes.append("symbol vnode_ref_ext missing; vnode counters skipped")
     # vnode_v_parent / vnode_v_data: tiny getter/setter accessor pairs
-    # bti c; ldr x0,[x0,#imm]; ret; bti c; str x1/xzr,[x0,#imm]; ret
+    # [bti c;] ldr x0,[x0,#imm]; ret; [bti c;] str x1/xzr,[x0,#imm]; ret
+    # (older arm64e kernels omit the bti c landing pads on these leaf functions)
     w = k.words
     n = len(w)
     accessors: dict[int, int] = {}
-    for i in range(n - 5):
-        if w[i] != 0xD503245F:
+    for i in range(n - 4):
+        j = i + 1 if w[i] == 0xD503245F else i
+        if j + 3 >= n:
             continue
-        a, b, c, d, e = w[i + 1:i + 6]
+        a, b = w[j], w[j + 1]
         if (a & 0xFFC00000) != 0xF9400000 or reg(a) != 0 or rn(a) != 0:
             continue
-        if b != 0xD65F03C0 or c != 0xD503245F or e != 0xD65F03C0:
+        if b != 0xD65F03C0:
+            continue
+        q = j + 2
+        if w[q] == 0xD503245F:
+            q += 1
+        if q + 1 >= n:
+            continue
+        d, e = w[q], w[q + 1]
+        if e != 0xD65F03C0:
             continue
         imm = imm12(a) * 8
         if (d & 0xFFC00000) != 0xF9000000 or rn(d) != 0 or reg(d) not in (1, 31) or imm12(d) * 8 != imm:
             continue
-        accessors.setdefault(imm, k.code_base + (i + 1) * 4)
+        accessors.setdefault(imm, k.code_base + j * 4)
     vn = out.get("vnode_v_name", {}).get("value")
     vm = out.get("vnode_v_mount", {}).get("value")
     if isinstance(vn, int):
@@ -2032,6 +2069,12 @@ def scan_machine_load_context(k: Kernel) -> tuple[dict[str, Any], list[str]]:
             out["thread_machine_rop_pid"] = {"value": imm1, "evidence": hex(addr1), "probe": "machine_load_context_rop_pid"}
             out["thread_machine_jop_pid"] = {"value": imm2, "evidence": hex(addr2), "probe": "machine_load_context_jop_pid"}
             break
+    if key_pairs and "thread_machine_rop_pid" not in out:
+        # Older layouts (e.g. A13) have a single key block (apibkey/rop_pid);
+        # the adjacent jop_pid field is at +8 in the same thread_machine struct.
+        imm1, _, addr1 = key_pairs[0]
+        out["thread_machine_rop_pid"] = {"value": imm1, "evidence": hex(addr1), "probe": "machine_load_context_rop_pid"}
+        out["thread_machine_jop_pid"] = {"value": imm1 + 8, "evidence": hex(addr1), "probe": "machine_load_context_jop_pid_adjacent"}
     for name in ("thread_id", "thread_cthread_self", "thread_machine_kstackptr", "arm_kernel_saved_state_sp", "thread_machine_rop_pid", "thread_machine_jop_pid"):
         if name not in out:
             notes.append(f"{name} probe not found in machine_load_context window")
