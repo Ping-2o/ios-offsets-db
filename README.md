@@ -12,32 +12,43 @@ Kext files extracted for hashing stay in the ephemeral runner work dir.
 ## Quick start (run batches yourself)
 
 ```bash
-# 1) GitHub Actions (workflow_dispatch): defaults to all 5 builds (iPhone17,5)
-gh workflow run offsets.yml --repo Ping-2o/ios-offsets-db -f force=true
-
-# subset batch
+# 1) GitHub Actions (workflow_dispatch) via gh
 gh workflow run offsets.yml --repo Ping-2o/ios-offsets-db \
-  -f builds="24A435 24A437" -f force=true
+  -f devices="iPhone17,5" -f builds="24A435 24A437" -f batch_size=1
 
 # 2) Convenience launcher (CI mode by default; prints run URL and watches)
-scripts/run_batch.sh --ci --builds "24A435 24A437" --force
+scripts/run_batch.sh --ci --devices "iPhone17,5" --builds "24A435 24A437" --batch-size 1
 
-# 3) Local run (same scripts; needs ipsw CLI, python3 + capstone, jq, signing key)
-OFFSETS_SIGNING_KEY=/path/to/ed25519_private.pem \
-  scripts/run_batch.sh --local --devices "iPhone17,5" --builds "24A437" --force
+# 3) Version-range batch (resolved from ipsw.me; builds empty)
+scripts/run_batch.sh --ci --devices "iPhone17,5" --version-range "27.0-27.3" --batch-size 2 --max-parallel 4
+
+# 4) Full IPSW mode (+dyld cache metadata)
+scripts/run_batch.sh --ci --devices "iPhone17,5" --builds "24A435" --mode full --extract-dyld
+
+# 5) Local run (same scripts; needs ipsw CLI, python3 + capstone, jq)
+scripts/run_batch.sh --local --devices "iPhone17,5" --builds "24A437" --force --mode remote
+
+# 6) 27.3+ fixed ANE kext: OffsetFinder2 needs explicit read-sink geometry (candidate profile)
+scripts/run_batch.sh --ci --devices "iPhone17,5" --builds "24C69" --force --of2-args "--read-sink 237,238"
+
+# 7) Nightly cron (03:17 UTC): disabled until repo variable OFFSETS_NIGHTLY=true
+scripts/run_batch.sh --nightly-on
+gh variable set OFFSETS_VERSION_RANGE --repo Ping-2o/ios-offsets-db --body "27.0-27.2"
+gh variable set OFFSETS_LATEST --repo Ping-2o/ios-offsets-db --body "2"
 ```
 
-Workflow inputs (`workflow_dispatch`, only 4):
-- `builds` — space-separated build IDs (default `24A435 24A437 24B115 24B156 24C69`; supports `DEVICE:BUILD`)
-- `force` — re-extract builds already in the DB (default false)
-- `of2_args` — extra OffsetFinder2 args (default `--read-sink 237,238`, needed for 27.3+ ANE kext)
-- `lara_build` — target build for the lara drop-in artifact (default `24A435`)
+List files for bulk runs: `--devices-file devices.txt --builds-file builds.txt`
+(whitespace/comma separated, `#` comments skipped).
 
-Fixed defaults: device `iPhone17,5`, remote kernelcache mode (`ipsw extract --kernel
---remote`, HTTP range reads), batch size 2, max parallel 4, pinned OffsetFinder2 /
-symbolicator refs, commit to `main` always. Full-IPSW/dyld/version-range options
-remain available in the local scripts (`fetch_extract.py`, `batch.py`) but are not
-exposed as workflow inputs. Builds already in `data/offsets.db` are skipped unless
+Workflow inputs (`workflow_dispatch`): `devices`, `builds` (supports `DEVICE:BUILD`
+tokens; empty = resolve via `version_range`/`latest` from ipsw.me), `version_range`,
+`latest`, `batch_size`, `max_parallel`, `mode` (`remote`/`full`), `extract_dyld`,
+`force`, `commit_db`, `of2_ref`, `symbolicator_ref`, `ipsw_tag`.
+
+`remote` mode uses `ipsw extract --kernel --remote` (HTTP range reads, ~10–30 s and
+~74 MB per kernelcache instead of a ~9 GB IPSW). `full` mode downloads the whole
+IPSW with aria2c (fallback curl) and extracts kernelcache (+ `--dyld-arch arm64e`
+when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unless
 `force=true`.
 
 ## Pipeline
@@ -63,9 +74,8 @@ exposed as workflow inputs. Builds already in `data/offsets.db` are skipped unle
    `scripts/validate_db.py` incl. the 24A435 known-good cross-check;
    `scripts/export_profiles.py` generates Terminus + lara profiles into
    `profiles/` from the DB; `scripts/validate_profiles.py` validates them;
-   packages/compile-checks the lara drop-in; commits `data/` + `profiles/` to
-   `main` with push/rebase retries; uploads the DB + signed profiles bundle and
-   the lara drop-in artifact. (CI logic lives in `scripts/ci_*.sh`.)
+   commits `data/` + `profiles/` to `main` with push/rebase retries when
+   `commit_db=true`; uploads the DB + profile bundle.
 
 ### Generated profiles (`profiles/`, from `data/offsets.db`)
 
@@ -137,16 +147,16 @@ Raw GitHub URLs (Worker proxies):
 `https://raw.githubusercontent.com/Ping-2o/ios-offsets-db/main/profiles/index.json`.
 Public key: `signing/public_key.pem` (also `slopius/ed25519_pubkey.pem`).
 
-### lara drop-in package (`scripts/package_lara.py`, in merge job)
+### lara drop-in package (`scripts/package_lara.py`, CI `lara` job)
 
-The merge job runs `scripts/package_lara.py --device iPhone17,5 --build
-$lara_build` (default `24A435`) against the freshly signed profiles. It fails
-closed for unknown or incomplete builds, generates `dist/lara/` with
-`offsets_generated.m`/`.h`, `offsets_all.json`, per-target `offsets_<id>.m` +
-`lara_offsets_<id>.json`, then compiles the drop-in with `cc -Wall -Wextra
--Werror` against a stub `offsets.h` and runs a dispatch test (target applies
-expected values; unknown machine/build returns -1). The directory is uploaded
-as `lara-dropin-iPhone17,5-<build>-<run_id>`.
+The `lara` job (after merge) downloads the merged DB bundle and runs
+`scripts/package_lara.py --device D --build B` (inputs `lara_device`/`lara_build`,
+default `iPhone17,5`/`24A435`). It fails closed for unknown or incomplete builds,
+generates `dist/lara/` with `offsets_generated.m`/`.h`, `offsets_all.json`,
+per-target `offsets_<id>.m` + `lara_offsets_<id>.json`, then compiles the drop-in
+with `cc -Wall -Wextra -Werror` against a stub `offsets.h` and runs a dispatch
+test (target applies expected values; unknown machine/build returns -1). The
+directory is uploaded as `lara-dropin-<device>-<build>-<run_id>`.
 
 Local: `python3 scripts/package_lara.py --db data/offsets.db --out-dir dist/lara
 --device iPhone17,5 --build 24A435`.
@@ -267,9 +277,11 @@ is empty; legacy entries are kept only as historical fallback notes.
   `of2_args="--read-sink 237,238"` (workflow input / `--of2-args`) to emit a
   candidate profile (readPostObjectLinkOffset may be 0). Without it the build
   fails closed in OffsetFinder2.
-- The simplified workflow has no schedule trigger/variables and exposes only
-  remote mode; schedule it externally if needed and use local scripts for
-  full-IPSW/dyld/version-range runs.
+- Optional nightly cron (`03:17 UTC`) is gated on repo variable
+  `OFFSETS_NIGHTLY=true`; configure `OFFSETS_DEVICES`, `OFFSETS_BUILDS` or
+  `OFFSETS_VERSION_RANGE`, `OFFSETS_LATEST`, `OFFSETS_BATCH_SIZE`,
+  `OFFSETS_MAX_PARALLEL`, `OFFSETS_OF2_ARGS` repo variables. Existing builds
+  are skipped unless `OFFSETS_FORCE=true`.
 - Probes are static instruction-pattern matchers anchored on symbolicator names
   (`pinsertchild`, `imageboot_mount_image`, `vm_map_protect`,
   `vm_object_deallocate`, `vm_object_compressor_pager_create`) plus unique
@@ -289,5 +301,6 @@ is empty; legacy entries are kept only as historical fallback notes.
 - Apple CDN/AppleDB rate limits: `batch.py` prefers a local AppleDB checkout
   (cached in Actions, cloned shallow in prepare) and only falls back to the
   AppleDB API / ipsw.me. Use reasonable `batch_size`/`max_parallel`.
-- `mode=full` / `extract_dyld` remain supported by `scripts/fetch_extract.py`
-  for local runs (full IPSW download via aria2c/curl; dyld metadata only).
+- `mode=full` downloads multi-GB IPSWs and requires aria2c (installed by the
+  workflow) or curl; `extract_dyld` requires `mode=full` and records dyld cache
+  file names/sizes only (the multi-GB cache itself is deleted, never uploaded).

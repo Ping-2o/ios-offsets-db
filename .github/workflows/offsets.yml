@@ -1,31 +1,111 @@
 name: Offsets DB
 
-# Batch offset extraction (remote kernelcache mode):
-#   prepare -> extract (matrix) -> merge/validate -> export/sign profiles -> lara drop-in -> commit.
+# Batch offset extraction across iOS firmwares.
+#   * prepare: resolves tool revisions + AppleDB cache, plans (device, build)
+#     targets into matrix batches, skips builds already in data/offsets.db.
+#   * extract: one matrix job per batch; downloads only the kernelcache from
+#     Apple's public CDN via HTTP ranges (mode=remote) or the full IPSW
+#     (mode=full, optional dyld cache), extracts kexts, runs OffsetFinder2
+#     (Terminus/ANE profile) + our kernel probes, validates fail-closed, and
+#     uploads JSON records + logs (never Apple binaries).
+#   * merge: upserts records into data/offsets.db + CSV/JSON/index, runs the
+#     24A435 cross-check, commits to main (optional), and uploads the DB bundle.
+#
+# Trigger from CLI:
+#   gh workflow run offsets.yml -f devices="iPhone17,5" -f builds="24A435 24A437" -f batch_size=1
+#   scripts/run_batch.sh --ci --devices "iPhone17,5" --builds "24A435 24A437"
 
 on:
   workflow_dispatch:
     inputs:
+      devices:
+        description: 'Space-separated device IDs (e.g. "iPhone17,5 iPad16,6")'
+        required: false
+        default: 'iPhone17,5'
+        type: string
       builds:
-        description: 'Space-separated build IDs (supports DEVICE:BUILD; default all 5 builds)'
-        required: false
-        default: '24A435 24A437 24B115 24B156 24C69'
-        type: string
-      force:
-        description: 'Re-extract builds already in data/offsets.db'
-        required: false
-        default: false
-        type: boolean
-      of2_args:
-        description: 'Extra OffsetFinder2 args'
-        required: false
-        default: '--read-sink 237,238'
-        type: string
-      lara_build:
-        description: 'Target build for lara drop-in artifact'
+        description: 'Space-separated build IDs (optional; supports DEVICE:BUILD). Empty = resolve via version_range/ipsw.me'
         required: false
         default: '24A435'
         type: string
+      version_range:
+        description: 'Version range filter when builds is empty (e.g. 27.0-27.3 or 27.0,27.2)'
+        required: false
+        default: ''
+        type: string
+      latest:
+        description: 'When builds is empty, take only the latest N builds per device (0 = all in range)'
+        required: false
+        default: '0'
+        type: string
+      batch_size:
+        description: 'Targets per matrix job (batch size)'
+        required: false
+        default: '2'
+        type: string
+      max_parallel:
+        description: 'Maximum parallel batch jobs'
+        required: false
+        default: '4'
+        type: string
+      mode:
+        description: 'remote = kernelcache via HTTP ranges (fast); full = full IPSW download (+dyld)'
+        required: false
+        default: remote
+        type: choice
+        options:
+          - remote
+          - full
+      extract_dyld:
+        description: 'Extract dyld_shared_cache metadata (requires mode=full)'
+        required: false
+        default: false
+        type: boolean
+      force:
+        description: 'Re-extract builds already present in data/offsets.db'
+        required: false
+        default: false
+        type: boolean
+      commit_db:
+        description: 'Commit updated DB/JSON/CSV/index to main'
+        required: false
+        default: true
+        type: boolean
+      of2_ref:
+        description: 'OffsetFinder2 git SHA/ref (pinned by default)'
+        required: false
+        default: 'fc5e8ed065ff9cd209a3bfe817911bf621119136'
+        type: string
+      symbolicator_ref:
+        description: 'blacktop/symbolicator git SHA/ref (pinned by default)'
+        required: false
+        default: '72fb30ae623e1c5bdbbd882accb8a58fa12ff66f'
+        type: string
+      ipsw_tag:
+        description: 'blacktop/ipsw release tag (empty = latest)'
+        required: false
+        default: ''
+        type: string
+      of2_args:
+        description: 'Extra args for OffsetFinder2 terminus_profile.py (e.g. "--read-sink 237,238" for fixed 27.3+ ANE kext)'
+        required: false
+        default: ''
+        type: string
+      lara_device:
+        description: 'Target device for lara drop-in package/artifact'
+        required: false
+        default: 'iPhone17,5'
+        type: string
+      lara_build:
+        description: 'Target build for lara drop-in package/artifact'
+        required: false
+        default: '24A435'
+        type: string
+  # Optional nightly sweep. Disabled unless repository variable OFFSETS_NIGHTLY=true.
+  # Configure with repo variables OFFSETS_DEVICES / OFFSETS_BUILDS / OFFSETS_VERSION_RANGE /
+  # OFFSETS_LATEST / OFFSETS_BATCH_SIZE / OFFSETS_MAX_PARALLEL / OFFSETS_OF2_ARGS.
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions: {}
 
@@ -34,11 +114,26 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  OF2_REF: fc5e8ed065ff9cd209a3bfe817911bf621119136
-  SYMBOLICATOR_REF: 72fb30ae623e1c5bdbbd882accb8a58fa12ff66f
+  IN_DEVICES: ${{ github.event.inputs.devices || vars.OFFSETS_DEVICES || 'iPhone17,5' }}
+  IN_BUILDS: ${{ github.event.inputs.builds || vars.OFFSETS_BUILDS || (github.event_name != 'schedule' && '24A435' || '') }}
+  IN_VERSION_RANGE: ${{ github.event.inputs.version_range || vars.OFFSETS_VERSION_RANGE || '' }}
+  IN_LATEST: ${{ github.event.inputs.latest || vars.OFFSETS_LATEST || '0' }}
+  IN_BATCH_SIZE: ${{ github.event.inputs.batch_size || vars.OFFSETS_BATCH_SIZE || '2' }}
+  IN_MAX_PARALLEL: ${{ github.event.inputs.max_parallel || vars.OFFSETS_MAX_PARALLEL || '4' }}
+  IN_MODE: ${{ github.event.inputs.mode || vars.OFFSETS_MODE || 'remote' }}
+  IN_EXTRACT_DYLD: ${{ github.event.inputs.extract_dyld || vars.OFFSETS_EXTRACT_DYLD || 'false' }}
+  IN_FORCE: ${{ github.event.inputs.force || vars.OFFSETS_FORCE || 'false' }}
+  IN_COMMIT_DB: ${{ github.event.inputs.commit_db || vars.OFFSETS_COMMIT_DB || 'true' }}
+  IN_OF2_REF: ${{ github.event.inputs.of2_ref || 'fc5e8ed065ff9cd209a3bfe817911bf621119136' }}
+  IN_SYMBOLICATOR_REF: ${{ github.event.inputs.symbolicator_ref || '72fb30ae623e1c5bdbbd882accb8a58fa12ff66f' }}
+  IN_IPSW_TAG: ${{ github.event.inputs.ipsw_tag || '' }}
+  IN_OF2_ARGS: ${{ github.event.inputs.of2_args || vars.OFFSETS_OF2_ARGS || '' }}
+  IN_LARA_DEVICE: ${{ github.event.inputs.lara_device || vars.OFFSETS_LARA_DEVICE || 'iPhone17,5' }}
+  IN_LARA_BUILD: ${{ github.event.inputs.lara_build || vars.OFFSETS_LARA_BUILD || '24A435' }}
 
 jobs:
   prepare:
+    if: github.event_name != 'schedule' || vars.OFFSETS_NIGHTLY == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -52,36 +147,139 @@ jobs:
       ipsw_url: ${{ steps.refs.outputs.ipsw_url }}
       appledb_sha: ${{ steps.refs.outputs.appledb_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - id: refs
+
+      - name: Resolve upstream tool revisions
+        id: refs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: scripts/ci_setup.sh resolve
-      - id: cache-ipsw
+          INPUT_IPSW_TAG: ${{ env.IN_IPSW_TAG }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_IPSW_TAG:-}" ]; then
+            ipsw_json="$(gh api "repos/blacktop/ipsw/releases/tags/${INPUT_IPSW_TAG}")"
+          else
+            ipsw_json="$(gh api repos/blacktop/ipsw/releases/latest)"
+          fi
+          ipsw_tag="$(jq -r '.tag_name // empty' <<<"$ipsw_json")"
+          ipsw_url="$(jq -r '.assets[] | select(.name | test("^ipsw_.*linux_x86_64\\.deb$")) | .browser_download_url' <<<"$ipsw_json" | head -n1)"
+          if [ -z "$ipsw_tag" ] || [ -z "$ipsw_url" ]; then
+            echo "::error::Failed to resolve blacktop/ipsw linux_x86_64 .deb asset"
+            exit 1
+          fi
+          appledb_sha="$(git ls-remote https://github.com/littlebyteorg/appledb.git HEAD | awk '{print $1}')"
+          if [ -z "$appledb_sha" ]; then
+            echo "::error::Failed to resolve littlebyteorg/appledb HEAD SHA"
+            exit 1
+          fi
+          {
+            echo "ipsw_tag=${ipsw_tag}"
+            echo "ipsw_url=${ipsw_url}"
+            echo "appledb_sha=${appledb_sha}"
+          } >> "$GITHUB_OUTPUT"
+          echo "ipsw=${ipsw_tag} appledb=${appledb_sha}"
+
+      - name: Cache ipsw binary
+        id: cache-ipsw
         uses: actions/cache@v4
         with:
           path: ~/.local/bin/ipsw
-          key: ipsw-${{ runner.os }}-${{ steps.refs.outputs.ipsw_tag }}
+          key: ipsw-bin-${{ runner.os }}-${{ steps.refs.outputs.ipsw_tag }}
+
       - name: Install ipsw
         env:
           IPSW_URL: ${{ steps.refs.outputs.ipsw_url }}
-        run: scripts/ci_setup.sh ipsw
-      - id: cache-appledb
+        run: |
+          set -euo pipefail
+          is_elf() { [ -f "$1" ] && python3 -c 'import sys; f=open(sys.argv[1],"rb"); sys.exit(0 if f.read(4)==b"\x7fELF" else 1)' "$1"; }
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ "${{ steps.cache-ipsw.outputs.cache-hit }}" != "true" ] || ! is_elf "$HOME/.local/bin/ipsw"; then
+            curl -fsSL --retry 4 --retry-delay 3 -o /tmp/ipsw.deb "$IPSW_URL"
+            rm -rf "$RUNNER_TEMP/ipsw-pkg" && mkdir -p "$RUNNER_TEMP/ipsw-pkg"
+            dpkg-deb -x /tmp/ipsw.deb "$RUNNER_TEMP/ipsw-pkg"
+            bin_path="$(find "$RUNNER_TEMP/ipsw-pkg" -type f \( -path '*/usr/bin/ipsw' -o -path '*/usr/local/bin/ipsw' -o -path '*/bin/ipsw' -o -name ipsw \) | while read -r c; do if is_elf "$c"; then echo "$c"; break; fi; done | head -n1)"
+            if [ -z "$bin_path" ]; then
+              echo "::error::ELF ipsw binary not found in .deb"
+              find "$RUNNER_TEMP/ipsw-pkg" -maxdepth 5 -ls || true
+              exit 1
+            fi
+            install -m 0755 "$bin_path" "$HOME/.local/bin/ipsw"
+            rm -rf /tmp/ipsw.deb "$RUNNER_TEMP/ipsw-pkg"
+          fi
+          export PATH="$HOME/.local/bin:$PATH"
+          ipsw version
+
+      - name: Cache AppleDB
+        id: cache-appledb
         uses: actions/cache@v4
         with:
           path: ~/.config/ipsw/appledb
           key: appledb-${{ runner.os }}-${{ steps.refs.outputs.appledb_sha }}
+
       - name: Fetch AppleDB
+        if: steps.cache-appledb.outputs.cache-hit != 'true'
         env:
           APPLEDB_SHA: ${{ steps.refs.outputs.appledb_sha }}
-        run: scripts/ci_setup.sh appledb
-      - id: plan
+        run: |
+          set -euo pipefail
+          dir="$HOME/.config/ipsw/appledb"
+          rm -rf "$dir" && mkdir -p "$(dirname "$dir")"
+          git init -q "$dir"
+          git -C "$dir" remote add origin https://github.com/littlebyteorg/appledb.git
+          if git -C "$dir" fetch --depth 1 origin "$APPLEDB_SHA"; then
+            git -C "$dir" checkout -q --detach FETCH_HEAD
+          else
+            rm -rf "$dir"
+            git clone -q --depth 1 https://github.com/littlebyteorg/appledb.git "$dir"
+          fi
+          du -sh "$dir"
+
+      - name: Plan batches
+        id: plan
         env:
-          BUILDS: ${{ inputs.builds }}
-          FORCE: ${{ inputs.force }}
-        run: scripts/ci_plan.sh
+          DEVICES: ${{ env.IN_DEVICES }}
+          BUILDS: ${{ env.IN_BUILDS }}
+          VERSION_RANGE: ${{ env.IN_VERSION_RANGE }}
+          LATEST: ${{ env.IN_LATEST }}
+          BATCH_SIZE: ${{ env.IN_BATCH_SIZE }}
+          FORCE: ${{ env.IN_FORCE }}
+        run: |
+          set -euo pipefail
+          force_arg=""
+          [ "${FORCE:-false}" = "true" ] && force_arg="--force"
+          python3 scripts/batch.py plan \
+            --devices "${DEVICES:-iPhone17,5}" \
+            --builds "${BUILDS:-}" \
+            --version-range "${VERSION_RANGE:-}" \
+            --latest "${LATEST:-0}" \
+            --batch-size "${BATCH_SIZE:-2}" \
+            --db data/offsets.db \
+            --ipsw-bin ipsw \
+            $force_arg \
+            --out plan.json \
+            --github-output "$GITHUB_OUTPUT"
+          tc="$(jq -r '.target_count' plan.json)"
+          bc="$(jq -r '.batch_count' plan.json)"
+          {
+            echo "### Offsets DB plan"
+            echo "- targets: **${tc}** in **${bc}** batch(es)"
+            echo "- mode: \`${{ env.IN_MODE }}\`, batch_size: \`${{ env.IN_BATCH_SIZE }}\`"
+            echo '```json'
+            jq '{target_count,batch_count,targets:[.targets[]|{device,build,version,url}]}' plan.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat plan.json
+
+      - name: Upload plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: plan-${{ github.run_id }}
+          path: plan.json
+          retention-days: 14
 
   extract:
     needs: prepare
@@ -92,42 +290,192 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: ${{ fromJSON(github.event.inputs.max_parallel || vars.OFFSETS_MAX_PARALLEL || '4') }}
       matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - id: cache-ipsw
+
+      - name: Cache ipsw binary
+        id: cache-ipsw
         uses: actions/cache@v4
         with:
           path: ~/.local/bin/ipsw
-          key: ipsw-${{ runner.os }}-${{ needs.prepare.outputs.ipsw_tag }}
+          key: ipsw-bin-${{ runner.os }}-${{ needs.prepare.outputs.ipsw_tag }}
+
       - name: Install ipsw
         env:
           IPSW_URL: ${{ needs.prepare.outputs.ipsw_url }}
-        run: scripts/ci_setup.sh ipsw
-      - name: Install Python deps
+        run: |
+          set -euo pipefail
+          is_elf() { [ -f "$1" ] && python3 -c 'import sys; f=open(sys.argv[1],"rb"); sys.exit(0 if f.read(4)==b"\x7fELF" else 1)' "$1"; }
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if [ "${{ steps.cache-ipsw.outputs.cache-hit }}" != "true" ] || ! is_elf "$HOME/.local/bin/ipsw"; then
+            curl -fsSL --retry 4 --retry-delay 3 -o /tmp/ipsw.deb "$IPSW_URL"
+            rm -rf "$RUNNER_TEMP/ipsw-pkg" && mkdir -p "$RUNNER_TEMP/ipsw-pkg"
+            dpkg-deb -x /tmp/ipsw.deb "$RUNNER_TEMP/ipsw-pkg"
+            bin_path="$(find "$RUNNER_TEMP/ipsw-pkg" -type f \( -path '*/usr/bin/ipsw' -o -path '*/usr/local/bin/ipsw' -o -path '*/bin/ipsw' -o -name ipsw \) | while read -r c; do if is_elf "$c"; then echo "$c"; break; fi; done | head -n1)"
+            if [ -z "$bin_path" ]; then
+              echo "::error::ELF ipsw binary not found in .deb"
+              exit 1
+            fi
+            install -m 0755 "$bin_path" "$HOME/.local/bin/ipsw"
+            rm -rf /tmp/ipsw.deb "$RUNNER_TEMP/ipsw-pkg"
+          fi
+          export PATH="$HOME/.local/bin:$PATH"
+          ipsw version
+
+      - name: Install aria2 for full-IPSW mode
+        if: env.IN_MODE == 'full'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends aria2
+
+      - name: Install Python dependencies
         run: python3 -m pip install --quiet capstone
-      - uses: actions/cache@v4
+
+      - name: Cache symbolicator signatures (27.x kernel)
+        id: cache-sig
+        uses: actions/cache@v4
         with:
-          path: |
-            ~/.cache/offsets-db/symbolicator
-            ~/.cache/offsets-db/OffsetFinder2
-          key: tools-${{ env.SYMBOLICATOR_REF }}-${{ env.OF2_REF }}
-      - name: Fetch tools
-        run: scripts/ci_setup.sh tools
-      - uses: actions/cache@v4
+          path: ~/.cache/offsets-db/symbolicator
+          key: symbolicator-kernel27-${{ env.IN_SYMBOLICATOR_REF }}
+
+      - name: Fetch symbolicator signatures
+        if: steps.cache-sig.outputs.cache-hit != 'true'
+        env:
+          SIG_REF: ${{ env.IN_SYMBOLICATOR_REF }}
+        run: |
+          set -euo pipefail
+          dir="$HOME/.cache/offsets-db/symbolicator"
+          rm -rf "$dir" && mkdir -p "$(dirname "$dir")"
+          git init -q "$dir"
+          git -C "$dir" remote add origin https://github.com/blacktop/symbolicator.git
+          if ! git -C "$dir" fetch --depth 1 --filter=blob:none origin "$SIG_REF"; then
+            git -C "$dir" fetch --depth 1 --filter=blob:none origin HEAD
+          fi
+          git -C "$dir" checkout -q --detach FETCH_HEAD
+          git -C "$dir" sparse-checkout init --cone
+          git -C "$dir" sparse-checkout set kernel/27.0 kernel/27.2 kernel/27.3 kernel/27.4
+          du -sh "$dir/kernel"
+
+      - name: Cache OffsetFinder2
+        id: cache-of2
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/offsets-db/OffsetFinder2
+          key: of2-${{ env.IN_OF2_REF }}
+
+      - name: Fetch OffsetFinder2
+        if: steps.cache-of2.outputs.cache-hit != 'true'
+        env:
+          OF2_REF: ${{ env.IN_OF2_REF }}
+        run: |
+          set -euo pipefail
+          dir="$HOME/.cache/offsets-db/OffsetFinder2"
+          rm -rf "$dir" && mkdir -p "$dir"
+          git -C "$dir" init -q
+          git -C "$dir" remote add origin https://github.com/c22dev/OffsetFinder2.git
+          if ! git -C "$dir" fetch --depth 1 origin "$OF2_REF"; then
+            git -C "$dir" fetch --depth 1 origin HEAD
+          fi
+          git -C "$dir" checkout -q --detach FETCH_HEAD
+          test -f "$dir/terminus_profile.py"
+          test -d "$dir/terminus/resources"
+
+      - name: Cache fetched kernelcaches
+        uses: actions/cache@v4
         with:
           path: ~/.cache/offsets-db/kernelcache
           key: kc-${{ runner.os }}-${{ matrix.cache_key }}
+
       - name: Fetch + extract batch
         env:
           TARGETS: ${{ matrix.targets }}
           BATCH_ID: ${{ matrix.batch_id }}
-          OF2_ARGS: ${{ inputs.of2_args }}
-        run: scripts/ci_extract_batch.sh
-      - name: Upload records + logs
+          MODE: ${{ env.IN_MODE }}
+          EXTRACT_DYLD: ${{ env.IN_EXTRACT_DYLD }}
+          FORCE: ${{ env.IN_FORCE }}
+          OF2_ARGS: ${{ env.IN_OF2_ARGS }}
+        run: |
+          set -uo pipefail
+          OF2_DIR="$HOME/.cache/offsets-db/OffsetFinder2"
+          SIG_DIR="$HOME/.cache/offsets-db/symbolicator/kernel"
+          DIST="$GITHUB_WORKSPACE/dist"
+          mkdir -p "$DIST/records" "$DIST/logs"
+          fail=0
+          n=0
+          echo "$TARGETS" | jq -c '.[]' | while IFS= read -r t; do
+            n=$((n+1))
+            device="$(jq -r '.device' <<<"$t")"
+            build="$(jq -r '.build' <<<"$t")"
+            version="$(jq -r '.version // ""' <<<"$t")"
+            url="$(jq -r '.url' <<<"$t")"
+            key="$(printf '%s_%s' "$device" "$build" | tr ',' '_')"
+            work="$RUNNER_TEMP/work/${key}"
+            mkdir -p "$work"
+            log="$DIST/logs/${key}.log"
+            echo "=== [$BATCH_ID] target $n: $device $version $build ===" | tee "$log"
+            dyld_args=()
+            if [ "${EXTRACT_DYLD:-false}" = "true" ]; then dyld_args+=(--extract-dyld); fi
+            if python3 scripts/fetch_extract.py \
+                 --device "$device" --build "$build" --url "$url" \
+                 --mode "${MODE:-remote}" \
+                 --out-dir "$work/kc" \
+                 --cache-dir "$HOME/.cache/offsets-db/kernelcache" \
+                 --ipsw-bin ipsw \
+                 "${dyld_args[@]}" \
+                 > "$work/fetch.json" 2>>"$log"; then
+              cat "$work/fetch.json" | tee -a "$log"
+              kc="$(jq -r '.kernelcache' "$work/fetch.json")"
+              if python3 scripts/extract_build.py \
+                   --device "$device" --build "$build" --version "$version" --url "$url" \
+                   --kernelcache "$kc" \
+                   --of2-dir "$OF2_DIR" --sig-dir "$SIG_DIR" --ipsw-bin ipsw \
+                   --kexts-dir "$work/kexts" \
+                   --of2-args "${OF2_ARGS:-}" \
+                   --out "$work/record.json" 2>>"$log"; then
+                python3 - "$work/record.json" "$work/fetch.json" "${MODE:-remote}" <<'PY'
+          import json, sys
+          rec_path, fetch_path, mode = sys.argv[1:4]
+          rec = json.load(open(rec_path))
+          fetch = json.load(open(fetch_path))
+          rec.setdefault("source", {})["mode"] = mode
+          rec["source"]["kernelcache_sha256"] = fetch.get("sha256")
+          rec["source"]["cache_hit"] = fetch.get("cache_hit")
+          rec["source"]["dyld"] = fetch.get("dyld", [])
+          json.dump(rec, open(rec_path, "w"), indent=2)
+          open(rec_path, "a").write("\n")
+          PY
+                cp "$work/record.json" "$DIST/records/${key}.json"
+                echo "OK $device $version $build" | tee -a "$log"
+              else
+                echo "FAIL extract $device $version $build" | tee -a "$log"
+                fail=1
+              fi
+            else
+              echo "FAIL fetch $device $version $build" | tee -a "$log"
+              fail=1
+            fi
+          done
+          # subshell pipeline hides fail; recompute from logs
+          if grep -q '^FAIL ' "$DIST"/logs/*.log 2>/dev/null; then fail=1; fi
+          echo "batch $BATCH_ID done: $(ls "$DIST/records" | wc -l) record(s)"
+          {
+            echo "### Batch $BATCH_ID"
+            echo "- targets: ${{ matrix.batch_size }}"
+            echo "- records: $(ls "$DIST/records" | wc -l)"
+            echo "- logs:"
+            echo '```'
+            cat "$DIST"/logs/*.log | tail -n 80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$fail"
+
+      - name: Upload batch records + logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -143,24 +491,108 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 5
-      - uses: actions/download-artifact@v4
+
+      - name: Download batch artifacts
+        uses: actions/download-artifact@v4
         with:
           pattern: offsets-*-${{ github.run_id }}
           path: artifacts
           merge-multiple: true
-      - name: Merge, validate, sign, package, commit
+
+      - name: Ingest records into SQLite + exports
+        run: |
+          set -euo pipefail
+          find artifacts -name '*.json' | sort | tee /tmp/records.txt
+          if [ ! -s /tmp/records.txt ]; then
+            echo "::error::No records downloaded from extract jobs"
+            exit 1
+          fi
+          args=()
+          while IFS= read -r f; do args+=(--record "$f"); done < /tmp/records.txt
+          python3 scripts/ingest.py \
+            --builds-dir data/builds \
+            --db data/offsets.db \
+            --csv data/offsets.csv \
+            --kexts-csv data/kexts.csv \
+            --index data/index.json \
+            --readme data/README.md \
+            "${args[@]}"
+
+      - name: Validate database + 24A435 cross-check (fail-closed)
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
+
+      - name: Prepare Ed25519 signing key from GitHub secret
         env:
           SIGNING_KEY: ${{ secrets.OFFSETS_SIGNING_KEY }}
-          LARA_BUILD: ${{ inputs.lara_build }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SIGNING_KEY:-}" ]; then
+            echo "::error::OFFSETS_SIGNING_KEY repository secret is not set; refusing to publish unsigned profiles"
+            exit 1
+          fi
+          key="$RUNNER_TEMP/offsets_signing_key.pem"
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          chmod 600 "$key"
+          openssl pkey -in "$key" -noout
+          openssl pkey -in "$key" -pubout -out "$RUNNER_TEMP/derived_pub.pem"
+          cmp -s "$RUNNER_TEMP/derived_pub.pem" signing/public_key.pem || {
+            echo "::error::signing secret does not match committed signing/public_key.pem"
+            exit 1
+          }
+
+      - name: Export + sign Terminus/lara profiles from DB
+        run: |
+          set -euo pipefail
+          rm -rf profiles
+          python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles \
+            --signing-key "$RUNNER_TEMP/offsets_signing_key.pem" \
+            --public-key signing/public_key.pem
+
+      - name: Validate generated + signed profiles (fail-closed)
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db \
+            --baseline baseline/known_24A435.json --public-key signing/public_key.pem
+
+      - name: Commit database + exports + profiles
+        if: env.IN_COMMIT_DB == 'true'
+        env:
           TARGET_COUNT: ${{ needs.prepare.outputs.target_count }}
           BATCH_COUNT: ${{ needs.prepare.outputs.batch_count }}
           RUN_ID: ${{ github.run_id }}
-        run: scripts/ci_merge.sh
-      - name: Upload DB + signed profiles
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/ profiles/
+          if git diff --cached --quiet; then
+            echo "No database/profile changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(offsets): update offsets DB + generated profiles (${TARGET_COUNT} target(s), ${BATCH_COUNT} batch(es), run ${RUN_ID})"
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            if git push; then pushed=1; break; fi
+            echo "push failed (attempt $attempt); rebasing on origin/${GITHUB_REF_NAME}"
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase --autostash "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort 2>/dev/null || true
+              echo "::error::Rebase failed on attempt $attempt"
+              exit 1
+            fi
+          done
+          [ "$pushed" = "1" ] || { echo "::error::Failed to push DB changes"; exit 1; }
+          git log -1 --oneline
+
+      - name: Upload final DB bundle
         uses: actions/upload-artifact@v4
         with:
           name: offsets-db-${{ github.run_id }}
@@ -176,9 +608,68 @@ jobs:
             profiles/**/*.h
             profiles/**/*.c
           retention-days: 30
-      - name: Upload lara drop-in
+
+      - name: Summary
+        run: |
+          set -euo pipefail
+          {
+            echo "### Offsets DB merged"
+            echo "- targets: ${{ needs.prepare.outputs.target_count }}, batches: ${{ needs.prepare.outputs.batch_count }}"
+            echo "- commit_db: ${{ env.IN_COMMIT_DB }}"
+            echo "- validation: PASS (DB + profiles)"
+            echo ""
+            echo '```'
+            cat data/README.md
+            echo '```'
+            echo ""
+            echo "Generated profiles: $(jq -r '.builds|length' profiles/index.json) build(s), lara dispatch entries: $(jq -r '.lara_dispatch_entries|length' profiles/index.json)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  lara:
+    needs: [prepare, merge]
+    if: needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Download merged DB/profile bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: offsets-db-${{ github.run_id }}
+          path: artifact_db
+
+      - name: Build lara drop-in + compile/dispatch check (fail-closed)
+        env:
+          LARA_DEVICE: ${{ env.IN_LARA_DEVICE }}
+          LARA_BUILD: ${{ env.IN_LARA_BUILD }}
+        run: |
+          set -euo pipefail
+          python3 scripts/package_lara.py \
+            --db artifact_db/data/offsets.db \
+            --profiles-dir artifact_db/profiles \
+            --public-key signing/public_key.pem \
+            --out-dir dist/lara \
+            --device "$LARA_DEVICE" \
+            --build "$LARA_BUILD" | tee dist_lara_summary.json
+          cat dist/lara/build_check.log
+          {
+            echo "### lara drop-in package"
+            echo "- target: \`$LARA_DEVICE\` \`$LARA_BUILD\`"
+            echo "- compile/dispatch check: PASS (unknown build returns -1)"
+            echo '```json'
+            cat dist_lara_summary.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload lara drop-in artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lara-dropin-iPhone17,5-${{ inputs.lara_build }}-${{ github.run_id }}
+          name: lara-dropin-${{ env.IN_LARA_DEVICE }}-${{ env.IN_LARA_BUILD }}-${{ github.run_id }}
           path: dist/lara
           retention-days: 30
