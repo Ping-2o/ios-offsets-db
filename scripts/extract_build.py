@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""End-to-end per-build extractor: kernelcache -> per-build JSON record.
+
+Runs:
+  1. `ipsw kernel kexts --json` (kext metadata)
+  2. `ipsw kernel symbolicate` against a symbolicator signatures checkout
+  3. OffsetFinder2 terminus_profile.py (Terminus/ANE profile fields)
+  4. offsets_extract.py (kernel symbols + struct/vm/ipc/thread probes)
+Then merges, validates fail-closed, and writes a per-build JSON record.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import offsets_extract as oe
+import of2_parse
+
+CATEGORY_PREFIX = [
+    ("allproc", "symbol"), ("kernproc", "symbol"), ("rootvnode", "symbol"),
+    ("vm_map_", "vm"), ("vm_object_", "vm"),
+    ("ipc_", "ipc"), ("sizeof_ipc_", "ipc"),
+    ("thread_", "thread"), ("arm_kernel_saved_state_", "thread"),
+    ("task_", "task"),
+    ("proc_", "proc"),
+]
+
+
+def category_for(name: str) -> str:
+    for prefix, cat in CATEGORY_PREFIX:
+        if name.startswith(prefix):
+            return cat
+    return "kernel"
+
+
+def run_cmd(cmd: list[str], timeout: int, check: bool = True) -> subprocess.CompletedProcess:
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if check and proc.returncode != 0:
+        raise RuntimeError(
+            f"command failed rc={proc.returncode}: {' '.join(cmd[:4])} ...\n"
+            f"stdout:\n{proc.stdout[-1500:]}\nstderr:\n{proc.stderr[-3000:]}"
+        )
+    return proc
+
+
+def symbolicate(kernelcache: Path, sig_dir: Path, ipsw_bin: str, timeout: int = 600) -> tuple[dict[str, int], Path]:
+    if not sig_dir.is_dir():
+        raise FileNotFoundError(f"symbolicator signatures directory missing: {sig_dir}")
+    outdir = Path(tempfile.mkdtemp(prefix="sym_"))
+    cmd = [ipsw_bin, "kernel", "symbolicate", "--signatures", str(sig_dir), "--json", "-o", str(outdir), str(kernelcache)]
+    proc = run_cmd(cmd, timeout=timeout)
+    maps = sorted(outdir.glob("*.symbols.json"))
+    if not maps:
+        raise RuntimeError(f"ipsw kernel symbolicate produced no symbols JSON\n{proc.stdout[-1000:]}\n{proc.stderr[-1000:]}")
+    raw = json.load(open(maps[0]))
+    by_name: dict[str, int] = {}
+    for addr, name in raw.items():
+        if isinstance(addr, str) and addr.isdigit() and isinstance(name, str):
+            by_name.setdefault(name, int(addr))
+    # ipsw prints one STATS line per Mach-O (xnu + each kext); keep the largest
+    # (the kernel) for the summary.
+    stats = {}
+    all_stats = []
+    for m in re.finditer(r"matched=(\d+) missed=(\d+) percent=([0-9.]+)% total=(\d+)", proc.stdout + proc.stderr):
+        all_stats.append({"matched": int(m.group(1)), "missed": int(m.group(2)),
+                          "percent": float(m.group(3)), "total": int(m.group(4))})
+    if all_stats:
+        stats = max(all_stats, key=lambda x: x["total"])
+        stats["targets"] = len(all_stats)
+    return by_name, maps[0], stats
+
+
+def get_kext_meta(kernelcache: Path, ipsw_bin: str, timeout: int = 120) -> list[dict]:
+    proc = run_cmd([ipsw_bin, "kernel", "kexts", "--json", str(kernelcache)], timeout=timeout, check=False)
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return []
+    try:
+        data = json.loads(proc.stdout)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def validate_record(rec: dict, min_struct_offsets: int = 20) -> list[str]:
+    errs = []
+    offs = {(o["category"], o["name"]): o["value"] for o in rec["offsets"]}
+    required = [
+        ("kernel", "static_kernel_base"), ("kernel", "image_size"),
+        ("kernel", "text_exec_base"), ("kernel", "host_vm_info64_control_base"),
+        ("kernel", "host_vm_info64_data_base"),
+        ("ane", "read_post_object_link_offset"), ("ane", "read_sink_low_plane"),
+        ("ane", "write_low_plane"),
+        ("symbol", "allproc"), ("symbol", "kernproc"), ("symbol", "rootvnode"),
+    ]
+    for key in required:
+        if key not in offs:
+            errs.append(f"missing required offset {key[0]}.{key[1]}")
+    # sanity checks
+    for key in (("kernel", "static_kernel_base"), ("kernel", "text_exec_base"),
+                ("kernel", "host_vm_info64_control_base"), ("kernel", "host_vm_info64_data_base"),
+                ("symbol", "allproc"), ("symbol", "kernproc"), ("symbol", "rootvnode")):
+        v = offs.get(key)
+        if isinstance(v, int) and not (0xfffffff000000000 <= v <= 0xffffffffffffffff):
+            errs.append(f"{key[0]}.{key[1]} not a kernel VA: {hex(v)}")
+    struct_count = sum(1 for o in rec["offsets"] if o["category"] in ("thread", "task", "proc", "ipc", "vm", "kernel", "ane") and o["value_type"] in ("hex", "int") and isinstance(o["value"], int) and o["value"] < 0x10000)
+    if struct_count < min_struct_offsets:
+        errs.append(f"too few small numeric offsets ({struct_count} < {min_struct_offsets})")
+    if not rec.get("kernel", {}).get("sha256"):
+        errs.append("missing kernel sha256")
+    return errs
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--device", required=True)
+    ap.add_argument("--build", required=True)
+    ap.add_argument("--version", default="")
+    ap.add_argument("--url", default="")
+    ap.add_argument("--kernelcache", required=True)
+    ap.add_argument("--of2-dir", required=True)
+    ap.add_argument("--sig-dir", required=True)
+    ap.add_argument("--ipsw-bin", default="ipsw")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--kexts-dir", default="", help="extract all kexts here (ipsw kernel extract --all); hashed, never uploaded")
+    ap.add_argument("--allow-partial", action="store_true")
+    args = ap.parse_args(argv)
+
+    kc = Path(args.kernelcache)
+    if not kc.is_file():
+        raise SystemExit(f"kernelcache not found: {kc}")
+    blob = kc.read_bytes()
+    if blob[:4] != b"\xcf\xfa\xed\xfe":
+        raise SystemExit(f"kernelcache is not a little-endian 64-bit Mach-O: {kc}")
+
+    symbols, sym_path, sym_stats = symbolicate(kc, Path(args.sig_dir), args.ipsw_bin)
+    kext_meta = get_kext_meta(kc, args.ipsw_bin)
+    of2 = of2_parse.run_of2(Path(args.of2_dir), kc, args.device, args.build)
+    ext = oe.extract(blob, symbols, kext_meta)
+
+    # Extract all kexts from the fileset with ipsw (fast, ~0.5s) so kext hashes
+    # are canonical `ipsw kernel extract` file hashes (matching slopius/STATE.md
+    # e.g. AppleH16ANEInterface b951012f...). Kext files stay in the ephemeral
+    # work dir and are never committed or uploaded.
+    if args.kexts_dir:
+        kdir = Path(args.kexts_dir)
+        kdir.mkdir(parents=True, exist_ok=True)
+        try:
+            run_cmd([args.ipsw_bin, "kernel", "extract", "--all", str(kc), "-o", str(kdir)], timeout=300)
+            for k in ext["kexts"]:
+                fp = kdir / k["bundle_id"]
+                if fp.is_file():
+                    kb = fp.read_bytes()
+                    k["sha256"] = hashlib.sha256(kb).hexdigest()
+                    k["size"] = len(kb)
+                    k["hash_method"] = "sha256(ipsw kernel extract file)"
+            ext["notes"].append(f"kexts extracted with ipsw kernel extract --all to {kdir} ({len(list(kdir.iterdir()))} entries; not uploaded)")
+        except Exception as exc:
+            ext["notes"].append(f"ipsw kernel extract --all failed ({exc}); kext hashes use segment-concat fallback")
+
+    offsets_by_key: dict[tuple[str, str], dict] = {}
+    # OF2 offsets first
+    for name, o in of2["offsets"].items():
+        rec = dict(o)
+        rec.setdefault("category", "kernel")
+        rec.setdefault("value_type", "hex" if isinstance(rec.get("value"), int) else "string")
+        rec.setdefault("confidence", "static")
+        offsets_by_key[(rec["category"], rec["name"])] = rec
+    # own offsets
+    for name, info in ext["offsets"].items():
+        val = info["value"]
+        rec = {
+            "category": category_for(name),
+            "name": name,
+            "value": val,
+            "value_type": "hex" if isinstance(val, int) else "string",
+            "provenance": info.get("probe", "pattern"),
+            "confidence": "static",
+        }
+        if info.get("evidence"):
+            rec["evidence"] = info["evidence"]
+        key = (rec["category"], rec["name"])
+        if key in offsets_by_key and offsets_by_key[key]["value"] != val:
+            raise RuntimeError(f"conflicting offset {key}: OF2={offsets_by_key[key]['value']} own={val}")
+        offsets_by_key[key] = rec
+
+    offsets = sorted(offsets_by_key.values(), key=lambda x: (x["category"], x["name"]))
+    record = {
+        "schema_version": 1,
+        "device": args.device,
+        "build": args.build,
+        "version": args.version,
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": {"ipsw_url": args.url, "kernelcache_name": kc.name},
+        "kernel": ext["kernel"],
+        "anchor_symbols": ext["anchor_symbols"],
+        "symbolicator": {**sym_stats, "symbols_total": len(symbols)},
+        "of2": {"fields": of2["fields"], "notes": of2["notes"]},
+        "offsets": offsets,
+        "kexts": ext["kexts"],
+        "warnings": ext["notes"],
+    }
+    errs = validate_record(record)
+    if errs and not args.allow_partial:
+        record["validation_errors"] = errs
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(record, indent=2) + "\n")
+        raise SystemExit("validation failed: " + "; ".join(errs))
+    record["validation_errors"] = errs
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(out.suffix + ".tmp")
+    tmp.write_text(json.dumps(record, indent=2) + "\n")
+    tmp.replace(out)
+    summary = {
+        "device": args.device, "build": args.build, "version": args.version,
+        "kernel_sha256": ext["kernel"]["sha256"], "offsets": len(offsets),
+        "kexts": len(ext["kexts"]), "symbols": sym_stats, "warnings": len(ext["notes"]),
+        "validation_errors": errs, "out": str(out),
+    }
+    print(json.dumps(summary))
+
+
+if __name__ == "__main__":
+    main()
