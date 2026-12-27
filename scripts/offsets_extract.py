@@ -225,12 +225,12 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
         # before the ADD; require the list-insertion tail (str xR,[xD]; str xD,[xR,#8])
         # so unrelated same-page globals are ignored.
         for idx, ins in enumerate(insns):
-            m = re.fullmatch(r"add (x\d+), (x\d+), #0x([0-9a-f]+)", f"{ins.mnemonic} {ins.op_str}")
+            m = re.fullmatch(r"add (x\d+), (x\d+), #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
             if not m or m.group(1) != m.group(2):
                 continue
             r = int(m.group(1)[1:])
-            imm = int(m.group(3), 16)
-            if not (0 < imm < 0x1000):
+            imm = int(m.group(3), 0)
+            if not (0 <= imm < 0x1000):
                 continue
             page = None
             for q in range(idx - 1, max(-1, idx - 9), -1):
@@ -247,8 +247,11 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
             for j in range(max(0, idx - 10), min(len(insns), idx + 12)):
                 if j == idx:
                     continue
-                ml = re.fullmatch(r"ldr (x\d+), \[(x\d+), #0x([0-9a-f]+)\]", f"{insns[j].mnemonic} {insns[j].op_str}")
-                if not ml or int(ml.group(3), 16) != imm:
+                ml = re.fullmatch(r"ldr (x\d+), \[(x\d+)(?:, #(0x[0-9a-f]+|\d+))?\]", f"{insns[j].mnemonic} {insns[j].op_str}")
+                if not ml:
+                    continue
+                ldr_imm = int(ml.group(3), 0) if ml.group(3) else 0
+                if ldr_imm != imm:
                     continue
                 base = int(ml.group(2)[1:])
                 for q in range(j - 1, max(-1, j - 9), -1):
