@@ -3,7 +3,7 @@
   "device": "iPad17,1",
   "build": "24A5370h",
   "version": "27.0",
-  "generated_at": "2026-12-27T07:11:35Z",
+  "generated_at": "2026-12-27T17:07:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/140-22016/CD39F6DC-E21A-4250-8C3D-0D96FBC9A42B/iPad17,1,iPad17,2,iPad17,3,iPad17,4_27.0_24A5370h_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPad17,1_2_3_4",
@@ -524,6 +524,51 @@
       "provenance": "sbcompress_m_type",
       "confidence": "static",
       "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446741874819462728,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b594cd0"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446741874819462720,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b594cd0"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446741874819462736,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b594cd0"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446741874819462728,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b594cd0"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446741874819462736,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b594cd0"
     },
     {
       "category": "carrier",
@@ -5220,7 +5265,6 @@
     "machine_load_context probe matched 2 equivalent sites; using first",
     "vm_map_page_shift probe not found",
     "vm_map_entry_object_or_delta probe not found",
-    "ptov probe hits=[]",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPad17_1_24A5370h/kexts (309 entries; not uploaded)"
   ],
   "slide_pin": {

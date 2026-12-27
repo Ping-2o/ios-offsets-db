@@ -1576,41 +1576,85 @@ def _probe_pidhash_99(k: Kernel) -> list[tuple[int, str]]:
 
 
 def _probe_ptov_99(k: Kernel) -> list[tuple[int, int, int, str]]:
+    """Locate the PTOV enabled/count/table globals across kernel generations.
+
+    All known shapes share an enabled ``adrp+ldrb+tbz`` gate, a count pointer
+    loaded as ``adrp; ldr x; ldr w; cbz w``, and a table pointer loaded after
+    the count check before a loop containing ``... lsl #14``.  Newer betas
+    moved the enabled gate's ``cbz x1`` later and switched the table entry
+    stride computation, so match the semantic anchors rather than a fixed
+    prologue/offset sequence.
+    """
     w = k.words
     n = len(w)
     hits = []
-    for i in range(n - 30):
+    lsl14_mask = 0xFFE0FC00
+    lsl14_val = (14 << 10) | 0x8B000000  # add xD, xN, xM, lsl #14
+    for i in range(n - 80):
         if not is_adrp(w[i]) or not is_ldrb(w[i + 1]) or rn(w[i + 1]) != reg(w[i]):
             continue
+        # Quick word filters before disassembling: tbz in the prologue and a
+        # PTOV range-add somewhere in the loop.
+        if not any((w[i + j] & 0x7F000000) == 0x36000000 for j in range(2, 6)):
+            continue
+        if not any((w[i + j] & lsl14_mask) == lsl14_val for j in range(2, min(140, n - i))):
+            continue
         va = k.code_base + i * 4
-        ins = k.disasm(va, 80)
+        ins = k.disasm(va, 0x240)
         if len(ins) < 20:
             continue
         txt = [x.mnemonic + " " + x.op_str for x in ins]
-        if not any(t.startswith("tbz ") for t in txt[:4]):
+        if not any(t.startswith("tbz ") for t in txt[:5]):
             continue
-        if not any(t.startswith("cbz x1") for t in txt[:5]):
-            continue
-        if not (any("#0x10" in t and t.startswith("add ") for t in txt[5:16]) and
-                any("#0x18" in t and t.startswith("add ") for t in txt[5:16])):
+        l14 = next((idx for idx, t in enumerate(txt[:130]) if "lsl #14" in t), None)
+        if l14 is None:
             continue
         enabled = adrp_target(ins[0].address, w[i]) + imm12(w[i + 1])
-        count = table = None
-        for j in range(i + 4, i + 20):
-            if not is_adrp(w[j]):
+        count = cidx = None
+        for j in range(2, max(2, l14 - 3)):
+            x = ins[j]
+            if x.mnemonic != "adrp":
                 continue
-            r = reg(w[j])
-            page = adrp_target(k.code_base + j * 4, w[j])
-            if not is_ldr64(w[j + 1]) or rn(w[j + 1]) != r:
+            m = re.fullmatch(r"(x\d+), #(0x[0-9a-f]+)", x.op_str)
+            if not m:
                 continue
-            addr = page + imm12(w[j + 1]) * 8
-            if count is None:
-                count = addr
-            elif table is None:
-                table = addr
-        if count and table:
-            hits.append((enabled, count, table, hex(va)))
-    return hits
+            r = m.group(1)
+            y, z, q = ins[j + 1], ins[j + 2], ins[j + 3]
+            if y.mnemonic != "ldr" or z.mnemonic != "ldr" or q.mnemonic not in ("cbz", "cbnz"):
+                continue
+            m1 = re.fullmatch(rf"x(\d+), \[{r}, #(0x[0-9a-f]+|\d+)\]", y.op_str)
+            if not m1:
+                continue
+            dst = "x" + m1.group(1)
+            if not re.fullmatch(rf"w\d+, \[{dst}\]", z.op_str):
+                continue
+            count = int(m.group(2), 0) + int(m1.group(2), 0)
+            cidx = j + 3
+            break
+        if count is None or cidx is None:
+            continue
+        adrp_regs: dict[str, int] = {}
+        table = None
+        for j in range(0, l14):
+            x = ins[j]
+            if x.mnemonic == "adrp":
+                m = re.fullmatch(r"(x\d+), #(0x[0-9a-f]+)", x.op_str)
+                if m:
+                    adrp_regs[m.group(1)] = int(m.group(2), 0)
+                continue
+            if j > cidx and x.mnemonic == "ldr":
+                m = re.fullmatch(r"(x\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]", x.op_str)
+                if m and m.group(2) in adrp_regs:
+                    table = adrp_regs[m.group(2)] + int(m.group(3), 0)
+                    break
+        if table is None or table == count:
+            continue
+        hits.append((enabled, count, table, hex(va)))
+    # Multiple helper/wrapper functions can reference the same globals.
+    uniq: dict[tuple[int, int, int], tuple[int, int, int, str]] = {}
+    for h in hits:
+        uniq.setdefault(h[:3], h)
+    return list(uniq.values())
 
 
 def _probe_socket_debug_99(k: Kernel) -> list[tuple[int, str]]:

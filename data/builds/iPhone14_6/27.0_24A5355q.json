@@ -3,7 +3,7 @@
   "device": "iPhone14,6",
   "build": "24A5355q",
   "version": "27.0",
-  "generated_at": "2026-12-27T05:00:38Z",
+  "generated_at": "2026-12-27T17:07:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/122-99434/749E66CB-10EB-4582-80FE-4D5D447008C6/iPhone14,6_27.0_24A5355q_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone14,6",
@@ -524,6 +524,51 @@
       "provenance": "sbcompress_m_type",
       "confidence": "static",
       "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446744005120431792,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00a9b6814"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446744005120431784,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00a9b6814"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446744005120431800,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00a9b6814"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446744005120431792,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00a9b6814"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446744005120431800,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00a9b6814"
     },
     {
       "category": "carrier",
@@ -4645,7 +4690,6 @@
     "task_itk_space probe not found",
     "vm_map_entry_bitfields probe not found",
     "type encoding ^{thread=...} not found",
-    "ptov probe hits=[]",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone14_6_24A5355q/kexts (257 entries; not uploaded)"
   ],
   "slide_pin": {

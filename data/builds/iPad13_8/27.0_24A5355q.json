@@ -3,7 +3,7 @@
   "device": "iPad13,8",
   "build": "24A5355q",
   "version": "27.0",
-  "generated_at": "2026-12-27T06:59:12Z",
+  "generated_at": "2026-12-27T17:07:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/122-99531/FB81D1C9-E560-473C-BDE9-773761327EA5/iPad_Pro_Spring_2021_27.0_24A5355q_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPad13,4_5_6_7_8_9_10_11",
@@ -523,6 +523,51 @@
       "provenance": "sbcompress_m_type",
       "confidence": "static",
       "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446741874818782832,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b20d5b8"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446741874818782824,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b20d5b8"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446741874818782840,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b20d5b8"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446741874818782832,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b20d5b8"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446741874818782840,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b20d5b8"
     },
     {
       "category": "carrier",
@@ -4998,7 +5043,6 @@
     "task_itk_space probe not found",
     "vm_map_entry_bitfields probe not found",
     "type encoding ^{thread=...} not found",
-    "ptov probe hits=[]",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPad13_8_24A5355q/kexts (290 entries; not uploaded)"
   ],
   "slide_pin": {

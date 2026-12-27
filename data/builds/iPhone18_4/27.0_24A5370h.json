@@ -3,7 +3,7 @@
   "device": "iPhone18,4",
   "build": "24A5370h",
   "version": "27.0",
-  "generated_at": "2026-12-26T19:21:41Z",
+  "generated_at": "2026-12-27T17:07:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/140-19581/33F8913D-A30E-4B1B-97CC-E5A75CF88A17/iPhone18,4_27.0_24A5370h_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone18,4",
@@ -525,6 +525,51 @@
       "provenance": "sbcompress_m_type",
       "confidence": "static",
       "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446741874819396728,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b483748"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446741874819396720,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b483748"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446741874819396736,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b483748"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446741874819396728,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b483748"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446741874819396736,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b483748"
     },
     {
       "category": "carrier",
@@ -5144,7 +5189,6 @@
     "machine_load_context probe matched 2 equivalent sites; using first",
     "vm_map_page_shift probe not found",
     "vm_map_entry_object_or_delta probe not found",
-    "ptov probe hits=[]",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone18_4_24A5370h/kexts (302 entries; not uploaded)"
   ],
   "slide_pin": {

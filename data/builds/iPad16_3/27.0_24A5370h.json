@@ -3,7 +3,7 @@
   "device": "iPad16,3",
   "build": "24A5370h",
   "version": "27.0",
-  "generated_at": "2026-12-27T07:09:05Z",
+  "generated_at": "2026-12-27T17:07:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/140-22005/2A6EEE08-48E8-4962-83C7-B7E08545710F/iPad_Pro_M4_27.0_24A5370h_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPad16,3_4_5_6",
@@ -523,6 +523,51 @@
       "provenance": "sbcompress_m_type",
       "confidence": "static",
       "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446741874819391344,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b580b40"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446741874819391336,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b580b40"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446741874819391352,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffe000b580b40"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446741874819391344,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b580b40"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446741874819391352,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffe000b580b40"
     },
     {
       "category": "carrier",
@@ -5281,7 +5326,6 @@
   "warnings": [
     "thread_mutex probe matched 20 inlined sites with identical offsets; using first",
     "machine_load_context probe matched 2 equivalent sites; using first",
-    "ptov probe hits=[]",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPad16_3_24A5370h/kexts (314 entries; not uploaded)"
   ],
   "slide_pin": {

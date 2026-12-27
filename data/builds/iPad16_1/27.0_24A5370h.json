@@ -3,7 +3,7 @@
   "device": "iPad16,1",
   "build": "24A5370h",
   "version": "27.0",
-  "generated_at": "2026-12-27T05:08:55Z",
+  "generated_at": "2026-12-27T17:07:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/140-21574/C0642D7F-7A03-4861-90FE-0342651F9934/iPad16,1,iPad16,2_27.0_24A5370h_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPad16,1_2",
@@ -524,6 +524,51 @@
       "provenance": "sbcompress_m_type",
       "confidence": "static",
       "evidence": "sbcompress"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_count_pointer",
+      "value": 18446744005121628440,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_count_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b095494"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_enabled",
+      "value": 18446744005121628432,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldrb_tbz_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b095494"
+    },
+    {
+      "category": "carrier",
+      "name": "ptov_table_pointer",
+      "value": 18446744005121628448,
+      "value_type": "hex",
+      "provenance": "ptov_adrp_ldr_table_anchor",
+      "confidence": "static",
+      "evidence": "0xfffffff00b095494"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_count_pointer",
+      "value": 18446744005121628440,
+      "value_type": "hex",
+      "provenance": "alias:ptov_count_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00b095494"
+    },
+    {
+      "category": "carrier",
+      "name": "socket_aperture_table_pointer",
+      "value": 18446744005121628448,
+      "value_type": "hex",
+      "provenance": "alias:ptov_table_pointer",
+      "confidence": "static",
+      "evidence": "0xfffffff00b095494"
     },
     {
       "category": "carrier",
@@ -4843,7 +4888,6 @@
     "thread_mutex probe matched 20 inlined sites with identical offsets; using first",
     "machine_load_context probe matched 2 equivalent sites; using first",
     "type encoding ^{thread=...} not found",
-    "ptov probe hits=[]",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPad16_1_24A5370h/kexts (274 entries; not uploaded)"
   ],
   "slide_pin": {
