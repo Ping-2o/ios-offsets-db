@@ -3,7 +3,7 @@
   "device": "iPad12,2",
   "build": "24C69",
   "version": "27.3",
-  "generated_at": "2026-12-26T18:10:31Z",
+  "generated_at": "2026-12-27T04:57:58Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/55eed530-1a64-424f-83d5-8531ab83d052/iPad_10.2_2021_27.3_24C69_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPad12,1_2",
@@ -203,6 +203,7 @@
       "ANE kext: read result is not kept in a callee-saved register (no readSink geometry; fixed 27.3+ kext or new layout)",
       "hwxCPUSubtype 3 inferred from iPad12,2 (A13) (--soc overrides)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
+      "readSink (237, 238) fixed 27.3+ ANE kext default (no callee-saved result register; --read-sink overrides)",
       "warning: read_h12_template has no maps at planes 237/238; the H12 native read layout needs the template planes to match, Terminus will reject it",
       "capabilities 0xbff defaulted to the validated baseline for subtype 3 (--capabilities overrides)",
       "ANE facts: subtype 3, readSink (237, 238), writeSink (93, 94), readPostObjectLinkOffset 0x0, exactBindVectorOffset 0x160, capabilities 0xbff",
@@ -215,7 +216,7 @@
       "compiler arch h12, clone MLIR token h12g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h12 / h12g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)"
     ],
-    "extra_args": "--read-sink 237,238"
+    "extra_args": ""
   },
   "offsets": [
     {
@@ -1271,27 +1272,27 @@
       "name": "task_itk_space",
       "value": 784,
       "value_type": "hex",
-      "provenance": "task_init_itk_space_autda",
+      "provenance": "type_encoding:task.itk_space",
       "confidence": "static",
-      "evidence": "0xfffffff00a1a258c"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
       "name": "task_map",
       "value": 40,
       "value_type": "hex",
-      "provenance": "task_create_internal_map_store",
+      "provenance": "type_encoding:task.map",
       "confidence": "static",
-      "evidence": "0xfffffff00a1a2960"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
       "name": "task_proc_ro",
       "value": 936,
       "value_type": "hex",
-      "provenance": "task_create_internal_proc_ro_after_ref_task",
+      "provenance": "type_encoding:task.proc_ro",
       "confidence": "static",
-      "evidence": "0xfffffff00a1a2f08"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
@@ -1307,18 +1308,18 @@
       "name": "task_size",
       "value": 1656,
       "value_type": "hex",
-      "provenance": "task_create_internal_size_add",
+      "provenance": "type_encoding:task.size",
       "confidence": "static",
-      "evidence": "0xfffffff00a1a2738"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
       "name": "task_threads_next",
       "value": 80,
       "value_type": "hex",
-      "provenance": "task_create_internal_threads_list_init",
+      "provenance": "type_encoding:task.threads_next",
       "confidence": "static",
-      "evidence": "0xfffffff00a1a2ad0"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "thread",
@@ -1493,6 +1494,15 @@
     },
     {
       "category": "thread",
+      "name": "thread_ro_tro_exc_actions",
+      "value": 48,
+      "value_type": "hex",
+      "provenance": "thread_set_exception_ports_tro_exc_actions_array_layout",
+      "confidence": "static",
+      "evidence": "0xfffffff00a15e6d0"
+    },
+    {
+      "category": "thread",
       "name": "thread_ro_tro_proc",
       "value": 24,
       "value_type": "hex",
@@ -1559,9 +1569,9 @@
       "name": "vm_map_entry_bitfields",
       "value": 32,
       "value_type": "hex",
-      "provenance": "vm_map_enter_impl_entry_qword_bitfields",
+      "provenance": "type_encoding:vm_map_entry.bitfields",
       "confidence": "static",
-      "evidence": "0xfffffff00a229db0"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
@@ -4483,7 +4493,6 @@
   ],
   "warnings": [
     "thread_mutex probe matched 17 inlined sites with identical offsets; using first",
-    "thread_ro_tro_exc_actions probe not found",
     "machine_load_context probe matched 2 equivalent sites; using first",
     "type encoding ^{thread=...} not found",
     "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPad12_2_24C69/kexts (239 entries; not uploaded)"

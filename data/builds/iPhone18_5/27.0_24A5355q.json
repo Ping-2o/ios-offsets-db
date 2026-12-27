@@ -3,13 +3,13 @@
   "device": "iPhone18,5",
   "build": "24A5355q",
   "version": "27.0",
-  "generated_at": "2026-12-26T18:42:53Z",
+  "generated_at": "2026-12-27T04:59:05Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026SpringSeed/fullrestores/122-99601/4B2886F7-1432-4660-B9C8-ED508DB65CE9/iPhone18,5_27.0_24A5355q_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone18,5",
     "mode": "remote",
     "kernelcache_sha256": "611b9dc63f2a39a19f5f5c37dfb5515fd8e871c6f1983482f678ef13f3a8541a",
-    "cache_hit": true,
+    "cache_hit": false,
     "dyld": []
   },
   "kernel": {
@@ -825,6 +825,22 @@
     },
     {
       "category": "kernel",
+      "name": "host_stats_umull_site",
+      "value": 18446741874867019992,
+      "value_type": "hex",
+      "provenance": "offsetfinder2:host_stats note",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
+      "name": "host_stats_variant",
+      "value": "umaddl",
+      "value_type": "string",
+      "provenance": "offsetfinder2:host_stats note",
+      "confidence": "static"
+    },
+    {
+      "category": "kernel",
       "name": "host_vm_info64_control_base",
       "value": 18446741874878906728,
       "value_type": "hex",
@@ -1153,6 +1169,15 @@
       "provenance": "proc_ro_ref_task_task_load",
       "confidence": "static",
       "evidence": "0xfffffe000b188658"
+    },
+    {
+      "category": "proc",
+      "name": "proc_task_alloc",
+      "value": 3640,
+      "value_type": "hex",
+      "provenance": "type_encoding:proc.task_alloc_size",
+      "confidence": "static",
+      "evidence": "0xfffffe000b1822b0"
     },
     {
       "category": "proc",
