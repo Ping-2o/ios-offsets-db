@@ -100,7 +100,7 @@ when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped un
   availability/params), `slide_pin` (full 4 GiB KASLR window `0..0xffffc000`,
   low36 candidate vote), and `ane_template`;
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
-  (current DB: 87 devices / 1507 builds / 28 build IDs: 35 iPhones + 52 iPads,
+  (current DB: 87 devices / 1557 builds / 29 build IDs: 35 iPhones + 52 iPads,
   iOS/iPadOS 27.0–27.2.1 public IPSWs + 10 same-kernel alias profiles for
   unpublished preinstalled builds, plus public 27.1/27.3 samples) and
   fails closed otherwise. Replaces the hardcoded 27.0 block: call the generated
@@ -189,17 +189,18 @@ successful records, and merge validates/signs/commits the successful subset.
 reading. `ingest.py --db data/offsets.db.gz` decompresses the existing DB,
 upserts, VACUUMs, and writes the gzip atomically.
 
-Current coverage (2026-12-27): **87 devices / 1507 builds / 28 build IDs** —
-35 iPhones + 52 iPads. Every iPad with a public IPSW in 27.0–27.2.1 is covered:
-44 iPads × 18 builds (27.0 beta1–8, 24A435, 24A437, 24A446, 27.2 beta1–4,
-24B115, 24B119, 24B156) plus `iPad12,1/2` (20 each incl. 27.3/27.3.1) and
-`iPad19,1/2` (2 each: `24B8120`/`24B8156`). Ten same-kernel alias profiles cover
+Current coverage (2026-12-27): **87 devices / 1557 builds / 29 build IDs** —
+35 iPhones + 52 iPads. Every public IPSW build in 27.0–27.2.1 is covered:
+81 devices × 18 main builds (27.0 beta1–8, 24A435, 24A437, 24A446, 27.2
+beta1–4, 24B115, 24B119, 24B156), plus `24A5380l` (27.0 beta 3 iPad build) for
+50 iPads, plus `iPad12,1/2` (20 each incl. 27.3/27.3.1) and `iPad19,1/2`
+(2 each: `24B8120`/`24B8156`). Ten same-kernel alias profiles cover
 unpublished preinstalled builds: `iPhone19,2/3/7` × `24A435`, `24A427`,
 `24A8428` aliased to each device's `24A437`, and `iPhone19,4/24A94232` aliased
 to `24A94425` (see `data/aliases.json`, `scripts/apply_aliases.py`, report 143).
 Alias records carry `kernel_uuid=""` so the verifier accepts the unpublished
 kernel UUID; all other fields are copied from the same-device source build.
-`data/offsets.db.gz` is ~48 MiB (compressed from ~220 MiB SQLite), under
+`data/offsets.db.gz` is ~50 MiB (compressed from ~230 MiB SQLite), under
 GitHub's 100 MiB per-file limit.
 
 ```sql
