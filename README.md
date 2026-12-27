@@ -71,7 +71,9 @@ when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped un
      `scripts/offsets_extract.py` pattern probes + `ipsw kernel extract --all`
      for canonical kext hashes; validates required offsets fail-closed.
    - uploads only `dist/records/*.json` + logs (never binaries/kexts).
-3. **merge** — downloads records, `scripts/ingest.py` upserts into
+3. **merge** — downloads records, `scripts/apply_aliases.py` materializes
+   same-kernel alias records from `data/aliases.json` (unpublished preinstalled
+   builds with no public IPSW), `scripts/ingest.py` upserts into
    `data/offsets.db.gz` (transparently decompress -> SQLite VACUUM -> gzip -9)
    and regenerates `data/builds/`, `data/offsets.csv`,
    `data/kexts.csv`, `data/index.json`, `data/README.md`; runs
@@ -98,8 +100,9 @@ when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped un
   availability/params), `slide_pin` (full 4 GiB KASLR window `0..0xffffc000`,
   low36 candidate vote), and `ane_template`;
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
-  (current DB: 87 devices / 1497 builds / 25 build IDs: 35 iPhones + 52 iPads,
-  iOS/iPadOS 27.0–27.2.1 with public IPSWs, plus public 27.1/27.3 samples) and
+  (current DB: 87 devices / 1507 builds / 28 build IDs: 35 iPhones + 52 iPads,
+  iOS/iPadOS 27.0–27.2.1 public IPSWs + 10 same-kernel alias profiles for
+  unpublished preinstalled builds, plus public 27.1/27.3 samples) and
   fails closed otherwise. Replaces the hardcoded 27.0 block: call the generated
   function instead of editing offsets by hand.
 - `profiles/index.json` — **Ed25519-signed** manifest with per-build lara
@@ -186,12 +189,18 @@ successful records, and merge validates/signs/commits the successful subset.
 reading. `ingest.py --db data/offsets.db.gz` decompresses the existing DB,
 upserts, VACUUMs, and writes the gzip atomically.
 
-Current coverage (2026-12-27): **87 devices / 1497 builds / 25 build IDs** —
+Current coverage (2026-12-27): **87 devices / 1507 builds / 28 build IDs** —
 35 iPhones + 52 iPads. Every iPad with a public IPSW in 27.0–27.2.1 is covered:
 44 iPads × 18 builds (27.0 beta1–8, 24A435, 24A437, 24A446, 27.2 beta1–4,
 24B115, 24B119, 24B156) plus `iPad12,1/2` (20 each incl. 27.3/27.3.1) and
-`iPad19,1/2` (2 each: `24B8120`/`24B8156`). `data/offsets.db.gz` is ~48 MiB
-(compressed from ~220 MiB SQLite), under GitHub's 100 MiB per-file limit.
+`iPad19,1/2` (2 each: `24B8120`/`24B8156`). Ten same-kernel alias profiles cover
+unpublished preinstalled builds: `iPhone19,2/3/7` × `24A435`, `24A427`,
+`24A8428` aliased to each device's `24A437`, and `iPhone19,4/24A94232` aliased
+to `24A94425` (see `data/aliases.json`, `scripts/apply_aliases.py`, report 143).
+Alias records carry `kernel_uuid=""` so the verifier accepts the unpublished
+kernel UUID; all other fields are copied from the same-device source build.
+`data/offsets.db.gz` is ~48 MiB (compressed from ~220 MiB SQLite), under
+GitHub's 100 MiB per-file limit.
 
 ```sql
 builds(device, build, version, kernel_sha256, kernel_size, kernel_uuid,
