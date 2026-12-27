@@ -535,6 +535,11 @@ jobs:
             echo "No failed targets reported by extract batches."
           fi
 
+      - name: Materialize same-kernel build aliases
+        run: |
+          set -euo pipefail
+          python3 scripts/apply_aliases.py --builds-dir data/builds --aliases data/aliases.json
+
       - name: Ingest records into SQLite + exports
         run: |
           set -euo pipefail

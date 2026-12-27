@@ -212,6 +212,7 @@ done < <(jq -c '.targets[]' "$PLAN")
 
 args=()
 for f in "$RECORDS_DIR"/*.json; do [ -f "$f" ] && args+=(--record "$f"); done
+python3 scripts/apply_aliases.py --builds-dir data/builds --aliases data/aliases.json
 python3 scripts/ingest.py --builds-dir data/builds --db data/offsets.db.gz \
   --csv data/offsets.csv --kexts-csv data/kexts.csv --index data/index.json --readme data/README.md \
   --baseline baseline/known_24A435.json "${args[@]}"
