@@ -123,13 +123,15 @@ def resolve_target(device: str, build: str, ipsw_bin: str, explicit_version: str
 
 
 def existing_builds(db_path: Path) -> set[tuple[str, str]]:
-    if not db_path.is_file():
-        return set()
+    import db_io
     try:
-        conn = sqlite3.connect(str(db_path))
-        rows = conn.execute("SELECT device, build FROM builds").fetchall()
-        conn.close()
-        return {(r[0], r[1]) for r in rows}
+        with db_io.open_sqlite(db_path) as dbp:
+            if not dbp.is_file():
+                return set()
+            conn = sqlite3.connect(str(dbp))
+            rows = conn.execute("SELECT device, build FROM builds").fetchall()
+            conn.close()
+            return {(r[0], r[1]) for r in rows}
     except Exception:
         return set()
 

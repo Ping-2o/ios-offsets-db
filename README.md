@@ -2,7 +2,7 @@
 
 GitHub Actions pipeline that extracts kernel/kext/ANE offsets across iOS firmwares
 in batches, validates them fail-closed, and stores them in a queryable database
-(`data/offsets.db` + per-build JSON + CSV).
+(`data/offsets.db.gz`, gzip-compressed SQLite + per-build JSON + CSV).
 
 **No Apple firmware binaries are committed or uploaded as artifacts.** The workflow
 downloads kernelcaches/IPSWs from Apple's public CDN at runtime, keeps only JSON
@@ -48,7 +48,7 @@ tokens; empty = resolve via `version_range`/`latest` from ipsw.me), `version_ran
 `remote` mode uses `ipsw extract --kernel --remote` (HTTP range reads, ~10–30 s and
 ~74 MB per kernelcache instead of a ~9 GB IPSW). `full` mode downloads the whole
 IPSW with aria2c (fallback curl) and extracts kernelcache (+ `--dyld-arch arm64e`
-when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unless
+when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped unless
 `force=true`.
 
 ## Pipeline
@@ -72,7 +72,8 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
      for canonical kext hashes; validates required offsets fail-closed.
    - uploads only `dist/records/*.json` + logs (never binaries/kexts).
 3. **merge** — downloads records, `scripts/ingest.py` upserts into
-   `data/offsets.db` and regenerates `data/builds/`, `data/offsets.csv`,
+   `data/offsets.db.gz` (transparently decompress -> SQLite VACUUM -> gzip -9)
+   and regenerates `data/builds/`, `data/offsets.csv`,
    `data/kexts.csv`, `data/index.json`, `data/README.md`; runs
    `scripts/validate_db.py` incl. the 24A435 known-good cross-check;
    `scripts/export_profiles.py` generates Terminus + lara profiles into
@@ -80,7 +81,7 @@ when `extract_dyld=true`). Builds already in `data/offsets.db` are skipped unles
    commits `data/` + `profiles/` to `main` with push/rebase retries when
    `commit_db=true`; uploads the DB + profile bundle.
 
-### Generated profiles (`profiles/`, from `data/offsets.db`)
+### Generated profiles (`profiles/`, from `data/offsets.db.gz`)
 
 - `profiles/terminus/device_profiles/<machine_lower>-<build_lower>.json` —
   Terminus schema 1 (`schema`, `status`, `machine`, `build`, `kernel_sha256`,
@@ -165,13 +166,23 @@ with `cc -Wall -Wextra -Werror` against a stub `offsets.h` and runs a dispatch
 test (target applies expected values; unknown machine/build returns -1). The
 directory is uploaded as `lara-dropin-<device>-<build>-<run_id>`.
 
-Local: `python3 scripts/package_lara.py --db data/offsets.db --out-dir dist/lara
+Local: `python3 scripts/package_lara.py --db data/offsets.db.gz --out-dir dist/lara
 --device iPhone17,5 --build 24A435`.
 
 Concurrency group `offsets-db-<ref>` serializes DB commits. Jobs are
-`fail-fast: false`; any failed target fails its batch job and blocks the merge.
+`fail-fast: false`; extract batches report failed targets but still upload
+successful records, and merge validates/signs/commits the successful subset.
 
-## Database schema (`data/offsets.db`, SQLite)
+## Database schema (`data/offsets.db.gz`, gzip-compressed SQLite)
+
+`data/offsets.db.gz` is deterministic gzip -9 of the VACUUM'd SQLite database
+(`data/offsets.db` is ignored and not committed; decompress with
+`gzip -dc data/offsets.db.gz > /tmp/offsets.db` for ad-hoc `sqlite3` queries).
+`scripts/ingest.py`, `validate_db.py`, `validate_profiles.py`,
+`export_profiles.py`, `package_lara.py` and `batch.py` accept either `.db` or
+`.db.gz` and transparently decompress the gzip DB to a temporary file when
+reading. `ingest.py --db data/offsets.db.gz` decompresses the existing DB,
+upserts, VACUUMs, and writes the gzip atomically.
 
 ```sql
 builds(device, build, version, kernel_sha256, kernel_size, kernel_uuid,

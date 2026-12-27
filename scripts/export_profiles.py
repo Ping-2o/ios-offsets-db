@@ -219,42 +219,44 @@ def parse_val(row) -> int | str:
 
 
 def load_db(db_path: Path):
-    conn = sqlite3.connect(str(db_path))
-    conn.row_factory = sqlite3.Row
-    builds = [dict(r) for r in conn.execute("SELECT * FROM builds ORDER BY device, build")]
-    has_slide_pin = conn.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='slide_pin'"
-    ).fetchone() is not None
-    has_ane_template = conn.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ane_template'"
-    ).fetchone() is not None
-    out = []
-    for b in builds:
-        offs = {}
-        cats = {}
-        for r in conn.execute("SELECT * FROM offsets WHERE device=? AND build=?", (b["device"], b["build"])):
-            offs[r["name"]] = parse_val(r)
-            cats[r["name"]] = r["category"]
-        kexts = [dict(r) for r in conn.execute("SELECT * FROM kexts WHERE device=? AND build=?", (b["device"], b["build"]))]
-        slide_pin = None
-        if has_slide_pin:
-            row = conn.execute("SELECT data FROM slide_pin WHERE device=? AND build=?", (b["device"], b["build"])).fetchone()
-            if row is not None:
-                try:
-                    slide_pin = json.loads(row["data"])
-                except Exception:
-                    slide_pin = None
-        ane_template = None
-        if has_ane_template:
-            row = conn.execute("SELECT data FROM ane_template WHERE device=? AND build=?", (b["device"], b["build"])).fetchone()
-            if row is not None:
-                try:
-                    ane_template = json.loads(row["data"])
-                except Exception:
-                    ane_template = None
-        out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts,
-                    "slide_pin": slide_pin, "ane_template": ane_template})
-    conn.close()
+    import db_io
+    with db_io.open_sqlite(db_path) as dbp:
+        conn = sqlite3.connect(str(dbp))
+        conn.row_factory = sqlite3.Row
+        builds = [dict(r) for r in conn.execute("SELECT * FROM builds ORDER BY device, build")]
+        has_slide_pin = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='slide_pin'"
+        ).fetchone() is not None
+        has_ane_template = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='ane_template'"
+        ).fetchone() is not None
+        out = []
+        for b in builds:
+            offs = {}
+            cats = {}
+            for r in conn.execute("SELECT * FROM offsets WHERE device=? AND build=?", (b["device"], b["build"])):
+                offs[r["name"]] = parse_val(r)
+                cats[r["name"]] = r["category"]
+            kexts = [dict(r) for r in conn.execute("SELECT * FROM kexts WHERE device=? AND build=?", (b["device"], b["build"]))]
+            slide_pin = None
+            if has_slide_pin:
+                row = conn.execute("SELECT data FROM slide_pin WHERE device=? AND build=?", (b["device"], b["build"])).fetchone()
+                if row is not None:
+                    try:
+                        slide_pin = json.loads(row["data"])
+                    except Exception:
+                        slide_pin = None
+            ane_template = None
+            if has_ane_template:
+                row = conn.execute("SELECT data FROM ane_template WHERE device=? AND build=?", (b["device"], b["build"])).fetchone()
+                if row is not None:
+                    try:
+                        ane_template = json.loads(row["data"])
+                    except Exception:
+                        ane_template = None
+            out.append({"build": b, "offsets": offs, "categories": cats, "kexts": kexts,
+                        "slide_pin": slide_pin, "ane_template": ane_template})
+        conn.close()
     return out
 
 

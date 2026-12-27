@@ -164,7 +164,7 @@ PLAN="$CACHE_ROOT/local-plan.json"
 force_arg=""; [ "$FORCE" = "true" ] && force_arg="--force"
 python3 scripts/batch.py plan \
   --devices "$DEVICES" --builds "$BUILDS" --version-range "$VERSION_RANGE" --latest "$LATEST" \
-  --batch-size "$BATCH_SIZE" --db data/offsets.db --ipsw-bin ipsw $force_arg \
+  --batch-size "$BATCH_SIZE" --db data/offsets.db.gz --ipsw-bin ipsw $force_arg \
   --out "$PLAN"
 count="$(jq -r '.target_count' "$PLAN")"
 if [ "$count" = "0" ]; then echo "no targets selected"; exit 0; fi
@@ -212,17 +212,17 @@ done < <(jq -c '.targets[]' "$PLAN")
 
 args=()
 for f in "$RECORDS_DIR"/*.json; do [ -f "$f" ] && args+=(--record "$f"); done
-python3 scripts/ingest.py --builds-dir data/builds --db data/offsets.db \
+python3 scripts/ingest.py --builds-dir data/builds --db data/offsets.db.gz \
   --csv data/offsets.csv --kexts-csv data/kexts.csv --index data/index.json --readme data/README.md \
   --baseline baseline/known_24A435.json "${args[@]}"
-python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
+python3 scripts/validate_db.py --db data/offsets.db.gz --baseline baseline/known_24A435.json
 if [ -z "$SIGNING_KEY" ] || [ ! -f "$SIGNING_KEY" ]; then
   echo "local mode needs --signing-key PATH (or OFFSETS_SIGNING_KEY) to sign profiles" >&2
   exit 1
 fi
 rm -rf profiles
-python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles \
+python3 scripts/export_profiles.py --db data/offsets.db.gz --out-dir profiles \
   --signing-key "$SIGNING_KEY" --public-key signing/public_key.pem
-python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db \
+python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db.gz \
   --baseline baseline/known_24A435.json --public-key signing/public_key.pem
-echo "local batch done; inspect data/offsets.db, data/builds/ and profiles/"
+echo "local batch done; inspect data/offsets.db.gz, data/builds/ and profiles/"

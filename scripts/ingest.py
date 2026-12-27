@@ -19,9 +19,13 @@ import argparse
 import csv
 import datetime
 import json
+import os
 import sqlite3
 import sys
+import tempfile
 from pathlib import Path
+
+import db_io
 
 SCHEMA = Path(__file__).resolve().parent / "schema.sql"
 U64_MAX = (1 << 63) - 1
@@ -279,9 +283,19 @@ def main(argv=None):
     for r in recs:
         r.pop("_path", None)
 
-    db_path = Path(args.db)
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(db_path))
+    out_path, out_is_gz = db_io.resolve_output(args.db)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_db = None
+    if out_is_gz:
+        fd, tmp_name = tempfile.mkstemp(prefix="offsets_ingest_", suffix=".db")
+        os.close(fd)
+        tmp_db = Path(tmp_name)
+        if out_path.is_file():
+            db_io.decompress_db(out_path, tmp_db)
+        work_db = tmp_db
+    else:
+        work_db = out_path
+    conn = sqlite3.connect(str(work_db))
     try:
         conn.executescript(SCHEMA.read_text())
         ingested_at = now_iso()
@@ -295,11 +309,19 @@ def main(argv=None):
         export_index(conn, Path(args.index))
         export_readme(conn, Path(args.readme))
         # Reclaim delete/update free pages from upserted records so the
-        # committed SQLite file stays below GitHub's 100 MiB file limit.
+        # committed SQLite file stays compact before gzip.
         conn.execute("VACUUM")
     finally:
         conn.close()
-    print(json.dumps({"records": len(recs), "db": str(db_path), "csv": args.csv, "index": args.index}))
+    if out_is_gz:
+        try:
+            db_io.compress_db(tmp_db, out_path)
+        finally:
+            try:
+                tmp_db.unlink()
+            except FileNotFoundError:
+                pass
+    print(json.dumps({"records": len(recs), "db": str(out_path), "compressed": out_is_gz, "csv": args.csv, "index": args.index}))
 
 
 if __name__ == "__main__":

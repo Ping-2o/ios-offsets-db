@@ -2,13 +2,13 @@ name: Offsets DB
 
 # Batch offset extraction across iOS firmwares.
 #   * prepare: resolves tool revisions + AppleDB cache, plans (device, build)
-#     targets into matrix batches, skips builds already in data/offsets.db.
+#     targets into matrix batches, skips builds already in data/offsets.db.gz.
 #   * extract: one matrix job per batch; downloads only the kernelcache from
 #     Apple's public CDN via HTTP ranges (mode=remote) or the full IPSW
 #     (mode=full, optional dyld cache), extracts kexts, runs OffsetFinder2
 #     (Terminus/ANE profile) + our kernel probes, validates fail-closed, and
 #     uploads JSON records + logs (never Apple binaries).
-#   * merge: upserts records into data/offsets.db + CSV/JSON/index, runs the
+#   * merge: upserts records into data/offsets.db.gz + CSV/JSON/index, runs the
 #     24A435 cross-check, commits to main (optional), and uploads the DB bundle.
 #
 # Trigger from CLI:
@@ -62,7 +62,7 @@ on:
         default: false
         type: boolean
       force:
-        description: 'Re-extract builds already present in data/offsets.db'
+        description: 'Re-extract builds already present in data/offsets.db.gz'
         required: false
         default: false
         type: boolean
@@ -135,7 +135,7 @@ jobs:
   prepare:
     if: github.event_name != 'schedule' || vars.OFFSETS_NIGHTLY == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     permissions:
       contents: read
     outputs:
@@ -257,7 +257,7 @@ jobs:
             --version-range "${VERSION_RANGE:-}" \
             --latest "${LATEST:-0}" \
             --batch-size "${BATCH_SIZE:-2}" \
-            --db data/offsets.db \
+            --db data/offsets.db.gz \
             --ipsw-bin ipsw \
             $force_arg \
             --out plan.json \
@@ -499,7 +499,7 @@ jobs:
     # summarized separately (see "Summarize failed targets" below).
     if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.prepare.outputs.has_targets == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
@@ -547,7 +547,7 @@ jobs:
           while IFS= read -r f; do args+=(--record "$f"); done < /tmp/records.txt
           python3 scripts/ingest.py \
             --builds-dir data/builds \
-            --db data/offsets.db \
+            --db data/offsets.db.gz \
             --csv data/offsets.csv \
             --kexts-csv data/kexts.csv \
             --index data/index.json \
@@ -557,7 +557,7 @@ jobs:
       - name: Validate database + 24A435 cross-check (fail-closed)
         run: |
           set -euo pipefail
-          python3 scripts/validate_db.py --db data/offsets.db --baseline baseline/known_24A435.json
+          python3 scripts/validate_db.py --db data/offsets.db.gz --baseline baseline/known_24A435.json
 
       - name: Prepare Ed25519 signing key from GitHub secret
         env:
@@ -583,14 +583,14 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf profiles
-          python3 scripts/export_profiles.py --db data/offsets.db --out-dir profiles \
+          python3 scripts/export_profiles.py --db data/offsets.db.gz --out-dir profiles \
             --signing-key "$RUNNER_TEMP/offsets_signing_key.pem" \
             --public-key signing/public_key.pem
 
       - name: Validate generated + signed profiles (fail-closed)
         run: |
           set -euo pipefail
-          python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db \
+          python3 scripts/validate_profiles.py --profiles profiles --db data/offsets.db.gz \
             --baseline baseline/known_24A435.json --public-key signing/public_key.pem
 
       - name: Commit database + exports + profiles
@@ -604,7 +604,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- data/ profiles/
+          git add -A -- data/ profiles/
           if git diff --cached --quiet; then
             echo "No database/profile changes to commit"
             exit 0
@@ -639,7 +639,7 @@ jobs:
         with:
           name: offsets-db-${{ github.run_id }}
           path: |
-            data/offsets.db
+            data/offsets.db.gz
             data/offsets.csv
             data/kexts.csv
             data/index.json
@@ -700,7 +700,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/package_lara.py \
-            --db artifact_db/data/offsets.db \
+            --db artifact_db/data/offsets.db.gz \
             --profiles-dir artifact_db/profiles \
             --public-key signing/public_key.pem \
             --out-dir dist/lara \
