@@ -435,6 +435,78 @@ static void apply_offsets_iPad12_1_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad12,1 24A5380l (kernel 41f158a03f44fee8...)
+static void apply_offsets_iPad12_1_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad12,1 24A5390f (kernel 9e94365c5cafccdc...)
 static void apply_offsets_iPad12_1_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -1805,6 +1877,78 @@ static void apply_offsets_iPad12_2_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad12,2 24A5380h (kernel 19d4957a516d880b...)
 static void apply_offsets_iPad12_2_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4d8;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad12,2 24A5380l (kernel 41f158a03f44fee8...)
+static void apply_offsets_iPad12_2_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -3315,6 +3459,78 @@ static void apply_offsets_iPad13_1_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,1 24A5380l (kernel 5f14d6c727bbadb3...)
+static void apply_offsets_iPad13_1_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,1 24A5390f (kernel 245512c90bf72450...)
 static void apply_offsets_iPad13_1_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -4541,6 +4757,78 @@ static void apply_offsets_iPad13_10_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,10 24A5380h (kernel 4779790d12e8c39a...)
 static void apply_offsets_iPad13_10_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,10 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_10_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -5907,6 +6195,78 @@ static void apply_offsets_iPad13_11_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,11 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_11_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,11 24A5390f (kernel fd37a1695590c343...)
 static void apply_offsets_iPad13_11_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -7133,6 +7493,78 @@ static void apply_offsets_iPad13_16_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,16 24A5380h (kernel 5a530fb2c04f0e4d...)
 static void apply_offsets_iPad13_16_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,16 24A5380l (kernel 5381ba6da5bd6cfd...)
+static void apply_offsets_iPad13_16_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -8499,6 +8931,78 @@ static void apply_offsets_iPad13_17_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,17 24A5380l (kernel 5381ba6da5bd6cfd...)
+static void apply_offsets_iPad13_17_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,17 24A5390f (kernel d6dd428af58f86be...)
 static void apply_offsets_iPad13_17_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -9725,6 +10229,78 @@ static void apply_offsets_iPad13_18_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,18 24A5380h (kernel 7845326aa210795b...)
 static void apply_offsets_iPad13_18_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,18 24A5380l (kernel e8f80f2ebe52de67...)
+static void apply_offsets_iPad13_18_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -11091,6 +11667,78 @@ static void apply_offsets_iPad13_19_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,19 24A5380l (kernel e8f80f2ebe52de67...)
+static void apply_offsets_iPad13_19_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,19 24A5390f (kernel 9b6eb755da9189fc...)
 static void apply_offsets_iPad13_19_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -12317,6 +12965,78 @@ static void apply_offsets_iPad13_2_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,2 24A5380h (kernel 937c96f8c798a23e...)
 static void apply_offsets_iPad13_2_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,2 24A5380l (kernel 5f14d6c727bbadb3...)
+static void apply_offsets_iPad13_2_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -13683,6 +14403,78 @@ static void apply_offsets_iPad13_4_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,4 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_4_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,4 24A5390f (kernel fd37a1695590c343...)
 static void apply_offsets_iPad13_4_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -14909,6 +15701,78 @@ static void apply_offsets_iPad13_5_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,5 24A5380h (kernel 4779790d12e8c39a...)
 static void apply_offsets_iPad13_5_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,5 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_5_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -16275,6 +17139,78 @@ static void apply_offsets_iPad13_6_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,6 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_6_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,6 24A5390f (kernel fd37a1695590c343...)
 static void apply_offsets_iPad13_6_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -17501,6 +18437,78 @@ static void apply_offsets_iPad13_7_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,7 24A5380h (kernel 4779790d12e8c39a...)
 static void apply_offsets_iPad13_7_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,7 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_7_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -18867,6 +19875,78 @@ static void apply_offsets_iPad13_8_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad13,8 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_8_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad13,8 24A5390f (kernel fd37a1695590c343...)
 static void apply_offsets_iPad13_8_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -20093,6 +21173,78 @@ static void apply_offsets_iPad13_9_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad13,9 24A5380h (kernel 4779790d12e8c39a...)
 static void apply_offsets_iPad13_9_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5f4;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x424;
+    off_thread_ctid = 0x4e0;
+    off_thread_guard_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_code = 0x3b0;
+    off_thread_mach_exc_info_exception_type = 0x3ac;
+    off_thread_mach_exc_info_os_reason = 0x3a8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1c8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x430;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x408;
+    off_thread_task_threads_next = 0x3f8;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad13,9 24A5380l (kernel 2d2d5981f1ac1db5...)
+static void apply_offsets_iPad13_9_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -21459,6 +22611,78 @@ static void apply_offsets_iPad14_1_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad14,1 24A5380l (kernel 8bc6fd0b1beb448c...)
+static void apply_offsets_iPad14_1_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad14,1 24A5390f (kernel a4627f71acaef4ac...)
 static void apply_offsets_iPad14_1_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -22685,6 +23909,78 @@ static void apply_offsets_iPad14_10_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad14,10 24A5380h (kernel 67c7cae0903f5282...)
 static void apply_offsets_iPad14_10_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad14,10 24A5380l (kernel 0a89f21ba3e30666...)
+static void apply_offsets_iPad14_10_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -24051,6 +25347,78 @@ static void apply_offsets_iPad14_11_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad14,11 24A5380l (kernel 0a89f21ba3e30666...)
+static void apply_offsets_iPad14_11_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad14,11 24A5390f (kernel dfb7fc3e00caf2a3...)
 static void apply_offsets_iPad14_11_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -25277,6 +26645,78 @@ static void apply_offsets_iPad14_2_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad14,2 24A5380h (kernel b95d238de1ea449d...)
 static void apply_offsets_iPad14_2_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad14,2 24A5380l (kernel 8bc6fd0b1beb448c...)
+static void apply_offsets_iPad14_2_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -26643,6 +28083,78 @@ static void apply_offsets_iPad14_3_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad14,3 24A5380l (kernel fe03f3574e2b759f...)
+static void apply_offsets_iPad14_3_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad14,3 24A5390f (kernel 7ba437fc10be9eba...)
 static void apply_offsets_iPad14_3_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -27869,6 +29381,78 @@ static void apply_offsets_iPad14_4_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad14,4 24A5380h (kernel 7ff8acf0f4294be9...)
 static void apply_offsets_iPad14_4_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad14,4 24A5380l (kernel fe03f3574e2b759f...)
+static void apply_offsets_iPad14_4_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -29235,6 +30819,78 @@ static void apply_offsets_iPad14_5_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad14,5 24A5380l (kernel fe03f3574e2b759f...)
+static void apply_offsets_iPad14_5_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad14,5 24A5390f (kernel 7ba437fc10be9eba...)
 static void apply_offsets_iPad14_5_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -30461,6 +32117,78 @@ static void apply_offsets_iPad14_6_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad14,6 24A5380h (kernel 7ff8acf0f4294be9...)
 static void apply_offsets_iPad14_6_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad14,6 24A5380l (kernel fe03f3574e2b759f...)
+static void apply_offsets_iPad14_6_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -31827,6 +33555,78 @@ static void apply_offsets_iPad14_8_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad14,8 24A5380l (kernel 3d55046f890fc766...)
+static void apply_offsets_iPad14_8_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad14,8 24A5390f (kernel 110010fc52a2940d...)
 static void apply_offsets_iPad14_8_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -33053,6 +34853,78 @@ static void apply_offsets_iPad14_9_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad14,9 24A5380h (kernel fbba86f159ce6021...)
 static void apply_offsets_iPad14_9_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad14,9 24A5380l (kernel 3d55046f890fc766...)
+static void apply_offsets_iPad14_9_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -34419,6 +36291,78 @@ static void apply_offsets_iPad15_3_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad15,3 24A5380l (kernel e21b445179d3cb11...)
+static void apply_offsets_iPad15_3_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad15,3 24A5390f (kernel 3d209bfbf0311271...)
 static void apply_offsets_iPad15_3_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -35645,6 +37589,78 @@ static void apply_offsets_iPad15_4_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad15,4 24A5380h (kernel d8d1b36d2f691f98...)
 static void apply_offsets_iPad15_4_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad15,4 24A5380l (kernel e21b445179d3cb11...)
+static void apply_offsets_iPad15_4_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -37011,6 +39027,78 @@ static void apply_offsets_iPad15_5_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad15,5 24A5380l (kernel e21b445179d3cb11...)
+static void apply_offsets_iPad15_5_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad15,5 24A5390f (kernel 3d209bfbf0311271...)
 static void apply_offsets_iPad15_5_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -38237,6 +40325,78 @@ static void apply_offsets_iPad15_6_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad15,6 24A5380h (kernel d8d1b36d2f691f98...)
 static void apply_offsets_iPad15_6_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad15,6 24A5380l (kernel e21b445179d3cb11...)
+static void apply_offsets_iPad15_6_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -39603,6 +41763,78 @@ static void apply_offsets_iPad15_7_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad15,7 24A5380l (kernel c597d2da42cde46b...)
+static void apply_offsets_iPad15_7_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad15,7 24A5390f (kernel f38f6435b6eae441...)
 static void apply_offsets_iPad15_7_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -40829,6 +43061,78 @@ static void apply_offsets_iPad15_8_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad15,8 24A5380h (kernel fa77e3f3872ad2ee...)
 static void apply_offsets_iPad15_8_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad15,8 24A5380l (kernel 6b021e898cd04ea3...)
+static void apply_offsets_iPad15_8_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -42195,6 +44499,78 @@ static void apply_offsets_iPad16_1_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad16,1 24A5380l (kernel 1839b7ed5c47ad67...)
+static void apply_offsets_iPad16_1_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad16,1 24A5390f (kernel dbd752564b3ad8a5...)
 static void apply_offsets_iPad16_1_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -43421,6 +45797,78 @@ static void apply_offsets_iPad16_10_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad16,10 24A5380h (kernel ad5ec3c5cffc76cb...)
 static void apply_offsets_iPad16_10_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad16,10 24A5380l (kernel 558aad7a3e1be431...)
+static void apply_offsets_iPad16_10_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -44787,6 +47235,78 @@ static void apply_offsets_iPad16_11_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad16,11 24A5380l (kernel 558aad7a3e1be431...)
+static void apply_offsets_iPad16_11_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad16,11 24A5390f (kernel e48c8a29955b06ea...)
 static void apply_offsets_iPad16_11_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -46013,6 +48533,78 @@ static void apply_offsets_iPad16_2_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad16,2 24A5380h (kernel eb1afe449fc2ae7a...)
 static void apply_offsets_iPad16_2_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x42c;
+    off_thread_ctid = 0x4e8;
+    off_thread_guard_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_code = 0x3b8;
+    off_thread_mach_exc_info_exception_type = 0x3b4;
+    off_thread_mach_exc_info_os_reason = 0x3b0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x438;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x410;
+    off_thread_task_threads_next = 0x400;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad16,2 24A5380l (kernel 1839b7ed5c47ad67...)
+static void apply_offsets_iPad16_2_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -47379,6 +49971,78 @@ static void apply_offsets_iPad16_3_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad16,3 24A5380l (kernel d7debb3ad77b9198...)
+static void apply_offsets_iPad16_3_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad16,3 24A5390f (kernel a654c607481d050e...)
 static void apply_offsets_iPad16_3_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -48605,6 +51269,78 @@ static void apply_offsets_iPad16_4_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad16,4 24A5380h (kernel 1c9060cde0a9bc84...)
 static void apply_offsets_iPad16_4_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad16,4 24A5380l (kernel d7debb3ad77b9198...)
+static void apply_offsets_iPad16_4_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -49971,6 +52707,78 @@ static void apply_offsets_iPad16_5_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad16,5 24A5380l (kernel d7debb3ad77b9198...)
+static void apply_offsets_iPad16_5_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad16,5 24A5390f (kernel a654c607481d050e...)
 static void apply_offsets_iPad16_5_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -51197,6 +54005,78 @@ static void apply_offsets_iPad16_6_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad16,6 24A5380h (kernel 1c9060cde0a9bc84...)
 static void apply_offsets_iPad16_6_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad16,6 24A5380l (kernel d7debb3ad77b9198...)
+static void apply_offsets_iPad16_6_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -52563,6 +55443,78 @@ static void apply_offsets_iPad16_8_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad16,8 24A5380l (kernel 558aad7a3e1be431...)
+static void apply_offsets_iPad16_8_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad16,8 24A5390f (kernel e48c8a29955b06ea...)
 static void apply_offsets_iPad16_8_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -53789,6 +56741,78 @@ static void apply_offsets_iPad16_9_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad16,9 24A5380h (kernel ad5ec3c5cffc76cb...)
 static void apply_offsets_iPad16_9_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x434;
+    off_thread_ctid = 0x4f0;
+    off_thread_guard_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_code = 0x3c0;
+    off_thread_mach_exc_info_exception_type = 0x3bc;
+    off_thread_mach_exc_info_os_reason = 0x3b8;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d0;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1c8;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x440;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x418;
+    off_thread_task_threads_next = 0x408;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad16,9 24A5380l (kernel 558aad7a3e1be431...)
+static void apply_offsets_iPad16_9_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -55155,6 +58179,78 @@ static void apply_offsets_iPad17_1_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad17,1 24A5380l (kernel e77ed9812f5d6fd8...)
+static void apply_offsets_iPad17_1_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad17,1 24A5390f (kernel 5875f3d5445ba755...)
 static void apply_offsets_iPad17_1_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -56381,6 +59477,78 @@ static void apply_offsets_iPad17_2_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad17,2 24A5380h (kernel fdedd24a412d5fa5...)
 static void apply_offsets_iPad17_2_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad17,2 24A5380l (kernel e77ed9812f5d6fd8...)
+static void apply_offsets_iPad17_2_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -57747,6 +60915,78 @@ static void apply_offsets_iPad17_3_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad17,3 24A5380l (kernel e77ed9812f5d6fd8...)
+static void apply_offsets_iPad17_3_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad17,3 24A5390f (kernel 5875f3d5445ba755...)
 static void apply_offsets_iPad17_3_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -58973,6 +62213,78 @@ static void apply_offsets_iPad17_4_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad17,4 24A5380h (kernel fdedd24a412d5fa5...)
 static void apply_offsets_iPad17_4_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x614;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x43c;
+    off_thread_ctid = 0x4f8;
+    off_thread_guard_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_code = 0x3c8;
+    off_thread_mach_exc_info_exception_type = 0x3c4;
+    off_thread_mach_exc_info_os_reason = 0x3c0;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1d8;
+    off_thread_machine_kstackptr = 0x150;
+    off_thread_machine_rop_pid = 0x1d0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x448;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x420;
+    off_thread_task_threads_next = 0x410;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad17,4 24A5380l (kernel e77ed9812f5d6fd8...)
+static void apply_offsets_iPad17_4_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -60627,6 +63939,78 @@ static void apply_offsets_iPad8_10_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad8,10 24A5380l (kernel 69d2343e3d4b61cd...)
+static void apply_offsets_iPad8_10_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x40c;
+    off_thread_ctid = 0x4c0;
+    off_thread_guard_exc_info_code = 0x398;
+    off_thread_mach_exc_info_code = 0x398;
+    off_thread_mach_exc_info_exception_type = 0x394;
+    off_thread_mach_exc_info_os_reason = 0x390;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1b8;
+    off_thread_machine_kstackptr = 0x148;
+    off_thread_machine_rop_pid = 0x1b0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x418;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x3f0;
+    off_thread_task_threads_next = 0x3e0;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad8,10 24A5390f (kernel ec9a4ff5b1b0fa41...)
 static void apply_offsets_iPad8_10_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -61853,6 +65237,78 @@ static void apply_offsets_iPad8_11_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad8,11 24A5380h (kernel b2333639f1af7e28...)
 static void apply_offsets_iPad8_11_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x40c;
+    off_thread_ctid = 0x4c0;
+    off_thread_guard_exc_info_code = 0x398;
+    off_thread_mach_exc_info_code = 0x398;
+    off_thread_mach_exc_info_exception_type = 0x394;
+    off_thread_mach_exc_info_os_reason = 0x390;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1b8;
+    off_thread_machine_kstackptr = 0x148;
+    off_thread_machine_rop_pid = 0x1b0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x418;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x3f0;
+    off_thread_task_threads_next = 0x3e0;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad8,11 24A5380l (kernel 69d2343e3d4b61cd...)
+static void apply_offsets_iPad8_11_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -63219,6 +66675,78 @@ static void apply_offsets_iPad8_12_24A5380h(void) {
     sizeof_ipc_entry = 0x18;
 }
 
+// Generated from data/offsets.db for iPad8,12 24A5380l (kernel 69d2343e3d4b61cd...)
+static void apply_offsets_iPad8_12_24A5380l(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x40c;
+    off_thread_ctid = 0x4c0;
+    off_thread_guard_exc_info_code = 0x398;
+    off_thread_mach_exc_info_code = 0x398;
+    off_thread_mach_exc_info_exception_type = 0x394;
+    off_thread_mach_exc_info_os_reason = 0x390;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1b8;
+    off_thread_machine_kstackptr = 0x148;
+    off_thread_machine_rop_pid = 0x1b0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x418;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x3f0;
+    off_thread_task_threads_next = 0x3e0;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
 // Generated from data/offsets.db for iPad8,12 24A5390f (kernel ec9a4ff5b1b0fa41...)
 static void apply_offsets_iPad8_12_24A5390f(void) {
     off_arm_kernel_saved_state_sp = 0x60;
@@ -64445,6 +67973,78 @@ static void apply_offsets_iPad8_9_24A5370h(void) {
 
 // Generated from data/offsets.db for iPad8,9 24A5380h (kernel b2333639f1af7e28...)
 static void apply_offsets_iPad8_9_24A5380h(void) {
+    off_arm_kernel_saved_state_sp = 0x60;
+    off_filedesc_fd_cdir = 0x48;
+    off_filedesc_fd_ofiles = 0x28;
+    off_fileglob_fg_data = 0x38;
+    off_fileglob_fg_flag = 0x10;
+    off_fileproc_fp_glob = 0x10;
+    off_ipc_entry_ie_object = 0x0;
+    off_ipc_port_ip_kobject = 0x50;
+    off_ipc_space_is_table = 0x48;
+    off_label_l_perpolicy_amfi = 0x8;
+    off_label_l_perpolicy_sandbox = 0x10;
+    off_namecache_nc_child_tqe_next = 0x10;
+    off_namecache_nc_dvp = 0x48;
+    off_namecache_nc_name = 0x60;
+    off_namecache_nc_vp = 0x50;
+    off_proc_p_fd = 0xd0;
+    off_proc_p_flag = 0x454;
+    off_proc_p_list_le_next = 0x0;
+    off_proc_p_list_le_prev = 0x8;
+    off_proc_p_name = 0x56d;
+    off_proc_p_pid = 0x60;
+    off_proc_p_proc_ro = 0x18;
+    off_proc_p_textvp = 0x538;
+    off_proc_ro_p_ucred = 0x30;
+    off_proc_ro_pr_task = 0x8;
+    off_task_itk_space = 0x310;
+    off_task_map = 0x28;
+    off_task_task_exc_guard = 0x5ec;
+    off_task_threads_next = 0x50;
+    off_thread_ast = 0x40c;
+    off_thread_ctid = 0x4c0;
+    off_thread_guard_exc_info_code = 0x398;
+    off_thread_mach_exc_info_code = 0x398;
+    off_thread_mach_exc_info_exception_type = 0x394;
+    off_thread_mach_exc_info_os_reason = 0x390;
+    off_thread_machine_contextdata = 0x108;
+    off_thread_machine_jop_pid = 0x1b8;
+    off_thread_machine_kstackptr = 0x148;
+    off_thread_machine_rop_pid = 0x1b0;
+    off_thread_machine_upcb = 0x110;
+    off_thread_mutex_lck_mtx_data = 0x418;
+    off_thread_options = 0xc8;
+    off_thread_ro_tro_proc = 0x18;
+    off_thread_ro_tro_task = 0x28;
+    off_thread_t_tro = 0x3f0;
+    off_thread_task_threads_next = 0x3e0;
+    off_ucred_cr_label = 0x78;
+    off_vm_map_entry_links_next = 0x8;
+    off_vm_map_entry_vme_alias = 0x30;
+    off_vm_map_entry_vme_object_or_delta = 0x28;
+    off_vm_map_hdr = 0x0;
+    off_vm_map_header_links_next = 0x0;
+    off_vm_map_header_nentries = 0x28;
+    off_vm_named_entry_backing_copy = 0x10;
+    off_vm_named_entry_size = 0x20;
+    off_vm_object_ref_count = 0x28;
+    off_vm_object_vo_un1_vou_size = 0x18;
+    off_vnode_v_data = 0xe0;
+    off_vnode_v_flag = 0x54;
+    off_vnode_v_iocount = 0x64;
+    off_vnode_v_mount = 0xd8;
+    off_vnode_v_name = 0xb8;
+    off_vnode_v_ncchildren_tqh_first = 0x30;
+    off_vnode_v_nclinks_lh_first = 0x40;
+    off_vnode_v_parent = 0xc0;
+    off_vnode_v_usecount = 0x60;
+    off_vnode_v_writecount = 0xb0;
+    sizeof_ipc_entry = 0x18;
+}
+
+// Generated from data/offsets.db for iPad8,9 24A5380l (kernel 69d2343e3d4b61cd...)
+static void apply_offsets_iPad8_9_24A5380l(void) {
     off_arm_kernel_saved_state_sp = 0x60;
     off_filedesc_fd_cdir = 0x48;
     off_filedesc_fd_ofiles = 0x28;
@@ -108514,6 +112114,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPad12_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5370h")) { apply_offsets_iPad12_1_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5380h")) { apply_offsets_iPad12_1_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5380l")) { apply_offsets_iPad12_1_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5390f")) { apply_offsets_iPad12_1_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5408d")) { apply_offsets_iPad12_1_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad12,1") && !strcmp(build, "24A5418b")) { apply_offsets_iPad12_1_24A5418b(); return 0; }
@@ -108534,6 +112135,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPad12_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5370h")) { apply_offsets_iPad12_2_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5380h")) { apply_offsets_iPad12_2_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5380l")) { apply_offsets_iPad12_2_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5390f")) { apply_offsets_iPad12_2_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5408d")) { apply_offsets_iPad12_2_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad12,2") && !strcmp(build, "24A5418b")) { apply_offsets_iPad12_2_24A5418b(); return 0; }
@@ -108554,6 +112156,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_1_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_1_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_1_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_1_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_1_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,1") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_1_24A5418b(); return 0; }
@@ -108572,6 +112175,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_10_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_10_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_10_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_10_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_10_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_10_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,10") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_10_24A5418b(); return 0; }
@@ -108590,6 +112194,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_11_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_11_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_11_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_11_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_11_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_11_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,11") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_11_24A5418b(); return 0; }
@@ -108608,6 +112213,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_16_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_16_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_16_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_16_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_16_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_16_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,16") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_16_24A5418b(); return 0; }
@@ -108626,6 +112232,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_17_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_17_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_17_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_17_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_17_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_17_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,17") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_17_24A5418b(); return 0; }
@@ -108644,6 +112251,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_18_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_18_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_18_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_18_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_18_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_18_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,18") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_18_24A5418b(); return 0; }
@@ -108662,6 +112270,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_19_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_19_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_19_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_19_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_19_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_19_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,19") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_19_24A5418b(); return 0; }
@@ -108680,6 +112289,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_2_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_2_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_2_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_2_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_2_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,2") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_2_24A5418b(); return 0; }
@@ -108698,6 +112308,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_4_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_4_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_4_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_4_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_4_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,4") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_4_24A5418b(); return 0; }
@@ -108716,6 +112327,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_5_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_5_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_5_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_5_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_5_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,5") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_5_24A5418b(); return 0; }
@@ -108734,6 +112346,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_6_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_6_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_6_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_6_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_6_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_6_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,6") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_6_24A5418b(); return 0; }
@@ -108752,6 +112365,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_7_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_7_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_7_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_7_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_7_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_7_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,7") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_7_24A5418b(); return 0; }
@@ -108770,6 +112384,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_8_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_8_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_8_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_8_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_8_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_8_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,8") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_8_24A5418b(); return 0; }
@@ -108788,6 +112403,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5355q")) { apply_offsets_iPad13_9_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5370h")) { apply_offsets_iPad13_9_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5380h")) { apply_offsets_iPad13_9_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5380l")) { apply_offsets_iPad13_9_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5390f")) { apply_offsets_iPad13_9_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5408d")) { apply_offsets_iPad13_9_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad13,9") && !strcmp(build, "24A5418b")) { apply_offsets_iPad13_9_24A5418b(); return 0; }
@@ -108806,6 +112422,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_1_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_1_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_1_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_1_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_1_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,1") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_1_24A5418b(); return 0; }
@@ -108824,6 +112441,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_10_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_10_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_10_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_10_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_10_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_10_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,10") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_10_24A5418b(); return 0; }
@@ -108842,6 +112460,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_11_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_11_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_11_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_11_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_11_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_11_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,11") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_11_24A5418b(); return 0; }
@@ -108860,6 +112479,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_2_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_2_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_2_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_2_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_2_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,2") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_2_24A5418b(); return 0; }
@@ -108878,6 +112498,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_3_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_3_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_3_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_3_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_3_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,3") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_3_24A5418b(); return 0; }
@@ -108896,6 +112517,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_4_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_4_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_4_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_4_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_4_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,4") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_4_24A5418b(); return 0; }
@@ -108914,6 +112536,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_5_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_5_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_5_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_5_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_5_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,5") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_5_24A5418b(); return 0; }
@@ -108932,6 +112555,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_6_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_6_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_6_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_6_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_6_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_6_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,6") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_6_24A5418b(); return 0; }
@@ -108950,6 +112574,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_8_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_8_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_8_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_8_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_8_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_8_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,8") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_8_24A5418b(); return 0; }
@@ -108968,6 +112593,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5355q")) { apply_offsets_iPad14_9_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5370h")) { apply_offsets_iPad14_9_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5380h")) { apply_offsets_iPad14_9_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5380l")) { apply_offsets_iPad14_9_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5390f")) { apply_offsets_iPad14_9_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5408d")) { apply_offsets_iPad14_9_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad14,9") && !strcmp(build, "24A5418b")) { apply_offsets_iPad14_9_24A5418b(); return 0; }
@@ -108986,6 +112612,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPad15_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5370h")) { apply_offsets_iPad15_3_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5380h")) { apply_offsets_iPad15_3_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5380l")) { apply_offsets_iPad15_3_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5390f")) { apply_offsets_iPad15_3_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5408d")) { apply_offsets_iPad15_3_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad15,3") && !strcmp(build, "24A5418b")) { apply_offsets_iPad15_3_24A5418b(); return 0; }
@@ -109004,6 +112631,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPad15_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5370h")) { apply_offsets_iPad15_4_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5380h")) { apply_offsets_iPad15_4_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5380l")) { apply_offsets_iPad15_4_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5390f")) { apply_offsets_iPad15_4_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5408d")) { apply_offsets_iPad15_4_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad15,4") && !strcmp(build, "24A5418b")) { apply_offsets_iPad15_4_24A5418b(); return 0; }
@@ -109022,6 +112650,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPad15_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5370h")) { apply_offsets_iPad15_5_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5380h")) { apply_offsets_iPad15_5_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5380l")) { apply_offsets_iPad15_5_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5390f")) { apply_offsets_iPad15_5_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5408d")) { apply_offsets_iPad15_5_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad15,5") && !strcmp(build, "24A5418b")) { apply_offsets_iPad15_5_24A5418b(); return 0; }
@@ -109040,6 +112669,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5355q")) { apply_offsets_iPad15_6_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5370h")) { apply_offsets_iPad15_6_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5380h")) { apply_offsets_iPad15_6_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5380l")) { apply_offsets_iPad15_6_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5390f")) { apply_offsets_iPad15_6_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5408d")) { apply_offsets_iPad15_6_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad15,6") && !strcmp(build, "24A5418b")) { apply_offsets_iPad15_6_24A5418b(); return 0; }
@@ -109058,6 +112688,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5355q")) { apply_offsets_iPad15_7_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5370h")) { apply_offsets_iPad15_7_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5380h")) { apply_offsets_iPad15_7_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5380l")) { apply_offsets_iPad15_7_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5390f")) { apply_offsets_iPad15_7_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5408d")) { apply_offsets_iPad15_7_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad15,7") && !strcmp(build, "24A5418b")) { apply_offsets_iPad15_7_24A5418b(); return 0; }
@@ -109076,6 +112707,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5355q")) { apply_offsets_iPad15_8_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5370h")) { apply_offsets_iPad15_8_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5380h")) { apply_offsets_iPad15_8_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5380l")) { apply_offsets_iPad15_8_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5390f")) { apply_offsets_iPad15_8_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5408d")) { apply_offsets_iPad15_8_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad15,8") && !strcmp(build, "24A5418b")) { apply_offsets_iPad15_8_24A5418b(); return 0; }
@@ -109094,6 +112726,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_1_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_1_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_1_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_1_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_1_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,1") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_1_24A5418b(); return 0; }
@@ -109112,6 +112745,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_10_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_10_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_10_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_10_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_10_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_10_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,10") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_10_24A5418b(); return 0; }
@@ -109130,6 +112764,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_11_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_11_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_11_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_11_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_11_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_11_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,11") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_11_24A5418b(); return 0; }
@@ -109148,6 +112783,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_2_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_2_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_2_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_2_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_2_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,2") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_2_24A5418b(); return 0; }
@@ -109166,6 +112802,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_3_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_3_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_3_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_3_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_3_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,3") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_3_24A5418b(); return 0; }
@@ -109184,6 +112821,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_4_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_4_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_4_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_4_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_4_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,4") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_4_24A5418b(); return 0; }
@@ -109202,6 +112840,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_5_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_5_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_5_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_5_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_5_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_5_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,5") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_5_24A5418b(); return 0; }
@@ -109220,6 +112859,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_6_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_6_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_6_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_6_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_6_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_6_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,6") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_6_24A5418b(); return 0; }
@@ -109238,6 +112878,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_8_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_8_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_8_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_8_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_8_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_8_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,8") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_8_24A5418b(); return 0; }
@@ -109256,6 +112897,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5355q")) { apply_offsets_iPad16_9_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5370h")) { apply_offsets_iPad16_9_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5380h")) { apply_offsets_iPad16_9_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5380l")) { apply_offsets_iPad16_9_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5390f")) { apply_offsets_iPad16_9_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5408d")) { apply_offsets_iPad16_9_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad16,9") && !strcmp(build, "24A5418b")) { apply_offsets_iPad16_9_24A5418b(); return 0; }
@@ -109274,6 +112916,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5355q")) { apply_offsets_iPad17_1_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5370h")) { apply_offsets_iPad17_1_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5380h")) { apply_offsets_iPad17_1_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5380l")) { apply_offsets_iPad17_1_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5390f")) { apply_offsets_iPad17_1_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5408d")) { apply_offsets_iPad17_1_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad17,1") && !strcmp(build, "24A5418b")) { apply_offsets_iPad17_1_24A5418b(); return 0; }
@@ -109292,6 +112935,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5355q")) { apply_offsets_iPad17_2_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5370h")) { apply_offsets_iPad17_2_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5380h")) { apply_offsets_iPad17_2_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5380l")) { apply_offsets_iPad17_2_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5390f")) { apply_offsets_iPad17_2_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5408d")) { apply_offsets_iPad17_2_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad17,2") && !strcmp(build, "24A5418b")) { apply_offsets_iPad17_2_24A5418b(); return 0; }
@@ -109310,6 +112954,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5355q")) { apply_offsets_iPad17_3_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5370h")) { apply_offsets_iPad17_3_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5380h")) { apply_offsets_iPad17_3_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5380l")) { apply_offsets_iPad17_3_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5390f")) { apply_offsets_iPad17_3_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5408d")) { apply_offsets_iPad17_3_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad17,3") && !strcmp(build, "24A5418b")) { apply_offsets_iPad17_3_24A5418b(); return 0; }
@@ -109328,6 +112973,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5355q")) { apply_offsets_iPad17_4_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5370h")) { apply_offsets_iPad17_4_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5380h")) { apply_offsets_iPad17_4_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5380l")) { apply_offsets_iPad17_4_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5390f")) { apply_offsets_iPad17_4_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5408d")) { apply_offsets_iPad17_4_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad17,4") && !strcmp(build, "24A5418b")) { apply_offsets_iPad17_4_24A5418b(); return 0; }
@@ -109350,6 +112996,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5355q")) { apply_offsets_iPad8_10_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5370h")) { apply_offsets_iPad8_10_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5380h")) { apply_offsets_iPad8_10_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5380l")) { apply_offsets_iPad8_10_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5390f")) { apply_offsets_iPad8_10_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5408d")) { apply_offsets_iPad8_10_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad8,10") && !strcmp(build, "24A5418b")) { apply_offsets_iPad8_10_24A5418b(); return 0; }
@@ -109368,6 +113015,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5355q")) { apply_offsets_iPad8_11_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5370h")) { apply_offsets_iPad8_11_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5380h")) { apply_offsets_iPad8_11_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5380l")) { apply_offsets_iPad8_11_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5390f")) { apply_offsets_iPad8_11_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5408d")) { apply_offsets_iPad8_11_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad8,11") && !strcmp(build, "24A5418b")) { apply_offsets_iPad8_11_24A5418b(); return 0; }
@@ -109386,6 +113034,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5355q")) { apply_offsets_iPad8_12_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5370h")) { apply_offsets_iPad8_12_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5380h")) { apply_offsets_iPad8_12_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5380l")) { apply_offsets_iPad8_12_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5390f")) { apply_offsets_iPad8_12_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5408d")) { apply_offsets_iPad8_12_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad8,12") && !strcmp(build, "24A5418b")) { apply_offsets_iPad8_12_24A5418b(); return 0; }
@@ -109404,6 +113053,7 @@ int lara_apply_generated_offsets(const char *machine, const char *build) {
     if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5355q")) { apply_offsets_iPad8_9_24A5355q(); return 0; }
     if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5370h")) { apply_offsets_iPad8_9_24A5370h(); return 0; }
     if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5380h")) { apply_offsets_iPad8_9_24A5380h(); return 0; }
+    if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5380l")) { apply_offsets_iPad8_9_24A5380l(); return 0; }
     if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5390f")) { apply_offsets_iPad8_9_24A5390f(); return 0; }
     if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5408d")) { apply_offsets_iPad8_9_24A5408d(); return 0; }
     if (!strcmp(machine, "iPad8,9") && !strcmp(build, "24A5418b")) { apply_offsets_iPad8_9_24A5418b(); return 0; }
