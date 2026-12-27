@@ -246,6 +246,80 @@ def validate_ane_template(ident: str, at: dict, lman: dict, errs: list[str]) -> 
                     errs.append(f"{ident}: ane_template patch_offsets.{sect}.{k} invalid")
 
 
+def validate_pr29_runtime(ident: str, lman: dict, errs: list[str],
+                          template_seen: dict[str, tuple[int, str]]) -> None:
+    """Fail-closed check for every extra_db_offsets field read by PR #29."""
+    ex = lman.get("extra_db_offsets")
+    if not isinstance(ex, dict):
+        errs.append(f"{ident}: extra_db_offsets missing/not an object")
+        return
+    required = []
+    for _, dbname, _ in ep.TERMINUS_FIELDS:
+        required.append(dbname)
+    required.extend(ep.TERMINUS_ADDRESS_KEYS)
+    required.extend(ep.PR29_RUNTIME_EXTRA_FIELDS)
+    required.extend([
+        "read_post_object_link_offset", "read_sink_low_plane",
+        "read_sink_high_plane", "write_low_plane", "write_high_plane",
+        "hwx_cpusubtype", "capabilities", "zero_map_count",
+        "host_stats_umull_site", "proc_task_alloc", "thread_ro_tro_exc_actions",
+    ])
+    string_fields = {
+        "read_template", "read_template_sha256",
+        "write_template", "write_template_sha256",
+        "exact_write_template", "exact_write_template_sha256",
+        "zero_template", "zero_template_sha256",
+    }
+    for key in sorted(set(required)):
+        if key not in ex:
+            errs.append(f"{ident}: extra_db_offsets missing PR29 field {key}")
+            continue
+        v = ex[key]
+        if key in string_fields:
+            if not isinstance(v, str) or not v:
+                errs.append(f"{ident}: extra_db_offsets.{key} must be a non-empty string")
+            elif key.endswith("_sha256") and not re.fullmatch(r"[0-9a-f]{64}", v):
+                errs.append(f"{ident}: extra_db_offsets.{key} is not a 64-char lowercase sha256")
+            continue
+        if not isinstance(v, int) or isinstance(v, bool):
+            errs.append(f"{ident}: extra_db_offsets.{key} must be an integer")
+            continue
+        if key == "read_post_object_link_offset":
+            if v < 0 or (v != 0 and (v & 7)):
+                errs.append(f"{ident}: extra_db_offsets.read_post_object_link_offset invalid: {v}")
+        elif v == 0:
+            errs.append(f"{ident}: extra_db_offsets.{key} must be non-zero")
+    if not isinstance(ex.get("read_sink_low_plane"), int) or not isinstance(ex.get("read_sink_high_plane"), int) or ex["read_sink_high_plane"] != ex["read_sink_low_plane"] + 1:
+        errs.append(f"{ident}: read sink plane pair invalid")
+    if not isinstance(ex.get("write_low_plane"), int) or not isinstance(ex.get("write_high_plane"), int) or ex["write_high_plane"] != ex["write_low_plane"] + 1:
+        errs.append(f"{ident}: write sink plane pair invalid")
+    if ex.get("hwx_cpusubtype") != lman.get("ane_hwx_cpu_subtype"):
+        errs.append(f"{ident}: extra_db_offsets.hwx_cpusubtype != ane_hwx_cpu_subtype")
+    cap = ex.get("capabilities")
+    if isinstance(cap, int) and not isinstance(cap, bool):
+        names = ex.get("capabilities_names")
+        if isinstance(names, str):
+            mask = 0
+            for n in names.split("|"):
+                if n in ep.CAPABILITY_NAMES:
+                    mask |= 1 << ep.CAPABILITY_NAMES.index(n)
+            if cap != mask:
+                errs.append(f"{ident}: capabilities mask {hex(cap)} != names mask {hex(mask)}")
+    if "host_stats_variant" in ex and ex["host_stats_variant"] not in ("umull", "maddpt", "umaddl"):
+        errs.append(f"{ident}: extra_db_offsets.host_stats_variant invalid: {ex['host_stats_variant']!r}")
+    for slot in ("read", "write", "exact_write", "zero"):
+        name = ex.get(f"{slot}_template")
+        size = ex.get(f"{slot}_template_size")
+        sha = ex.get(f"{slot}_template_sha256")
+        if not isinstance(name, str) or not name or not isinstance(size, int) or size <= 0 or not isinstance(sha, str):
+            continue
+        prev = template_seen.get(name)
+        if prev is None:
+            template_seen[name] = (size, sha)
+        elif prev != (size, sha):
+            errs.append(f"{ident}: template {name} identity conflicts with earlier profile: {prev} != {(size, sha)}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--profiles", default="profiles")
@@ -273,6 +347,7 @@ def main(argv=None):
     if len(manifest.get("builds", [])) != len(builds):
         errs.append(f"profile manifest builds={len(manifest.get('builds', []))} db builds={len(builds)}")
     manifest_by_key = {(e.get("device"), e.get("build")): e for e in manifest.get("builds", [])}
+    template_seen: dict[str, tuple[int, str]] = {}
 
     for b in builds:
         dev, bld = b["build"]["device"], b["build"]["build"]
@@ -349,6 +424,7 @@ def main(argv=None):
                 errs.append(f"{ident}: extra_db_offsets.hwx_cpusubtype {ex['hwx_cpusubtype']} != ane_hwx_cpu_subtype {hwx}")
             if ex.get("ane_hwx_cpu_subtype") != hwx:
                 errs.append(f"{ident}: extra_db_offsets.ane_hwx_cpu_subtype mismatch")
+        validate_pr29_runtime(ident, lman, errs, template_seen)
         cpath = pdir / "lara" / f"offsets_{ident.replace(',', '_')}.m"
         if not cpath.is_file() or exp_block not in cpath.read_text():
             errs.append(f"{ident}: lara C block mismatch")

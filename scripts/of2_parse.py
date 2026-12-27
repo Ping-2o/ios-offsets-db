@@ -153,7 +153,7 @@ def parse_of2_output(stdout: str, stderr: str) -> dict:
                 "category": "ane", "name": key, "value": int(val, 16), "value_type": "hex",
                 "provenance": "offsetfinder2:ane_kext note", "confidence": "static",
             }
-    m = re.search(r"host_stats: (umull|maddpt) signature (0x[0-9a-f]+)", note_text)
+    m = re.search(r"host_stats: (umull|maddpt|umaddl) signature (0x[0-9a-f]+)", note_text)
     if m:
         offsets["host_stats_umull_site"] = {
             "category": "kernel", "name": "host_stats_umull_site", "value": int(m.group(2), 16),

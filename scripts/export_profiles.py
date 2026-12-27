@@ -86,6 +86,26 @@ TERMINUS_ADDRESS_KEYS = [
     "bulk_read_ack_control_base", "bulk_read_ack_data_base",
 ]
 
+# Fields consumed by PR #29's runtime target-profile / offsets_profile mapping
+# in addition to the Terminus struct fields above. Presence is fail-closed at
+# export and validation time (read_post_object_link_offset may legitimately be
+# zero on builds whose read path uses the legacy pair).
+PR29_RUNTIME_EXTRA_FIELDS = [
+    "bulk_read_flavor", "bulk_read_count",
+    "bulk_read_ack_flavor", "bulk_read_ack_count",
+    "read_sink_high_plane", "write_high_plane",
+    "host_stats_umull_site", "proc_task_alloc", "thread_ro_tro_exc_actions",
+    "allproc", "kernproc", "rootvnode",
+    "ane_helper", "ane_consumer", "ane_immediate_caller", "ane_frame_size",
+    "vm_map_pmap", "task_proc_ro", "task_size",
+    "thread_machine_CpuDatap", "thread_id", "thread_jop_flags",
+    "thread_cthread_self", "thread_mach_exc_info_subcode",
+    "read_template", "read_template_size", "read_template_sha256",
+    "write_template", "write_template_size", "write_template_sha256",
+    "exact_write_template", "exact_write_template_size", "exact_write_template_sha256",
+    "zero_template", "zero_template_size", "zero_template_sha256",
+]
+
 # lara offsets.m 27.0 block variable -> DB offset name
 LARA_VAR_TO_DB = {
     "off_thread_t_tro": "thread_t_tro",
@@ -265,8 +285,11 @@ def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
     for k in TERMINUS_ADDRESS_KEYS:
         if k not in offs:
             missing.append(k)
+    for k in PR29_RUNTIME_EXTRA_FIELDS:
+        if k not in offs or offs.get(k) in (None, ""):
+            missing.append(k)
     if missing:
-        raise ValueError(f"{b['build']['device']} {b['build']['build']}: missing Terminus fields {sorted(set(missing))}")
+        raise ValueError(f"{b['build']['device']} {b['build']['build']}: missing Terminus/PR29 fields {sorted(set(missing))}")
     dev = b["build"]["device"]
     bld = b["build"]["build"]
     ident = sanitize_id(dev, bld)

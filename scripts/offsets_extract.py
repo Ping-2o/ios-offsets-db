@@ -353,7 +353,9 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
             if any(x.mnemonic.startswith("ldclr") and f"[{rd}]" in x.op_str for x in insns[idx + 1:idx + 5]):
                 add("proc_p_flag", imm, ins.address, "pinsertchild_flag_ldclr")
                 break
-        # proc_task_alloc: adds xD, x21, #imm (>0x800)
+        # proc_task_alloc: adds xD, x21, #imm (>0x800); beta-1 loads a runtime
+        # global instead, so fall back to proc_size + task_size + 0x10 from the
+        # type encodings (matches all release builds: 0x770+0x678+0x10=0xdf8).
         for idx, ins in enumerate(insns):
             m = re.fullmatch(r"adds? (x\d+), x21, #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
             if m:
@@ -361,6 +363,12 @@ def probe_pinsertchild(k: Kernel, syms: dict[str, int]) -> tuple[dict[str, Any],
                 if imm >= 0x800:
                     add("proc_task_alloc", imm, ins.address, "pinsertchild_proc_task_alloc")
                     break
+        if "proc_task_alloc" not in out:
+            pe = _parse_encoding(k.blob, b"^{proc=")
+            te = _parse_encoding(k.blob, b"^{task=")
+            if pe and te:
+                add("proc_task_alloc", pe[1] + te[1] + 0x10, start,
+                    "type_encoding:proc.task_alloc_size")
         # p_list layout: str x21,[x8]; str x8,[x21,#8] around allproc insertion
         for idx in range(len(insns) - 1):
             a, b = insns[idx:idx + 2]
@@ -2048,6 +2056,32 @@ def scan_thread_mutex(k: Kernel) -> tuple[dict[str, Any], list[str]]:
                     break
         if "thread_ro_tro_exc_actions" in out:
             break
+    if "thread_ro_tro_exc_actions" not in out:
+        # Newer builds (27.3+) inline the thread_ro base into the thread pointer
+        # and index the exception-actions array directly:
+        #   add  xD, xThread, #0x450   ; thread_ro + 0x30 (embedded at +0x420)
+        #   add  xE, xD, wType, uxtw #3
+        #   ldr  xAction, [xE]
+        # Keep the logical thread_ro-relative offset (0x30) used by the
+        # profile consumers; record the array-add instruction as evidence.
+        for hit_addr, _, _ in hits:
+            insns = k.disasm(max(k.code_base, hit_addr - 0x40), 0x400)
+            for idx, ins in enumerate(insns):
+                m = re.fullmatch(r"add (x\d+), (x\d+), #(0x[0-9a-f]+|\d+)", f"{ins.mnemonic} {ins.op_str}")
+                if not m:
+                    continue
+                if int(m.group(3), 0) < 0x400:
+                    continue
+                tail = insns[idx + 1:idx + 4]
+                if any(re.fullmatch(r"add x\d+, x\d+, w\d+, uxtw #3", f"{x.mnemonic} {x.op_str}") for x in tail):
+                    out["thread_ro_tro_exc_actions"] = {
+                        "value": 0x30,
+                        "evidence": hex(ins.address),
+                        "probe": "thread_set_exception_ports_tro_exc_actions_array_layout",
+                    }
+                    break
+            if "thread_ro_tro_exc_actions" in out:
+                break
     if "thread_ro_tro_exc_actions" not in out:
         notes.append("thread_ro_tro_exc_actions probe not found")
     return out, notes
