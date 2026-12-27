@@ -23,12 +23,26 @@ HWX_CPU_SUBTYPE_BY_DEVICE = {
     # iPad 9th generation (A13, AppleH11ANEInterface): subtype 3
     "iPad12,1": 3,
     "iPad12,2": 3,
-    # A14: subtype 4
+    # A14 / M1: subtype 4
     "iPhone13,1": 4,
     "iPhone13,2": 4,
     "iPhone13,3": 4,
     "iPhone13,4": 4,
-    # A15: subtype 5
+    "iPad13,1": 4,
+    "iPad13,2": 4,
+    "iPad13,4": 4,
+    "iPad13,5": 4,
+    "iPad13,6": 4,
+    "iPad13,7": 4,
+    "iPad13,8": 4,
+    "iPad13,9": 4,
+    "iPad13,10": 4,
+    "iPad13,11": 4,
+    "iPad13,16": 4,
+    "iPad13,17": 4,
+    "iPad13,18": 4,
+    "iPad13,19": 4,
+    # A15 / M2: subtype 5
     "iPhone14,2": 5,
     "iPhone14,3": 5,
     "iPhone14,4": 5,
@@ -36,20 +50,50 @@ HWX_CPU_SUBTYPE_BY_DEVICE = {
     "iPhone14,6": 5,
     "iPhone14,7": 5,
     "iPhone14,8": 5,
-    # A16: subtype 6
+    "iPad14,1": 5,
+    "iPad14,2": 5,
+    "iPad14,3": 5,
+    "iPad14,4": 5,
+    "iPad14,5": 5,
+    "iPad14,6": 5,
+    "iPad14,8": 5,
+    "iPad14,9": 5,
+    "iPad14,10": 5,
+    "iPad14,11": 5,
+    # A16 / M3: subtype 6
     "iPhone15,2": 6,
     "iPhone15,3": 6,
     "iPhone15,4": 6,
     "iPhone15,5": 6,
-    # A18 (AppleH16ANEInterface): subtype 7 (Terminus iPad16,1 = 7)
+    "iPad15,3": 6,
+    "iPad15,4": 6,
+    "iPad15,5": 6,
+    "iPad15,6": 6,
+    "iPad15,7": 6,
+    "iPad15,8": 6,
+    # A17 Pro / M4 (AppleH16ANEInterface): subtype 7 (Terminus iPad16,1 = 7)
     "iPhone16,1": 7,
     "iPhone16,2": 7,
-    # A18 Pro / h17: subtype 9 (slopius/19_mac_entry.md; 24A435 = 9)
+    "iPad16,1": 7,
+    "iPad16,2": 7,
+    "iPad16,3": 7,
+    "iPad16,4": 7,
+    "iPad16,5": 7,
+    "iPad16,6": 7,
+    "iPad16,8": 7,
+    "iPad16,9": 7,
+    "iPad16,10": 7,
+    "iPad16,11": 7,
+    # A18 Pro / h17 / M5: subtype 9 (slopius/19_mac_entry.md; 24A435 = 9)
     "iPhone17,1": 9,
     "iPhone17,2": 9,
     "iPhone17,3": 9,
     "iPhone17,4": 9,
     "iPhone17,5": 9,
+    "iPad17,1": 9,
+    "iPad17,2": 9,
+    "iPad17,3": 9,
+    "iPad17,4": 9,
     # A19 / h18: subtype 10
     "iPhone18,1": 10,
     "iPhone18,2": 10,
@@ -61,6 +105,8 @@ HWX_CPU_SUBTYPE_BY_DEVICE = {
     "iPhone19,3": 11,
     "iPhone19,4": 11,
     "iPhone19,7": 11,
+    "iPad19,1": 11,
+    "iPad19,2": 11,
 }
 
 

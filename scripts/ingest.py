@@ -294,6 +294,9 @@ def main(argv=None):
         export_kexts_csv(conn, Path(args.kexts_csv))
         export_index(conn, Path(args.index))
         export_readme(conn, Path(args.readme))
+        # Reclaim delete/update free pages from upserted records so the
+        # committed SQLite file stays below GitHub's 100 MiB file limit.
+        conn.execute("VACUUM")
     finally:
         conn.close()
     print(json.dumps({"records": len(recs), "db": str(db_path), "csv": args.csv, "index": args.index}))

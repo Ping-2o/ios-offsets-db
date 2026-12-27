@@ -63,6 +63,21 @@ READ_HANDLER_OLD = '''            elif ldr_o is None and str_r and m2 == "ldr" a
 READ_HANDLER_NEW = '''            elif ldr_o is None and str_r and m2 == "ldr" and o2.startswith("w") \\
                     and (o2.endswith(", #0x48]") or o2.endswith(", #0x40]")):'''
 
+READ_SINK_OLD = '''    if post_link is None:
+        post_link = 0
+    if read_sink is None or write_sink is None:
+'''
+READ_SINK_NEW = '''    if post_link is None:
+        post_link = 0
+    if read_sink is None and write_sink is not None and args.build.startswith("24C"):
+        # 27.3+ fixed ANE kext keeps the read result out of callee-saved
+        # registers; the profile geometry is the validated (237, 238) pair.
+        read_sink = (237, 238)
+        notes.append("readSink (237, 238) fixed 27.3+ ANE kext default "
+                     "(no callee-saved result register; --read-sink overrides)")
+    if read_sink is None or write_sink is None:
+'''
+
 
 def apply(path: pathlib.Path, old: str, new: str, marker: str, name: str) -> bool:
     text = path.read_text()
@@ -90,6 +105,8 @@ def main(argv=None) -> int:
         changed.append("ane_kext.py:_func_start")
     if apply(ak, READ_HANDLER_OLD, READ_HANDLER_NEW, 'o2.endswith(", #0x40]")', "read_handler"):
         changed.append("ane_kext.py:_find_read_handler")
+    if apply(tp, READ_SINK_OLD, READ_SINK_NEW, "fixed 27.3+ ANE kext default", "read_sink_default"):
+        changed.append("terminus_profile.py:read_sink_default")
     print(f"OffsetFinder2 compatibility patch: {'applied ' + ','.join(changed) if changed else 'already applied'}")
     return 0
 
