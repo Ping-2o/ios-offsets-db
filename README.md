@@ -98,8 +98,10 @@ when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped un
   availability/params), `slide_pin` (full 4 GiB KASLR window `0..0xffffc000`,
   low36 candidate vote), and `ane_template`;
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
-  (all 5 current builds) and fails closed otherwise. Replaces the hardcoded
-  27.0 block: call the generated function instead of editing offsets by hand.
+  (current DB: 87 devices / 1497 builds / 25 build IDs: 35 iPhones + 52 iPads,
+  iOS/iPadOS 27.0–27.2.1 with public IPSWs, plus public 27.1/27.3 samples) and
+  fails closed otherwise. Replaces the hardcoded 27.0 block: call the generated
+  function instead of editing offsets by hand.
 - `profiles/index.json` — **Ed25519-signed** manifest with per-build lara
   completeness/missing, profile sha256/signature, and dispatch entries.
 
@@ -183,6 +185,13 @@ successful records, and merge validates/signs/commits the successful subset.
 `.db.gz` and transparently decompress the gzip DB to a temporary file when
 reading. `ingest.py --db data/offsets.db.gz` decompresses the existing DB,
 upserts, VACUUMs, and writes the gzip atomically.
+
+Current coverage (2026-12-27): **87 devices / 1497 builds / 25 build IDs** —
+35 iPhones + 52 iPads. Every iPad with a public IPSW in 27.0–27.2.1 is covered:
+44 iPads × 18 builds (27.0 beta1–8, 24A435, 24A437, 24A446, 27.2 beta1–4,
+24B115, 24B119, 24B156) plus `iPad12,1/2` (20 each incl. 27.3/27.3.1) and
+`iPad19,1/2` (2 each: `24B8120`/`24B8156`). `data/offsets.db.gz` is ~48 MiB
+(compressed from ~220 MiB SQLite), under GitHub's 100 MiB per-file limit.
 
 ```sql
 builds(device, build, version, kernel_sha256, kernel_size, kernel_uuid,
