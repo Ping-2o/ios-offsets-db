@@ -112,6 +112,7 @@ def is_kernel_va(v: object) -> bool:
 def validate_record(rec: dict, min_struct_offsets: int = 20) -> list[str]:
     errs = []
     offs = {(o["category"], o["name"]): o["value"] for o in rec["offsets"]}
+    have_names = {o["name"] for o in rec["offsets"]}
     required = [
         ("kernel", "static_kernel_base"), ("kernel", "image_size"),
         ("kernel", "text_exec_base"), ("kernel", "host_vm_info64_control_base"),
@@ -123,6 +124,32 @@ def validate_record(rec: dict, min_struct_offsets: int = 20) -> list[str]:
     for key in required:
         if key not in offs:
             errs.append(f"missing required offset {key[0]}.{key[1]}")
+    # PR #29 runtime profile + lara fields; fail the target at extract time
+    # (partial-failure-safe) rather than poisoning a later global profile export.
+    required_pr29_names = [
+        "static_kernel_base", "image_size", "text_exec_base", "text_exec_probe_size",
+        "trace_ring_base", "trace_ring_counter", "scratch_base", "scratch_size",
+        "host_vm_info64_control_base", "host_vm_info64_data_base", "host_vm_info64_size",
+        "bulk_read_control_base", "bulk_read_data_base", "bulk_read_flavor", "bulk_read_count",
+        "bulk_read_ack_control_base", "bulk_read_ack_data_base",
+        "bulk_read_ack_flavor", "bulk_read_ack_count",
+        "read_post_object_link_offset", "read_sink_low_plane", "read_sink_high_plane",
+        "write_low_plane", "write_high_plane", "hwx_cpusubtype", "capabilities",
+        "exact_bind_vector_offset", "zero_map_count",
+        "read_template", "read_template_size", "read_template_sha256",
+        "write_template", "write_template_size", "write_template_sha256",
+        "exact_write_template", "exact_write_template_size", "exact_write_template_sha256",
+        "zero_template", "zero_template_size", "zero_template_sha256",
+        "host_stats_umull_site", "proc_task_alloc", "thread_ro_tro_exc_actions",
+        "allproc", "kernproc", "rootvnode",
+        "ane_helper", "ane_consumer", "ane_immediate_caller", "ane_frame_size",
+        "vm_map_pmap", "task_proc_ro", "task_size",
+        "thread_machine_CpuDatap", "thread_id", "thread_jop_flags",
+        "thread_cthread_self", "thread_mach_exc_info_subcode",
+    ]
+    for name in required_pr29_names:
+        if name not in have_names:
+            errs.append(f"missing PR29/lara field {name}")
     # sanity checks
     for key in (("kernel", "static_kernel_base"), ("kernel", "text_exec_base"),
                 ("kernel", "host_vm_info64_control_base"), ("kernel", "host_vm_info64_data_base"),
