@@ -163,7 +163,13 @@ def main(argv=None):
 
     symbols, sym_path, sym_stats = symbolicate(kc, Path(args.sig_dir), args.ipsw_bin)
     kext_meta = get_kext_meta(kc, args.ipsw_bin)
-    of2 = of2_parse.run_of2(Path(args.of2_dir), kc, args.device, args.build, extra_args=args.of2_args)
+    expected_hwx = device_hwx.ane_hwx_cpu_subtype(args.device)
+    of2_args = args.of2_args
+    if expected_hwx is not None and "--soc" not in of2_args.split():
+        # OF2's MACHINE_CHIPS table omits some older iPads (e.g. iPad8,9-12);
+        # feed the validated device-table subtype explicitly.
+        of2_args = (of2_args + f" --soc {expected_hwx}").strip()
+    of2 = of2_parse.run_of2(Path(args.of2_dir), kc, args.device, args.build, extra_args=of2_args)
     ext = oe.extract(blob, symbols, kext_meta)
 
     # Extract all kexts from the fileset with ipsw (fast, ~0.5s) so kext hashes
@@ -212,7 +218,6 @@ def main(argv=None):
             raise RuntimeError(f"conflicting offset {key}: OF2={offsets_by_key[key]['value']} own={val}")
         offsets_by_key[key] = rec
 
-    expected_hwx = device_hwx.ane_hwx_cpu_subtype(args.device)
     if expected_hwx is not None:
         hwx_key = ("ane", "hwx_cpusubtype")
         cur_hwx = offsets_by_key.get(hwx_key)

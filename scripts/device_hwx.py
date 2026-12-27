@@ -15,6 +15,11 @@ Evidence:
 from __future__ import annotations
 
 HWX_CPU_SUBTYPE_BY_DEVICE = {
+    # A12X / A12Z (iPad Pro 3rd/4th gen): subtype 1 (H11)
+    "iPad8,9": 1,
+    "iPad8,10": 1,
+    "iPad8,11": 1,
+    "iPad8,12": 1,
     # A13 (AppleH11ANEInterface; H12 sidecars): subtype 3
     "iPhone12,1": 3,
     "iPhone12,3": 3,
