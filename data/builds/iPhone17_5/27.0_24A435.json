@@ -3,13 +3,13 @@
   "device": "iPhone17,5",
   "build": "24A435",
   "version": "27.0",
-  "generated_at": "2026-12-26T17:11:41Z",
+  "generated_at": "2026-12-27T09:05:13Z",
   "source": {
     "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/74353550-28e5-4da8-bd91-eefd0dc9067b/iPhone17,5_27.0_24A435_Restore.ipsw",
     "kernelcache_name": "kernelcache.release.iPhone17,5",
     "mode": "remote",
     "kernelcache_sha256": "81809bdf30bd19ef61fee53345621cb171a34c7dafcc7ab122cd5ff67e1ac672",
-    "cache_hit": true,
+    "cache_hit": false,
     "dyld": []
   },
   "kernel": {
@@ -200,7 +200,7 @@
       "host_stats: umull signature 0xfffffff00abdb9fc (ANE kext: com.apple.driver.AppleH16ANEInterface)",
       "host_statistics cache table confirms the bulk/ack slots (+0x0/+0x28/+0xf0)",
       "ANE kext: helper 0xfffffff008c69800, immediate caller 0xfffffff008c6837c (frame 0x2b0), consumer 0xfffffff008c52490",
-      "hwxCPUSubtype 9 inferred from iPhone17,5 (A18) (--soc overrides)",
+      "readSink (237, 238) from ANE kext (result x26 -> consumer slot 0x200)",
       "writeSink (93, 94) from ANE kext (x24 -> caller slot 0x270)",
       "readPostObjectLinkOffset 0x2710 from ANE kext (context link offset 0x2710)",
       "capabilities 0xfef derived from the template plan (NoTargetZero, direct exact write); statically inferred, hardware untested for subtype 9 (--capabilities overrides)",
@@ -215,7 +215,7 @@
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h17 / h17g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
       "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)"
     ],
-    "extra_args": "--read-sink 237,238"
+    "extra_args": ""
   },
   "offsets": [
     {
@@ -1271,27 +1271,27 @@
       "name": "task_itk_space",
       "value": 784,
       "value_type": "hex",
-      "provenance": "task_init_itk_space_autda",
+      "provenance": "type_encoding:task.itk_space",
       "confidence": "static",
-      "evidence": "0xfffffff00ac279c4"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
       "name": "task_map",
       "value": 40,
       "value_type": "hex",
-      "provenance": "task_create_internal_map_store",
+      "provenance": "type_encoding:task.map",
       "confidence": "static",
-      "evidence": "0xfffffff00ac27d2c"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
       "name": "task_proc_ro",
       "value": 968,
       "value_type": "hex",
-      "provenance": "task_create_internal_proc_ro_after_ref_task",
+      "provenance": "type_encoding:task.proc_ro",
       "confidence": "static",
-      "evidence": "0xfffffff00ac282a4"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
@@ -1307,18 +1307,18 @@
       "name": "task_size",
       "value": 1720,
       "value_type": "hex",
-      "provenance": "task_create_internal_size_add",
+      "provenance": "type_encoding:task.size",
       "confidence": "static",
-      "evidence": "0xfffffff00ac27b48"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "task",
       "name": "task_threads_next",
       "value": 80,
       "value_type": "hex",
-      "provenance": "task_create_internal_threads_list_init",
+      "provenance": "type_encoding:task.threads_next",
       "confidence": "static",
-      "evidence": "0xfffffff00ac27e6c"
+      "evidence": "__cstring ^{task=...}"
     },
     {
       "category": "thread",
@@ -1577,9 +1577,9 @@
       "name": "vm_map_entry_bitfields",
       "value": 32,
       "value_type": "hex",
-      "provenance": "vm_map_enter_impl_entry_qword_bitfields",
+      "provenance": "type_encoding:vm_map_entry.bitfields",
       "confidence": "static",
-      "evidence": "0xfffffff00acadc78"
+      "evidence": "__cstring {vm_map_entry=}"
     },
     {
       "category": "vm",
