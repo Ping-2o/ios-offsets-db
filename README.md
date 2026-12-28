@@ -106,7 +106,12 @@ when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped un
   export and `validate_profiles.py` enforce Terminus `kernel_layout.c`-style
   structural invariants (0x3000 scratch, 0x1a0 host cache, trace ring delta,
   bulk control relationships, ANE geometry classes, subtype/interface/template
-  plan, kernel-image ranges, socket/PTOV completeness, and template identity);
+  plan, kernel-image ranges, socket/PTOV completeness, and template identity).
+  Additive audit-183 data lives in `profile.terminus_port` (schema 1): geometry-
+  aware Terminus `ab98ffe` template plan/bindings, 4-bit VA tag metadata,
+  corrected/extended RemoteCall kernel-layout fields, per-profile rop/jop PIDs,
+  proc PID-hash link, A12X socket/PTOV values, and 27.3 slide-leak fallback;
+  existing profile fields/schemas remain byte-equivalent for old clients;
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
   (current DB: 87 devices / 1557 builds / 29 build IDs: 35 iPhones + 52 iPads,
   iOS/iPadOS 27.0–27.2.1 public IPSWs + 10 same-kernel alias profiles for

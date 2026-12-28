@@ -405,10 +405,13 @@ def main(argv=None):
         for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256",
                   "va_layout", "slide_leak", "slide_pin", "ane_template",
                   "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source",
-                  "templates", "carrier", "read_relay", "bulk_read", "remote_call"):
+                  "templates", "carrier", "read_relay", "bulk_read", "remote_call",
+                  "terminus_port"):
             if lman.get(k) != exp_lman.get(k):
                 errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
         for inv in ep.structural_invariant_errors(dev, bld, lman, b.get("kexts") or []):
+            errs.append(inv)
+        for inv in ep.terminus_port_errors(dev, bld, lman, b.get("kexts") or []):
             errs.append(inv)
         tpl = lman.get("templates")
         if not isinstance(tpl, dict) or tpl.get("families") != ep.TEMPLATE_CATALOG:
