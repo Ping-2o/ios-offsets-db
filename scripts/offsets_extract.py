@@ -1867,6 +1867,11 @@ def apply_layout_offsets(offsets: dict[str, Any], notes: list[str]) -> None:
         up = offsets["thread_machine_upcb"]["value"]
         put("thread_machine_contextdata", up - 8, "layout:thread_machine.contextData=upcb-8", "thread_machine_upcb")
         put("thread_jop_flags", up - 0x10, "layout:thread.jop_flags@0x100 (report 90 device evidence)", "thread_machine_upcb")
+    if "thread_machine_CpuDatap" in offsets:
+        # Older A12/A13 kernels do not match the mach_exception_ast signature
+        # probe, but struct cpu_data.pending_ast is layout-invariant at 0x4c
+        # (all probed builds report 0x4c; lara RC_IOS16_OFF_CPU_PENDING_AST).
+        put("cpu_pending_ast", 0x4C, "layout:cpu_data.pending_ast@0x4c", "thread_machine_CpuDatap")
     if "ucred_cr_label" in offsets:
         put("label_l_perpolicy_amfi", 0x8, "layout:label.l_perpolicy[0]=amfi", "ucred_cr_label")
         put("label_l_perpolicy_sandbox", 0x10, "layout:label.l_perpolicy[1]=sandbox", "ucred_cr_label")

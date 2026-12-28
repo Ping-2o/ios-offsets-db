@@ -35,6 +35,81 @@ CAPABILITY_NAMES = [
     "PersistentLifecycle",
 ]
 
+# Sealed HWX template catalog: every family used by the generated profiles
+# (17 from OffsetFinder2 pinned fc5e8ed resources) plus Terminus's
+# read_h13_template (e7814d9 resources). Every profile signs the full catalog
+# so consumers can verify template bytes/size before loading any carrier.
+TEMPLATE_CATALOG = {
+    "read_template": {"size": 65536, "sha256": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24"},
+    "read_h12_template": {"size": 65536, "sha256": "d877368e572f5f2fb95f4a4597ad199b2cae84e4f7d574418e3272fc045bd20b"},
+    "read_h13_template": {"size": 65536, "sha256": "729e2cea6e95b2676c1d5c30de811eebe6846a95b49421a5ca2e503ca7009802"},
+    "read_s4_template": {"size": 65536, "sha256": "33c2fa3e3ec07e7edb7c69f44db9980f0ce341d915b0d82d60f5d037522973a0"},
+    "read_s5_template": {"size": 65536, "sha256": "ef3ebb89ef0c1b8b6cbd6abbe72ec41566f9999e97697b9d76639006173b27c5"},
+    "read_s6_template": {"size": 65536, "sha256": "51f58675461f9581c129241d1a24dd031802d291e31c96b8470df7eb5407ba9a"},
+    "read_s9_template": {"size": 65536, "sha256": "87ded250e2962d0ca0831c8c9eb0a189481e6522b9f509feba7fcc4625a0ad91"},
+    "read_s10_template": {"size": 65536, "sha256": "de8938698eaa106637d8082fb6c2e120b5ebad855eec26caf56160d721c0eb7c"},
+    "write_max_template": {"size": 81920, "sha256": "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280"},
+    "write_exact6_template": {"size": 81920, "sha256": "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636"},
+    "zero_template": {"size": 65536, "sha256": "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63"},
+    "zero_h12_template": {"size": 65536, "sha256": "f2bd0dbb4838a10763c8ba381cbedc551528b7c7dc40f285e0e1fd6e2fad16dc"},
+    "zero_h18_template": {"size": 81920, "sha256": "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d"},
+    "zero_s4_template": {"size": 65536, "sha256": "6c23e162d4ac06c92fb962f164aa2db35feaef1a6814e0fc3d024ea2a00fdb0a"},
+    "zero_s5_template": {"size": 65536, "sha256": "6b0c943a9b5549ab0fc09b2e74ced549f70cb5cbee89050a6475ea4dada0c8fc"},
+    "zero_s6_template": {"size": 65536, "sha256": "033b23a9b4f4d9cca3fd2621b0ffca87e0aa706f16e91f66a9d2d991206ff931"},
+    "zero_s9_template": {"size": 65536, "sha256": "9c04e4cff00cd8635cbf1cb25544193eb613a52d53461d7d3206fe166ff65cfe"},
+    "zero_s10_template": {"size": 65536, "sha256": "28d98dcf58375515988aa6e2bc721af5a4713a29507e1abfa4ad4bdb532ad2fd"},
+}
+TEMPLATE_CATALOG_SHA256 = signing.sha256_hex(signing.canonical_bytes(TEMPLATE_CATALOG))
+
+# Per-subtype selected template plan (matches OffsetFinder2 template_plan):
+# (read_template, zero_template, zero_map_count).
+TEMPLATE_PLAN = {
+    1: ("read_template", "zero_template", 1),
+    3: ("read_h12_template", "zero_h12_template", 1),
+    4: ("read_s4_template", "zero_s4_template", 1),
+    5: ("read_s5_template", "zero_s5_template", 1),
+    6: ("read_s6_template", "zero_s6_template", 1),
+    7: ("read_template", "zero_template", 1),
+    9: ("read_s9_template", "zero_s9_template", 1),
+    10: ("read_s10_template", "zero_s10_template", 1),
+    11: ("read_template", "zero_h18_template", 2),
+}
+
+# RemoteCall fields: profile key -> (source table, source key).
+REMOTE_CALL_FIELDS = [
+    ("thread_machine_flags", "extra", "thread_jop_flags"),
+    ("thread_options", "lara", "off_thread_options"),
+    ("thread_t_tro", "lara", "off_thread_t_tro"),
+    ("thread_ro_tro_proc", "lara", "off_thread_ro_tro_proc"),
+    ("thread_ro_tro_task", "lara", "off_thread_ro_tro_task"),
+    ("thread_ro_tro_exc_actions", "extra", "thread_ro_tro_exc_actions"),
+    ("thread_mach_exc_info_code", "lara", "off_thread_mach_exc_info_code"),
+    ("thread_mach_exc_info_subcode", "extra", "thread_mach_exc_info_subcode"),
+    ("thread_mach_exc_info_exception_type", "lara", "off_thread_mach_exc_info_exception_type"),
+    ("thread_mach_exc_info_os_reason", "lara", "off_thread_mach_exc_info_os_reason"),
+    ("thread_ast", "lara", "off_thread_ast"),
+    ("thread_ctid", "lara", "off_thread_ctid"),
+    ("thread_machine_CpuDatap", "extra", "thread_machine_CpuDatap"),
+    ("thread_machine_contextdata", "lara", "off_thread_machine_contextdata"),
+    ("thread_machine_kstackptr", "lara", "off_thread_machine_kstackptr"),
+    ("thread_machine_upcb", "lara", "off_thread_machine_upcb"),
+    ("thread_machine_jop_pid", "lara", "off_thread_machine_jop_pid"),
+    ("thread_machine_rop_pid", "lara", "off_thread_machine_rop_pid"),
+    ("thread_task_threads_next", "lara", "off_thread_task_threads_next"),
+    ("thread_task_threads_prev", "extra", "thread_task_threads_prev"),
+    ("thread_id", "extra", "thread_id"),
+    ("thread_cthread_self", "extra", "thread_cthread_self"),
+    ("thread_mutex_lck_mtx_s", "extra", "thread_mutex_lck_mtx_s"),
+    ("task_exc_guard", "lara", "off_task_task_exc_guard"),
+    ("task_itk_space", "lara", "off_task_itk_space"),
+    ("task_map", "lara", "off_task_map"),
+    ("task_proc_ro", "extra", "task_proc_ro"),
+    ("task_size", "extra", "task_size"),
+    ("proc_task_alloc", "extra", "proc_task_alloc"),
+    ("cpu_pending_ast", "extra", "cpu_pending_ast"),
+    ("vm_map_pmap", "extra", "vm_map_pmap"),
+]
+
 # (Terminus struct field, DB offset name, kind)
 TERMINUS_FIELDS = [
     ("staticKernelBase", "static_kernel_base", "hex64"),
@@ -355,6 +430,8 @@ def build_terminus(b: dict) -> tuple[dict, str, list[str]]:
         "evidence": evidence,
         "firmware": {"ipsw_url": b["build"].get("ipsw_url")},
         "templates": templates,
+        "template_catalog": TEMPLATE_CATALOG,
+        "template_catalog_sha256": TEMPLATE_CATALOG_SHA256,
         "templates_validated": False,
         "runtime_validated": False,
         "generated_from": "data/offsets.db",
@@ -550,6 +627,219 @@ def ane_template_summary(at) -> dict | None:
     }
 
 
+def ane_generation_from_kexts(kexts: list[dict]) -> str | None:
+    bundle = find_ane_interface(kexts) or ""
+    if "H11ANEInterface" in bundle:
+        return "H11"
+    if "H16ANEInterface" in bundle:
+        return "H16"
+    return None
+
+
+def templates_for_offs(offs: dict) -> dict:
+    selected = {}
+    for slot in ("read", "write", "exact_write", "zero"):
+        name = offs.get(f"{slot}_template")
+        size = offs.get(f"{slot}_template_size")
+        sha = offs.get(f"{slot}_template_sha256")
+        if not isinstance(name, str) or name not in TEMPLATE_CATALOG:
+            raise ValueError(f"unknown template family for {slot}: {name!r}")
+        exp = TEMPLATE_CATALOG[name]
+        if (size, sha) != (exp["size"], exp["sha256"]):
+            raise ValueError(f"template {name} binding mismatch: got ({size}, {sha}), expected {exp}")
+        selected[slot] = {"name": name, "size": size, "sha256": sha}
+    return {"schema": 1, "catalog_sha256": TEMPLATE_CATALOG_SHA256, **selected,
+            "families": TEMPLATE_CATALOG}
+
+
+def remote_call_for(extra: dict, lara_offsets: dict) -> dict:
+    out = {"schema": 1}
+    for name, source, key in REMOTE_CALL_FIELDS:
+        val = extra.get(key) if source == "extra" else lara_offsets.get(key)
+        if isinstance(val, int) and not isinstance(val, bool) and val > 0:
+            out[name] = val
+    return out
+
+
+def structural_invariant_errors(dev: str, bld: str, lman: dict, kexts: list[dict]) -> list[str]:
+    """Terminus kernel_layout.c-style structural checks for signed profiles."""
+    errs: list[str] = []
+    ident = f"{dev}/{bld}"
+    ex = lman.get("extra_db_offsets")
+    lo = lman.get("lara_offsets")
+    carrier = lman.get("carrier")
+    relay = lman.get("read_relay")
+    bulk = lman.get("bulk_read")
+    remote = lman.get("remote_call")
+    tpl = lman.get("templates")
+    if not all(isinstance(x, dict) for x in (ex, lo, carrier, relay, bulk, remote, tpl)):
+        return [f"{ident}: missing carrier/read_relay/bulk_read/remote_call/templates block"]
+    base, size = carrier.get("static_kernel_base"), carrier.get("image_size")
+    if not isinstance(base, int) or not isinstance(size, int) or size <= 0:
+        errs.append(f"{ident}: static_kernel_base/image_size invalid")
+        base, size = 0, 0
+
+    def in_range(addr, length: int) -> bool:
+        return (isinstance(addr, int) and base <= addr and addr + length <= base + size)
+
+    # Terminus krw_kernel_layout_validate constants and relationships.
+    if carrier.get("scratch_size") != 0x3000:
+        errs.append(f"{ident}: scratch_size != 0x3000")
+    if relay.get("host_vm_info64_size") != 0x1A0:
+        errs.append(f"{ident}: host_vm_info64_size != 0x1a0")
+    trace_base, trace_counter = carrier.get("trace_ring_base"), carrier.get("trace_ring_counter")
+    scratch = carrier.get("scratch_base")
+    trace_ok = isinstance(trace_base, int) and trace_counter == trace_base + 0x18000
+    bss_pad = ((dev, bld) == ("iPhone12,8", "24B156") and
+               isinstance(trace_base, int) and trace_counter == trace_base + 0x100 and
+               scratch == trace_base + 0x200)
+    if not (trace_ok or bss_pad):
+        errs.append(f"{ident}: trace_ring_counter != trace_ring_base+0x18000 (or documented bss-pad)")
+    hctrl, hdata = relay.get("host_vm_info64_control_base"), relay.get("host_vm_info64_data_base")
+    if bulk.get("ack_control_base") != (hctrl + 0x28 if isinstance(hctrl, int) else None):
+        errs.append(f"{ident}: bulk_read.ack_control_base != host_vm_info64_control_base+0x28")
+    if bulk.get("control_base") != (hctrl + 0xF0 if isinstance(hctrl, int) else None):
+        errs.append(f"{ident}: bulk_read.control_base != host_vm_info64_control_base+0xf0")
+    if (bulk.get("flavor"), bulk.get("count"), bulk.get("ack_flavor"), bulk.get("ack_count")) != (3, 4, 5, 12):
+        errs.append(f"{ident}: bulk/ack flavor/count != 3/4 + 5/12")
+    if bulk.get("host_vm_info64_control_base") != hctrl or bulk.get("host_vm_info64_data_base") != hdata:
+        errs.append(f"{ident}: bulk_read host_vm_info64 fields disagree with read_relay")
+
+    # ANE geometry: Terminus legacy/redirect classes plus the documented
+    # beta-hybrid (24A5355q/24A5370h) and 27.3 fixed-kext classes.
+    link = carrier.get("read_post_object_link_offset")
+    rl, rh = carrier.get("read_sink_low_plane"), carrier.get("read_sink_high_plane")
+    wl, wh = carrier.get("write_low_plane"), carrier.get("write_high_plane")
+    legacy = link == 0 and rl == 235 and rh == 236 and wl == 91 and wh == 92
+    redirect = (isinstance(link, int) and 0x2600 <= link <= 0x2738 and link % 8 == 0 and
+                rl == 237 and rh == 238 and wl == 93 and wh == 94)
+    beta_hybrid = bld in ("24A5355q", "24A5370h") and link == 0x2700 and rl == 235 and rh == 236 and wl == 93 and wh == 94
+    fixed_273 = bld in ("24C101", "24C69") and link == 0 and rl == 237 and rh == 238 and wl == 93 and wh == 94
+    if not (legacy or redirect or beta_hybrid or fixed_273):
+        errs.append(f"{ident}: unsupported ANE geometry link={link} read={rl}/{rh} write={wl}/{wh}")
+    if rl is not None and rh != rl + 1:
+        errs.append(f"{ident}: read sink planes not consecutive")
+    if wl is not None and wh != wl + 1:
+        errs.append(f"{ident}: write sink planes not consecutive")
+
+    # HWX subtype vs ANE interface generation and template plan.
+    gen = ane_generation_from_kexts(kexts)
+    hwx = carrier.get("ane_hwx_cpu_subtype")
+    if gen == "H16":
+        if hwx not in (7, 9, 10, 11):
+            errs.append(f"{ident}: H16 interface incompatible with hwx subtype {hwx}")
+    elif gen == "H11":
+        if hwx not in (1, 3, 4, 5, 6):
+            errs.append(f"{ident}: H11 interface incompatible with hwx subtype {hwx}")
+    else:
+        errs.append(f"{ident}: missing/unknown ANE interface generation")
+    if carrier.get("ane_generation") != gen:
+        errs.append(f"{ident}: carrier.ane_generation {carrier.get('ane_generation')!r} != {gen!r}")
+    plan = TEMPLATE_PLAN.get(hwx)
+    if plan is None:
+        errs.append(f"{ident}: no template plan for hwx subtype {hwx}")
+    else:
+        rname, zname, zcount = plan
+        if (carrier.get("zero_map_count") != zcount or
+                ex.get("read_template") != rname or ex.get("zero_template") != zname):
+            errs.append(f"{ident}: template/zero-map plan mismatch for subtype {hwx}")
+    if tpl.get("families") != TEMPLATE_CATALOG or tpl.get("catalog_sha256") != TEMPLATE_CATALOG_SHA256:
+        errs.append(f"{ident}: template catalog mismatch")
+    for slot in ("read", "write", "exact_write", "zero"):
+        ent = tpl.get(slot)
+        if not isinstance(ent, dict):
+            errs.append(f"{ident}: templates.{slot} missing")
+            continue
+        exp = TEMPLATE_CATALOG.get(ent.get("name"))
+        if exp is None or (ent.get("size"), ent.get("sha256")) != (exp["size"], exp["sha256"]):
+            errs.append(f"{ident}: templates.{slot} binding mismatch")
+        if (ex.get(f"{slot}_template"), ex.get(f"{slot}_template_size"), ex.get(f"{slot}_template_sha256")) != (
+                ent.get("name"), ent.get("size"), ent.get("sha256")):
+            errs.append(f"{ident}: templates.{slot} disagrees with extra_db_offsets")
+    if ex.get("write_template") != "write_max_template" or ex.get("exact_write_template") != "write_exact6_template":
+        errs.append(f"{ident}: write/exact template family invalid")
+
+    # Every address range must lie inside the static kernel image.
+    ranges = [
+        ("trace_ring_base", 0x104 if bss_pad else 0x18000),
+        ("trace_ring_counter", 4),
+        ("scratch_base", 0x3000),
+        ("text_exec_base", 1),
+    ]
+    for k, ln in ranges:
+        if not in_range(carrier.get(k), ln):
+            errs.append(f"{ident}: carrier.{k} outside static kernel image")
+    for k, ln in (("host_vm_info64_control_base", 0x28), ("host_vm_info64_data_base", 0x1A0)):
+        if not in_range(relay.get(k), ln):
+            errs.append(f"{ident}: read_relay.{k} outside static kernel image")
+    for k, ln in (("control_base", 0x28), ("data_base", 16), ("ack_control_base", 0x28), ("ack_data_base", 48)):
+        if not in_range(bulk.get(k), ln):
+            errs.append(f"{ident}: bulk_read.{k} outside static kernel image")
+    if not in_range(relay.get("host_stats_umull_site"), 1):
+        errs.append(f"{ident}: host_stats_umull_site outside static kernel image")
+    if relay.get("host_stats_variant") not in ("umull", "maddpt", "umaddl"):
+        errs.append(f"{ident}: host_stats_variant invalid")
+
+    # Socket carrier globals: all-or-none, with the documented A12X subtype-1
+    # static-PTOV exception (PID hash + debug only, no aperture globals).
+    sg_keys = ("socket_pid_hash_descriptor", "socket_aperture_count_pointer",
+               "socket_aperture_table_pointer", "socket_debug")
+    sg = [carrier.get(k) for k in sg_keys]
+    ptov = [carrier.get(k) for k in ("ptov_enabled", "ptov_count_pointer", "ptov_table_pointer")]
+    if hwx == 1:
+        if not (sg[0] and sg[3] and sg[1] == 0 and sg[2] == 0 and all(x == 0 for x in ptov)):
+            errs.append(f"{ident}: A12X socket/pointer-PTOV exception shape invalid")
+    else:
+        if not all(isinstance(x, int) and x != 0 for x in sg):
+            errs.append(f"{ident}: socket carrier globals incomplete")
+        if not all(isinstance(x, int) and x != 0 for x in ptov):
+            errs.append(f"{ident}: ptov globals incomplete")
+    for k, ln in (("socket_pid_hash_descriptor", 8), ("socket_aperture_count_pointer", 8),
+                  ("socket_aperture_table_pointer", 8), ("socket_debug", 4)):
+        v = carrier.get(k)
+        if v and not in_range(v, ln):
+            errs.append(f"{ident}: carrier.{k} outside static kernel image")
+
+    # Capabilities mask/names.
+    cap, names = carrier.get("capabilities"), carrier.get("capabilities_names")
+    if isinstance(cap, int) and isinstance(names, str):
+        mask = 0
+        for n in names.split("|"):
+            if n in CAPABILITY_NAMES:
+                mask |= 1 << CAPABILITY_NAMES.index(n)
+        if cap != mask:
+            errs.append(f"{ident}: capabilities mask/names mismatch")
+
+    # RemoteCall offsets: complete and consistent with lara offsets.
+    missing_rc = [name for name, _, _ in REMOTE_CALL_FIELDS if not isinstance(remote.get(name), int)]
+    if missing_rc:
+        errs.append(f"{ident}: remote_call missing fields {missing_rc}")
+    if remote.get("thread_machine_flags") != ex.get("thread_jop_flags"):
+        errs.append(f"{ident}: remote_call.thread_machine_flags != thread_jop_flags")
+    if remote.get("thread_options") != lo.get("off_thread_options"):
+        errs.append(f"{ident}: remote_call.thread_options != off_thread_options")
+    if remote.get("cpu_pending_ast") != 0x4C:
+        errs.append(f"{ident}: remote_call.cpu_pending_ast != 0x4c")
+
+    # va_layout must match static base band.
+    try:
+        if lman.get("va_layout") != va_layout_for_base(base):
+            errs.append(f"{ident}: va_layout does not match static_kernel_base")
+    except Exception as exc:
+        errs.append(f"{ident}: va_layout invalid: {exc}")
+    return errs
+
+
+def templates_summary(tpl: dict | None) -> dict | None:
+    if not isinstance(tpl, dict):
+        return None
+    out = {"schema": tpl.get("schema"), "catalog_sha256": tpl.get("catalog_sha256")}
+    for slot in ("read", "write", "exact_write", "zero"):
+        if isinstance(tpl.get(slot), dict):
+            out[slot] = tpl[slot]
+    return out
+
+
 def build_lara(b: dict) -> tuple[dict, str, str | None]:
     offs = b["offsets"]
     dev = b["build"]["device"]
@@ -572,6 +862,14 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         "device-table" if table_sub is not None else ("of2" if offs_sub is not None else None))
     if hwx_subtype is not None:
         extra["ane_hwx_cpu_subtype"] = hwx_subtype
+    # Explicit aliases for RemoteCall consumers (thread_options/task_exc_guard
+    # are lara-mapped; mirror them and thread_machine_flags in extra_db_offsets).
+    for alias, src in (("thread_machine_flags", "thread_jop_flags"),
+                       ("thread_options", "thread_options"),
+                       ("task_exc_guard", "task_exc_guard"),
+                       ("task_itk_space", "task_itk_space")):
+        if isinstance(offs.get(src), int):
+            extra[alias] = offs[src]
     manifest = {
         "schema": 1,
         "machine": dev,
@@ -596,6 +894,87 @@ def build_lara(b: dict) -> tuple[dict, str, str | None]:
         manifest["slide_pin"] = b["slide_pin"]
     if b.get("ane_template"):
         manifest["ane_template"] = b["ane_template"]
+    manifest["templates"] = templates_for_offs(offs)
+    ane_gen = ane_generation_from_kexts(b.get("kexts") or [])
+    manifest["carrier"] = {
+        "schema": 1,
+        "static_kernel_base": offs.get("static_kernel_base"),
+        "image_size": offs.get("image_size"),
+        "text_exec_base": offs.get("text_exec_base"),
+        "text_exec_probe_size": offs.get("text_exec_probe_size"),
+        "trace_ring_base": offs.get("trace_ring_base"),
+        "trace_ring_counter": offs.get("trace_ring_counter"),
+        "scratch_base": offs.get("scratch_base"),
+        "scratch_size": offs.get("scratch_size"),
+        "read_post_object_link_offset": offs.get("read_post_object_link_offset"),
+        "read_sink_low_plane": offs.get("read_sink_low_plane"),
+        "read_sink_high_plane": offs.get("read_sink_high_plane"),
+        "write_low_plane": offs.get("write_low_plane"),
+        "write_high_plane": offs.get("write_high_plane"),
+        "exact_bind_vector_offset": offs.get("exact_bind_vector_offset"),
+        "zero_map_count": offs.get("zero_map_count"),
+        "hwx_cpusubtype": offs.get("hwx_cpusubtype"),
+        "ane_hwx_cpu_subtype": hwx_subtype,
+        "ane_generation": ane_gen,
+        "capabilities": offs.get("capabilities"),
+        "capabilities_names": offs.get("capabilities_names"),
+        "socket_pid_hash_descriptor": offs.get("socket_pid_hash_descriptor", 0),
+        "socket_aperture_count_pointer": offs.get("socket_aperture_count_pointer", 0),
+        "socket_aperture_table_pointer": offs.get("socket_aperture_table_pointer", 0),
+        "socket_debug": offs.get("socket_debug", 0),
+        "ptov_enabled": offs.get("ptov_enabled", 0),
+        "ptov_count_pointer": offs.get("ptov_count_pointer", 0),
+        "ptov_table_pointer": offs.get("ptov_table_pointer", 0),
+        "pmap_root_tte": offs.get("pmap_root_tte"),
+        "pmap_root_ttep": offs.get("pmap_root_ttep"),
+    }
+    manifest["read_relay"] = {
+        "schema": 1,
+        "host_vm_info64_control_base": offs.get("host_vm_info64_control_base"),
+        "host_vm_info64_data_base": offs.get("host_vm_info64_data_base"),
+        "host_vm_info64_size": offs.get("host_vm_info64_size"),
+        "host_stats_umull_site": offs.get("host_stats_umull_site"),
+        "host_stats_variant": offs.get("host_stats_variant"),
+        "read_post_object_link_offset": offs.get("read_post_object_link_offset"),
+        "read_sink_low_plane": offs.get("read_sink_low_plane"),
+        "read_sink_high_plane": offs.get("read_sink_high_plane"),
+        "write_low_plane": offs.get("write_low_plane"),
+        "write_high_plane": offs.get("write_high_plane"),
+        "read_template": offs.get("read_template"),
+        "read_template_size": offs.get("read_template_size"),
+        "read_template_sha256": offs.get("read_template_sha256"),
+        "write_template": offs.get("write_template"),
+        "write_template_size": offs.get("write_template_size"),
+        "write_template_sha256": offs.get("write_template_sha256"),
+        "exact_write_template": offs.get("exact_write_template"),
+        "exact_write_template_size": offs.get("exact_write_template_size"),
+        "exact_write_template_sha256": offs.get("exact_write_template_sha256"),
+        "zero_template": offs.get("zero_template"),
+        "zero_template_size": offs.get("zero_template_size"),
+        "zero_template_sha256": offs.get("zero_template_sha256"),
+        "zero_map_count": offs.get("zero_map_count"),
+        "exact_bind_vector_offset": offs.get("exact_bind_vector_offset"),
+        "scratch_base": offs.get("scratch_base"),
+        "scratch_size": offs.get("scratch_size"),
+    }
+    manifest["bulk_read"] = {
+        "schema": 1,
+        "control_base": offs.get("bulk_read_control_base"),
+        "data_base": offs.get("bulk_read_data_base"),
+        "flavor": offs.get("bulk_read_flavor"),
+        "count": offs.get("bulk_read_count"),
+        "ack_control_base": offs.get("bulk_read_ack_control_base"),
+        "ack_data_base": offs.get("bulk_read_ack_data_base"),
+        "ack_flavor": offs.get("bulk_read_ack_flavor"),
+        "ack_count": offs.get("bulk_read_ack_count"),
+        "host_vm_info64_control_base": offs.get("host_vm_info64_control_base"),
+        "host_vm_info64_data_base": offs.get("host_vm_info64_data_base"),
+        "host_vm_info64_size": offs.get("host_vm_info64_size"),
+    }
+    manifest["remote_call"] = remote_call_for(extra, lara_offsets)
+    inv_errs = structural_invariant_errors(dev, bld, manifest, b.get("kexts") or [])
+    if inv_errs:
+        raise ValueError("; ".join(inv_errs))
     fn = f"apply_offsets_{c_ident(dev, bld)}"
     lines = [f"// Generated from data/offsets.db for {dev} {bld} (kernel {b['build']['kernel_sha256'][:16]}...)"]
     if missing:
@@ -694,6 +1073,9 @@ def main(argv=None):
         at_summary = ane_template_summary(lman.get("ane_template"))
         if at_summary:
             entry["ane_template"] = at_summary
+        tpl_summary = templates_summary(lman.get("templates"))
+        if tpl_summary:
+            entry["templates"] = tpl_summary
         index.append(entry)
 
     # Combined Terminus entries file (paste/merge into kProfiles[])
@@ -751,6 +1133,11 @@ def main(argv=None):
                 "slide_leak": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("slide_leak"),
                 "slide_pin": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("slide_pin"),
                 "ane_template": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("ane_template"),
+                "templates": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("templates"),
+                "carrier": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("carrier"),
+                "read_relay": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("read_relay"),
+                "bulk_read": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("bulk_read"),
+                "remote_call": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0].get("remote_call"),
                 "completeness": lara_raw[sanitize_id(b["build"]["device"], b["build"]["build"])][0]["completeness"],
             }
             for b in builds

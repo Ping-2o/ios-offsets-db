@@ -157,6 +157,15 @@ def validate_record(rec: dict, min_struct_offsets: int = 20) -> list[str]:
         v = offs.get(key)
         if isinstance(v, int) and not is_kernel_va(v):
             errs.append(f"{key[0]}.{key[1]} not a kernel VA: {hex(v)}")
+    # Structural ANE geometry guard: legacy geometry (link=0, write=91/92)
+    # requires the legacy read planes (235/236). A forced --read-sink 237,238
+    # must not leak into 27.2 builds whose kext derives legacy geometry.
+    if (offs.get(("ane", "read_post_object_link_offset")) == 0 and
+            offs.get(("ane", "write_low_plane")) == 91):
+        if offs.get(("ane", "read_sink_low_plane")) != 235:
+            errs.append(
+                "legacy ANE geometry (link=0, write=91/92) requires "
+                f"read_sink_low_plane=235, got {offs.get(('ane', 'read_sink_low_plane'))!r}")
     struct_count = sum(1 for o in rec["offsets"] if o["category"] in ("thread", "task", "proc", "ipc", "vm", "kernel", "ane") and o["value_type"] in ("hex", "int") and isinstance(o["value"], int) and o["value"] < 0x10000)
     if struct_count < min_struct_offsets:
         errs.append(f"too few small numeric offsets ({struct_count} < {min_struct_offsets})")

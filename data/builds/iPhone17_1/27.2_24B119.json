@@ -176,8 +176,8 @@
       "bulkReadAckFlavor": "5",
       "bulkReadAckCount": "12",
       "readPostObjectLinkOffset": "0x0",
-      "readSinkLowPlane": "237",
-      "readSinkHighPlane": "238",
+      "readSinkLowPlane": "235",
+      "readSinkHighPlane": "236",
       "hwxCPUSubtype": "9",
       "readTemplate": "\"read_s9_template\"",
       "readTemplateSize": "65536",
@@ -213,7 +213,8 @@
       "zeroMapCount 1",
       "compiler arch h17, clone MLIR token h17g",
       "clone transport: if the direct loader gives error 59 bad program image, the target needs the compiler-clone transport with h17 / h17g (seen on A13 and iphone15,2-24a437 so far, any other target may need it too)",
-      "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)"
+      "subtype 9: no validated carrier, read_s9/zero_s9 are generated compiles, write/exact stay subtype-7 templates retargeted to 9 (hardware untested; complete row for that route if the device admits it and the proof passes)",
+      "corrected readSink 237/238 -> 235/236: forced --read-sink contradicted legacy geometry (link=0, write=91/92)"
     ],
     "extra_args": "--read-sink 237,238"
   },
@@ -317,18 +318,20 @@
     {
       "category": "ane",
       "name": "read_sink_high_plane",
-      "value": 238,
+      "value": 236,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkHighPlane",
-      "confidence": "static"
+      "confidence": "static",
+      "evidence": "corrected from forced --read-sink 237,238: legacy ANE geometry"
     },
     {
       "category": "ane",
       "name": "read_sink_low_plane",
-      "value": 237,
+      "value": 235,
       "value_type": "hex",
       "provenance": "offsetfinder2:terminus_profile.readSinkLowPlane",
-      "confidence": "static"
+      "confidence": "static",
+      "evidence": "corrected from forced --read-sink 237,238: legacy ANE geometry"
     },
     {
       "category": "ane",
@@ -5228,7 +5231,8 @@
   "warnings": [
     "thread_mutex probe matched 20 inlined sites with identical offsets; using first",
     "machine_load_context probe matched 2 equivalent sites; using first",
-    "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone17_1_24B119/kexts (305 entries; not uploaded)"
+    "kexts extracted with ipsw kernel extract --all to /home/runner/work/_temp/work/iPhone17_1_24B119/kexts (305 entries; not uploaded)",
+    "read_sink corrected 237/238 -> 235/236 (legacy ANE geometry)"
   ],
   "slide_pin": {
     "schema": 1,

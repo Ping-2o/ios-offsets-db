@@ -263,6 +263,8 @@ def validate_pr29_runtime(ident: str, lman: dict, errs: list[str],
         "read_sink_high_plane", "write_low_plane", "write_high_plane",
         "hwx_cpusubtype", "capabilities", "zero_map_count",
         "host_stats_umull_site", "proc_task_alloc", "thread_ro_tro_exc_actions",
+        "thread_machine_flags", "thread_options", "task_exc_guard",
+        "task_itk_space", "cpu_pending_ast",
     ])
     string_fields = {
         "read_template", "read_template_sha256",
@@ -370,7 +372,8 @@ def main(argv=None):
                 errs.append(f"{ident}: Terminus addresses missing {key}")
         # Compare generated values to DB for every struct field
         expected_prof, expected_entry, _ = ep.build_terminus(b)
-        for k in ("addresses", "evidence", "templates", "ane_interface"):
+        for k in ("addresses", "evidence", "templates", "ane_interface",
+                  "template_catalog", "template_catalog_sha256"):
             if tprof.get(k) != expected_prof.get(k):
                 errs.append(f"{ident}: Terminus JSON {k} differs from DB-derived expectation")
         entry_path = pdir / "terminus" / "entries" / f"{ident}.c"
@@ -401,9 +404,27 @@ def main(argv=None):
         exp_lman, exp_block, fn = ep.build_lara(b)
         for k in ("lara_offsets", "missing", "completeness", "carrier_offsets", "kernel_sha256",
                   "va_layout", "slide_leak", "slide_pin", "ane_template",
-                  "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source"):
+                  "ane_hwx_cpu_subtype", "ane_hwx_cpu_subtype_source",
+                  "templates", "carrier", "read_relay", "bulk_read", "remote_call"):
             if lman.get(k) != exp_lman.get(k):
                 errs.append(f"{ident}: lara profile {k} differs from DB-derived expectation")
+        for inv in ep.structural_invariant_errors(dev, bld, lman, b.get("kexts") or []):
+            errs.append(inv)
+        tpl = lman.get("templates")
+        if not isinstance(tpl, dict) or tpl.get("families") != ep.TEMPLATE_CATALOG:
+            errs.append(f"{ident}: template catalog missing/mismatch")
+        elif tpl.get("catalog_sha256") != ep.TEMPLATE_CATALOG_SHA256:
+            errs.append(f"{ident}: template catalog sha256 mismatch")
+        if isinstance(lman.get("extra_db_offsets"), dict):
+            for slot in ("read", "write", "exact_write", "zero"):
+                ent = tpl.get(slot) if isinstance(tpl, dict) else None
+                if not isinstance(ent, dict):
+                    continue
+                ex = lman["extra_db_offsets"]
+                if (ex.get(f"{slot}_template"), ex.get(f"{slot}_template_size"),
+                        ex.get(f"{slot}_template_sha256")) != (
+                            ent.get("name"), ent.get("size"), ent.get("sha256")):
+                    errs.append(f"{ident}: templates.{slot} not bound in extra_db_offsets")
         if lman.get("va_layout") is not None:
             validate_va_layout(ident, lman["va_layout"], lman, errs)
         if lman.get("slide_leak") is not None:
@@ -454,6 +475,8 @@ def main(argv=None):
                 errs.append(f"{ident}: index.json ane_hwx_cpu_subtype mismatch")
             if ent.get("ane_template") != ep.ane_template_summary(lman.get("ane_template")):
                 errs.append(f"{ident}: index.json ane_template summary mismatch")
+            if ent.get("templates") != ep.templates_summary(lman.get("templates")):
+                errs.append(f"{ident}: index.json templates summary mismatch")
         sp_n = len(lman["slide_pin"]["candidates"]) if isinstance(lman.get("slide_pin"), dict) and isinstance(lman["slide_pin"].get("candidates"), list) else 0
         at_off = (lman.get("ane_template") or {}).get("store", {}).get("offset") if isinstance(lman.get("ane_template"), dict) else None
         vl_bits = (lman.get("va_layout") or {}).get("bits") if isinstance(lman.get("va_layout"), dict) else None

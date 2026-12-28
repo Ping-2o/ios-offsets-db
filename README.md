@@ -98,7 +98,15 @@ when `extract_dyld=true`). Builds already in `data/offsets.db.gz` are skipped un
   `ane_hwx_cpu_subtype`, `va_layout` (39/42-bit VA mask, sign-extension and
   wide-VA top-byte tag semantics), `slide_leak` (per-OS decmpfs leak trigger
   availability/params), `slide_pin` (full 4 GiB KASLR window `0..0xffffc000`,
-  low36 candidate vote), and `ane_template`;
+  low36 candidate vote), `ane_template`, `templates` (selected read/write/
+  exact/zero bindings plus the full 18-family sealed size/SHA-256 catalog),
+  `carrier` (geometry/VA/socket-PTOV fields), `read_relay` (HOST_VM_INFO64
+  control/data + relay fields), `bulk_read` (primary/ack control/data/flavor/
+  count), and `remote_call` (flags/options/thread/task/CPU offsets);
+  export and `validate_profiles.py` enforce Terminus `kernel_layout.c`-style
+  structural invariants (0x3000 scratch, 0x1a0 host cache, trace ring delta,
+  bulk control relationships, ANE geometry classes, subtype/interface/template
+  plan, kernel-image ranges, socket/PTOV completeness, and template identity);
   `lara_apply_generated_offsets(machine, build)` dispatches every complete build
   (current DB: 87 devices / 1557 builds / 29 build IDs: 35 iPhones + 52 iPads,
   iOS/iPadOS 27.0–27.2.1 public IPSWs + 10 same-kernel alias profiles for
